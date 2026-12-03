@@ -32,9 +32,9 @@ cada conferencia las muestran tal como están cargadas.
 
 ## Flyers
 
-- TODO: el flyer de «El alma del pastor» (2025) es la pieza de aviso
-  «¡Atención Cambios! Nueva dirección», no el flyer original de la
-  conferencia. ¿Hay que cambiarlo?
+- Resuelto el 3-12-2026: el flyer de «El alma del pastor» (2025) era el
+  aviso «¡Atención Cambios!»; se reemplazó por el definitivo (Lanús, 7 y 8
+  de noviembre) con `tools/reemplazar-flyer.php`, en local y producción.
 - Tres conferencias con predicaciones no tienen flyer: «La santidad» (2021),
   «Edificando iglesias saludables» (2018) y «Regresando a la Biblia: la
   Palabra de Dios» (2016). Si existen, conviene subirlos.
