@@ -35,6 +35,20 @@ cada conferencia las muestran tal como están cargadas.
 - Resuelto el 3-12-2026: el flyer de «El alma del pastor» (2025) era el
   aviso «¡Atención Cambios!»; se reemplazó por el definitivo (Lanús, 7 y 8
   de noviembre) con `tools/reemplazar-flyer.php`, en local y producción.
-- Tres conferencias con predicaciones no tienen flyer: «La santidad» (2021),
-  «Edificando iglesias saludables» (2018) y «Regresando a la Biblia: la
-  Palabra de Dios» (2016). Si existen, conviene subirlos.
+- Flyers que faltaban (revisado el 3-12-2026 en el Wayback Machine del sitio
+  viejo y en el Facebook del ministerio):
+  - «Edificando iglesias saludables» (2018): cargado el arte oficial de la
+    conferencia (antesupalabra.com/eeuu, 2018), en local y producción.
+  - TODO: «La santidad»: el arte existió
+    (eeuu/wp-content/uploads/2019/08/Ante-Su-Palabra-2020-full.jpg) pero el
+    archivo no quedó guardado en ningún lado público. Pedírselo al ministerio.
+  - TODO: «Regresando a la Biblia: la Palabra de Dios» (Villa Regina, 2016):
+    en Facebook solo hay fotos del encuentro (álbum «Conferencia '16 | Villa
+    Regina») y una portada «Conferencia 2016, pronto más información»; no
+    apareció un flyer.
+- TODO: fechas que el sitio viejo contradice (fuentes del propio ministerio):
+  - «Edificando iglesias saludables»: 23 y 24 de febrero de 2018, Denton
+    Bible Church (acá figura 30-5-2018, provisoria).
+  - «La santidad»: 7 y 8 de febrero de 2020, Denton Bible Church, con
+    Salvador Gómez, José Abella, Greg Travis y Joselo Mercado (acá figura
+    5 y 6 de enero de 2021, que es cuando se subieron los videos).
