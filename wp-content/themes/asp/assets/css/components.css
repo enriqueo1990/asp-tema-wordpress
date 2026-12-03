@@ -1496,41 +1496,6 @@
   color: var(--c-text-muted);
 }
 
-.asp-serie-lista {
-  display: flex;
-  flex-direction: column;
-}
-
-.asp-serie-lista__fila {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-4);
-  padding: var(--sp-3) 0;
-  border-top: var(--border-hairline) solid var(--c-border);
-  color: var(--c-text);
-}
-
-.asp-serie-lista__fila:first-child {
-  border-top: 0;
-}
-
-.asp-serie-lista__fila.is-current {
-  color: var(--c-accent);
-}
-
-.asp-serie-lista__num {
-  flex: none;
-  width: 26px;
-  font-family: var(--font-numeral);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--c-text-faint);
-}
-
-.asp-serie-lista__fila.is-current .asp-serie-lista__num {
-  color: var(--c-accent);
-}
-
 .asp-articulo__cabecera {
   display: flex;
   flex-direction: column;
@@ -1657,7 +1622,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--fs-xl);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-regular);
   line-height: var(--lh-heading);
   letter-spacing: var(--tracking-display);
   text-wrap: balance;
@@ -2155,25 +2120,6 @@
   background: repeating-linear-gradient(135deg, var(--c-avatar-stripe-a) 0 var(--avatar-stripe), var(--c-avatar-stripe-b) var(--avatar-stripe) calc(var(--avatar-stripe) * 2));
 }
 
-/* ---------------------------------------------------------------------
-   Recursos: cabecera, saltos y último artículo en grande
-   --------------------------------------------------------------------- */
-.asp-recursos__cab {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-6);
-  padding-block: var(--sp-7) var(--sp-6);
-}
-
-.asp-recursos__bajada {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: var(--fs-lg);
-  line-height: var(--lh-heading);
-  color: var(--c-text-muted);
-  max-width: 34ch;
-}
-
 .asp-articulo-destacado {
   display: flex;
   flex-direction: column;
@@ -2202,12 +2148,6 @@
 }
 
 @media (min-width: 1024px) {
-  .asp-recursos__cab {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-    padding-block: var(--sp-8) var(--sp-7);
-  }
 
   .asp-articulo-destacado__resumen {
     font-size: var(--fs-lg);
@@ -2599,19 +2539,6 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   gap: var(--sp-3) var(--sp-5);
 }
 
-/* Encabezado de sección fuera de la grilla editorial */
-.asp-cab-suelto {
-  margin-bottom: var(--sp-5);
-}
-
-@media (min-width: 768px) {
-  .asp-cab-suelto {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-  }
-}
-
 /* Predicaciones sobre banda oscura: es el bloque con más color del inicio */
 .asp-banda-oscura {
   background: var(--c-dark-bg);
@@ -2647,27 +2574,6 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   background: var(--c-dark-surface);
 }
 
-/* Numeral arriba, nombre y próximo encuentro abajo. Sin proporción fija: con
-   4:5 eran bloques altos y vacíos que parecían placeholders, y cuando un
-   nombre ocupaba tres líneas los numerales quedaban desalineados. */
-.asp-tile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--sp-5);
-  min-height: 10rem;
-  padding: var(--sp-4);
-  overflow: hidden;
-  border-radius: var(--radius-4);
-  color: var(--c-tile-ink);
-  isolation: isolate;
-}
-
-.asp-tile:hover {
-  color: var(--c-tile-ink);
-}
-
 .asp-tile__foto {
   position: absolute;
   inset: 0;
@@ -2676,19 +2582,6 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   height: 100%;
   object-fit: cover;
   transition: transform 600ms var(--ease);
-}
-
-.asp-tile:hover .asp-tile__foto {
-  transform: scale(1.04);
-}
-
-/* ---------------------------------------------------------------------
-   Artículos en el inicio: a la escala de las predicaciones
-   --------------------------------------------------------------------- */
-.asp-grilla-articulos {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--sp-4);
 }
 
 .asp-articulo-tarjeta {
@@ -3017,15 +2910,6 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
 }
 
 @media (min-width: 768px) {
-  .asp-tile {
-    min-height: 13rem;
-    padding: var(--sp-5);
-  }
-
-  .asp-grilla-articulos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--sp-5);
-  }
 
   .asp-articulo-tarjeta {
     grid-template-columns: minmax(0, 1fr);
@@ -3038,27 +2922,6 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   .asp-imagen img {
     transition: none;
   }
-}
-
-/* ---------------------------------------------------------------------
-   Ajustes de la revisión de diseño del 23-9-2026
-   --------------------------------------------------------------------- */
-
-/* Cabecera de sección: rótulo y enlace sobre la misma línea. Solo en fila:
-   en el teléfono van apilados y "center" los centraba en horizontal. */
-@media (min-width: 768px) {
-  .asp-cab-suelto {
-    align-items: center;
-  }
-}
-
-.asp-cab-suelto .asp-cta-link {
-  font-size: var(--fs-label);
-}
-
-/* Un solo ritmo vertical entre los bloques del inicio */
-.asp-home-bloque {
-  padding-block: var(--sp-home);
 }
 
 /* En el inicio el hero ya es el próximo evento: el aviso de la cabecera
@@ -3147,19 +3010,6 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   color: var(--c-dark-fg);
 }
 
-@media (min-width: 768px) {
-  /* Titular grande y enlace chico: se alinean por la línea base. El enlace
-     trae align-self: flex-start de su regla general y le ganaba al
-     contenedor; hay que pisarlo acá. */
-  .asp-cab-suelto {
-    align-items: baseline;
-  }
-
-  .asp-cab-suelto .asp-cta-link {
-    align-self: baseline;
-  }
-}
-
 /* Buscador de predicaciones */
 .asp-buscador {
   display: flex;
@@ -3229,19 +3079,6 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
 .asp-buscador--banda .asp-buscador__campo:focus-visible,
 .asp-buscador--banda .asp-buscador__boton:focus-visible {
   outline-color: var(--c-dark-fg);
-}
-
-.asp-busqueda__titulo {
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-medium);
-  margin-bottom: var(--sp-5);
-}
-
-.asp-busqueda__vacia {
-  max-width: 48ch;
-  margin-bottom: var(--sp-5);
-  color: var(--c-text-muted);
 }
 
 /* Testimonio: una voz, grande, sin caja */
@@ -3321,9 +3158,7 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
    reloj: si la persona scrollea rápido, llega rápido. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .asp-home-bloque .asp-cab-suelto,
     .asp-banda-oscura .asp-grilla-predicaciones > *,
-    .asp-grilla-articulos > *,
     .asp-testimonio__figura {
       animation: asp-aparece linear both;
       animation-timeline: view();
@@ -3331,28 +3166,17 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
     }
 
     /* Escalonado: en una fila, cada tarjeta entra un poco después */
-    .asp-banda-oscura .asp-grilla-predicaciones > :nth-child(2),
-    .asp-grilla-articulos > :nth-child(2) {
+    .asp-banda-oscura .asp-grilla-predicaciones > :nth-child(2) {
       animation-range: entry 8% entry 53%;
     }
 
-    .asp-banda-oscura .asp-grilla-predicaciones > :nth-child(3),
-    .asp-grilla-articulos > :nth-child(3) {
+    .asp-banda-oscura .asp-grilla-predicaciones > :nth-child(3) {
       animation-range: entry 16% entry 61%;
     }
 
     .asp-banda-oscura .asp-grilla-predicaciones > :nth-child(4) {
       animation-range: entry 24% entry 69%;
     }
-  }
-}
-
-/* Cabecera del archivo de predicaciones: título y saltos arriba; buscador e
-   índice de años cada uno en su fila, a todo el ancho. Como tercera columna
-   el buscador quedaba apretado entre los enlaces. */
-@media (min-width: 1024px) {
-  .asp-recursos__cab .asp-indice-anios {
-    flex-basis: 100%;
   }
 }
 
@@ -3403,12 +3227,6 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
 /* ---------------------------------------------------------------------
    Artículo individual: cuerpo, cierre y columna lateral
    --------------------------------------------------------------------- */
-
-/* Sin índice ni serie: la columna de lectura va centrada */
-.asp-grid-articulo--solo {
-  max-width: var(--w-column);
-  margin-inline: auto;
-}
 
 /* Epígrafe de la foto de apertura */
 .asp-articulo__apertura .asp-imagen--apertura {
@@ -3471,45 +3289,6 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   color: var(--c-text-muted);
 }
 
-/* Cierre: serie, compartir y autor */
-.asp-articulo__cierre {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-6);
-  margin-top: var(--sp-2);
-}
-
-.asp-serie-nav {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  border-top: var(--border-hairline) solid var(--c-border);
-  border-bottom: var(--border-hairline) solid var(--c-border);
-}
-
-.asp-serie-nav__enlace {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-  padding-block: var(--sp-4);
-  color: var(--c-text);
-}
-
-.asp-serie-nav__enlace + .asp-serie-nav__enlace {
-  border-top: var(--border-hairline) solid var(--c-border);
-}
-
-.asp-serie-nav__titulo {
-  font-family: var(--font-display);
-  font-size: var(--fs-md);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-heading);
-  transition: color var(--dur) var(--ease);
-}
-
-.asp-serie-nav__enlace:hover .asp-serie-nav__titulo {
-  color: var(--c-accent);
-}
-
 .asp-compartir {
   display: flex;
   flex-wrap: wrap;
@@ -3521,233 +3300,11 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   margin-right: var(--sp-2);
 }
 
-.asp-compartir__boton {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--control-h);
-  padding-inline: var(--sp-4);
-  border: var(--border-hairline) solid var(--c-border-strong);
-  border-radius: var(--radius-3);
-  background: var(--c-bg);
-  font-family: var(--font-ui);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--c-accent);
-  cursor: pointer;
-  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
-}
-
-.asp-compartir__boton:hover {
-  border-color: var(--c-accent);
-  color: var(--c-accent);
-}
-
-.asp-compartir__boton[hidden] {
-  display: none;
-}
-
-.asp-autor-pie {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sp-4);
-  padding: var(--sp-5);
-  background: var(--c-surface);
-  border-radius: var(--radius-4);
-}
-
-.asp-autor-pie__foto {
-  flex: none;
-  display: block;
-  width: var(--avatar-md);
-  height: var(--avatar-md);
-  border-radius: var(--radius-pill);
-  object-fit: cover;
-  background: var(--c-surface-2);
-}
-
-.asp-autor-pie__texto {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-  min-width: 0;
-}
-
-.asp-autor-pie__nombre {
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-heading);
-  color: var(--c-text);
-}
-
-.asp-autor-pie__nombre:hover {
-  color: var(--c-accent);
-}
-
-.asp-autor-pie__linea {
-  font-size: var(--fs-base);
-  color: var(--c-text-muted);
-}
-
-.asp-autor-pie .asp-cta-link {
-  min-height: auto;
-  margin-top: var(--sp-2);
-}
-
-/* Relacionados: separados del artículo por un filete */
-.asp-relacionados {
-  border-top: var(--border-hairline) solid var(--c-border);
-}
-
-/* Columna lateral: solo en escritorio, donde hay lugar a la derecha.
-   En el teléfono la serie se recorre con anterior/siguiente al pie. */
-.asp-articulo__aside {
-  display: none;
-}
-
-.asp-indice-art {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.asp-indice-art a {
-  display: block;
-  padding-block: var(--sp-2);
-  padding-left: var(--sp-3);
-  border-left: var(--border-hairline) solid var(--c-border);
-  font-family: var(--font-display);
-  font-size: var(--fs-base);
-  line-height: var(--lh-heading);
-  color: var(--c-text-muted);
-}
-
-.asp-indice-art a:hover {
-  color: var(--c-accent);
-  border-left-color: var(--c-accent);
-}
-
-@media (min-width: 768px) {
-  .asp-serie-nav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--sp-5);
-  }
-
-  .asp-serie-nav__enlace + .asp-serie-nav__enlace {
-    border-top: 0;
-  }
-
-  .asp-serie-nav__enlace--siguiente {
-    grid-column: 2;
-    text-align: right;
-    align-items: flex-end;
-  }
-
-  .asp-autor-pie__foto {
-    width: var(--avatar-lg);
-    height: var(--avatar-lg);
-  }
-}
-
-@media (min-width: 1024px) {
-  .asp-articulo__aside {
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-7);
-    top: calc(var(--header-h-desktop) + var(--sp-5));
-  }
-}
-
 /* ---------------------------------------------------------------------
    Recursos: índice con un bloque de forma distinta por tipo de contenido
    --------------------------------------------------------------------- */
 .asp-recursos-bloque {
   padding-block: var(--sp-home);
-}
-
-.asp-recursos__entrada {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-  width: 100%;
-  max-width: 36rem;
-}
-
-/* Temas: entrada por interés, con cuántos artículos hay */
-.asp-temas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.asp-tema {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  min-height: var(--control-h);
-  padding-inline: var(--sp-4);
-  border: var(--border-hairline) solid var(--c-border-strong);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-ui);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-  color: var(--c-text);
-  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
-}
-
-.asp-tema:hover {
-  border-color: var(--c-accent);
-  color: var(--c-accent);
-}
-
-.asp-tema.is-active {
-  background: var(--c-accent);
-  border-color: var(--c-accent);
-  color: var(--c-accent-ink);
-}
-
-.asp-tema__n {
-  font-family: var(--font-numeral);
-  font-size: var(--fs-sm);
-  color: var(--c-text-muted);
-}
-
-.asp-tema:hover .asp-tema__n {
-  color: var(--c-accent);
-}
-
-/* Destacados: uno grande y dos medianos al lado */
-/* Solo el primer bloque, pegado a la cabecera, va con menos aire arriba.
-   (Con :first-of-type caían también las secciones dentro de cada banda.) */
-.asp-recursos-bloque--primero {
-  padding-top: var(--sp-5);
-}
-
-.asp-recursos-destacados {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--sp-7);
-}
-
-.asp-recursos-destacados .asp-articulo-destacado {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.asp-recursos-destacados .asp-imagen--apertura {
-  margin-block: 0;
-}
-
-.asp-recursos-destacados__lado {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--sp-5);
-  align-content: start;
 }
 
 .asp-articulo-tarjeta--mediana .asp-articulo-tarjeta__titulo {
@@ -3856,42 +3413,6 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   color: var(--c-text-muted);
 }
 
-/* Predicaciones como colección: de qué encuentro son y cuántas */
-.asp-coleccion {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-5);
-  margin-top: var(--sp-7);
-}
-
-.asp-coleccion__cab {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--sp-2) var(--sp-4);
-  padding-top: var(--sp-4);
-  border-top: var(--border-hairline) solid var(--c-dark-rule);
-}
-
-.asp-coleccion__titulo {
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  color: var(--c-dark-fg);
-}
-
-.asp-coleccion__meta {
-  font-family: var(--font-ui);
-  font-size: var(--fs-sm);
-  color: var(--c-dark-muted);
-}
-
-/* Artículos recientes: lista compacta, sin fotos */
-.asp-lista-compacta {
-  display: flex;
-  flex-direction: column;
-  border-top: var(--border-hairline) solid var(--c-border);
-}
-
 .asp-articulo-compacto {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -3934,42 +3455,6 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   color: var(--c-text-muted);
 }
 
-/* Conferencias con uno o dos eventos: una línea, no un archivo vacío */
-.asp-recursos-bloque--linea {
-  padding-top: 0;
-}
-
-.asp-conferencias-linea {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
-  padding-top: var(--sp-5);
-  border-top: var(--border-hairline) solid var(--c-border);
-}
-
-.asp-conferencias-linea__lista {
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-}
-
-.asp-conferencias-linea__lista a {
-  color: var(--c-text);
-  box-shadow: inset 0 -1px 0 var(--c-border-strong);
-}
-
-.asp-conferencias-linea__lista a:hover {
-  color: var(--c-accent);
-  box-shadow: inset 0 -1px 0 var(--c-accent);
-}
-
-/* Archivo de artículos */
-.asp-archivo-articulos {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-6);
-  max-width: var(--w-column);
-}
-
 .asp-articulo-item__autor {
   font-family: var(--font-ui);
   font-size: var(--fs-sm);
@@ -3982,44 +3467,9 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
     gap: var(--sp-5);
     align-items: baseline;
   }
-
-  .asp-conferencias-linea {
-    flex-direction: row;
-    align-items: baseline;
-    gap: var(--sp-6);
-  }
-
-  .asp-conferencias-linea__lista {
-    flex: 1;
-  }
 }
 
 @media (min-width: 1024px) {
-  .asp-recursos__entrada {
-    align-items: flex-end;
-  }
-
-  .asp-recursos__entrada .asp-temas {
-    justify-content: flex-end;
-  }
-
-  .asp-recursos-destacados {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    gap: var(--sp-8);
-  }
-
-  .asp-recursos-destacados--solo {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .asp-recursos-destacados__lado {
-    gap: var(--sp-7);
-  }
-
-  .asp-recursos-destacados__lado .asp-articulo-tarjeta {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-3);
-  }
 
   .asp-serie-banda {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -4037,30 +3487,12 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
 }
 
 @media (min-width: 1024px) {
-  .asp-coleccion .asp-grilla-predicaciones {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 
   /* Con la grilla de tres, el buscador llega justo al borde de la segunda
      columna (la regla general lo calza en la grilla de cuatro). */
   .asp-recursos-bloque .asp-buscador--banda {
     max-width: calc((100% - 2 * var(--sp-5)) / 3 * 2 + var(--sp-5));
   }
-}
-
-/* Después de la lista compacta, que ya cierra con su filete, la línea de
-   conferencias no suma otro. */
-.asp-recursos-bloque:has(.asp-lista-compacta) + .asp-recursos-bloque--linea .asp-conferencias-linea {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.asp-conferencias-linea__anio {
-  color: var(--c-text-muted);
-}
-
-.asp-recursos-anios {
-  margin-top: var(--sp-6);
 }
 
 /* Persona sin foto: sus iniciales, del tamaño de la caja que ocupa la foto */
@@ -4111,37 +3543,6 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   font-size: var(--fs-sm);
   line-height: var(--lh-body);
   color: var(--c-text-muted);
-}
-
-/* ---------------------------------------------------------------------
-   Inicio en escritorio (28-9-2026): cuatro grillas iguales seguidas, con
-   títulos de sección de 76 px y títulos de evento de 19 px. Ahora cada
-   bloque tiene su forma: el próximo evento grande y el resto en lista, y
-   los artículos como lista editorial.
-   --------------------------------------------------------------------- */
-@media (min-width: 1024px) {
-  /* Artículos: lista editorial, una fila por artículo con la foto al costado */
-  .asp-home-bloque .asp-grilla-articulos {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    max-width: var(--w-column);
-  }
-
-  .asp-home-bloque .asp-articulo-tarjeta {
-    grid-template-columns: 12rem minmax(0, 1fr);
-    gap: var(--sp-5);
-    align-items: center;
-    padding-block: var(--sp-5);
-    border-top: var(--border-hairline) solid var(--c-border);
-  }
-
-  .asp-home-bloque .asp-articulo-tarjeta--sin-foto {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .asp-home-bloque .asp-articulo-tarjeta__titulo {
-    font-size: var(--fs-lg);
-  }
 }
 
 /* Campo que faltó en el último envío */
@@ -4265,62 +3666,6 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   color: var(--c-accent);
 }
 
-.asp-filtros {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--sp-4);
-  align-items: end;
-}
-
-.asp-filtro {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-  min-width: 0;
-}
-
-.asp-filtro__etiqueta {
-  font-family: var(--font-ui);
-  font-size: var(--fs-label);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--c-text-muted);
-}
-
-.asp-filtro__campo {
-  width: 100%;
-  min-height: var(--control-h);
-  padding-inline: var(--sp-4);
-  font-family: var(--font-ui);
-  font-size: var(--fs-base);
-  color: var(--c-text);
-  background: var(--c-bg);
-  border: var(--border-hairline) solid var(--c-border-control);
-  border-radius: var(--radius-3);
-}
-
-.asp-filtro__campo::placeholder {
-  color: var(--c-text-faint);
-}
-
-.asp-filtro__campo:focus-visible {
-  outline: 2px solid var(--c-focus-ring);
-  outline-offset: 2px;
-}
-
-.asp-filtros__acciones {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-5);
-}
-
-.asp-busqueda__filtros {
-  font-style: italic;
-  color: var(--c-text-muted);
-}
-
 .asp-paginas {
   display: flex;
   flex-wrap: wrap;
@@ -4345,299 +3690,4 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   color: var(--c-accent-ink);
   background: var(--c-accent);
   border-color: var(--c-accent);
-}
-
-@media (min-width: 768px) {
-  .asp-filtros {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .asp-filtro--texto,
-  .asp-filtros__acciones {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 1024px) {
-  .asp-recursos__cab--filtros {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .asp-filtros {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-/* Tres puertas de Recursos: filete arriba y aire, sin caja. */
-.asp-puertas {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--sp-5) var(--sp-6);
-  padding-bottom: var(--sp-7);
-}
-
-.asp-puerta {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-  padding-top: var(--sp-4);
-  border-top: var(--border-hairline) solid var(--c-border-strong);
-  color: var(--c-text);
-}
-
-.asp-puerta__titulo {
-  font-family: var(--font-display);
-  font-size: var(--titulo-subseccion);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-heading);
-}
-
-.asp-puerta__titulo span {
-  color: var(--c-accent);
-  transition: transform var(--dur) var(--ease);
-  display: inline-block;
-}
-
-.asp-puerta__texto {
-  font-size: var(--fs-base);
-  line-height: var(--lh-body);
-  color: var(--c-text-muted);
-}
-
-.asp-puerta:hover {
-  border-top-color: var(--c-accent);
-}
-
-.asp-puerta:hover .asp-puerta__titulo span {
-  transform: translateX(var(--sp-1));
-}
-
-@media (min-width: 768px) {
-  .asp-puertas {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .asp-puerta__titulo span {
-    transition: none;
-  }
-}
-
-/* ------------------------------------------------------------------------
-   Recursos: alternativas A (buscador) y B (estantes), 3-12-2026.
-   Provisorio: al elegir una, lo que no se use se borra.
-   --------------------------------------------------------------------- */
-
-.asp-rv-cab {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-6);
-  padding-block: var(--sp-7) var(--sp-5);
-}
-
-.asp-rv-rotulo {
-  margin: 0 0 var(--sp-3);
-  font-family: var(--font-ui);
-  font-size: var(--fs-label);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--c-accent-alt);
-}
-
-/* A: el formulario del archivo, sobre una superficie que lo separa del título */
-.asp-rv-buscador {
-  padding: var(--sp-5);
-  background: var(--c-surface-2);
-  border-radius: var(--radius-4);
-}
-
-.asp-rv-otro {
-  margin: 0;
-  font-family: var(--font-ui);
-  font-size: var(--fs-sm);
-  color: var(--c-text-muted);
-}
-
-.asp-rv-otro a {
-  margin-left: var(--sp-1);
-  font-weight: var(--fw-semibold);
-  color: var(--c-accent);
-}
-
-/* A: índice de conferencias, año en numeral y cantidad a la derecha */
-.asp-rv-indice {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.asp-rv-indice__item {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--sp-1) var(--sp-4);
-  align-items: baseline;
-  padding-block: var(--sp-4);
-  border-bottom: var(--border-hairline) solid var(--c-border);
-  color: var(--c-text);
-  text-decoration: none;
-}
-
-.asp-rv-indice__anio {
-  grid-row: span 2;
-  font-family: var(--font-numeral);
-  font-size: var(--fs-lg);
-  color: var(--c-accent-alt);
-}
-
-.asp-rv-indice__titulo {
-  font-family: var(--font-display);
-  font-size: var(--fs-md);
-  line-height: var(--lh-heading);
-}
-
-.asp-rv-indice__n {
-  font-family: var(--font-ui);
-  font-size: var(--fs-sm);
-  color: var(--c-text-muted);
-}
-
-.asp-rv-indice__item:hover .asp-rv-indice__titulo {
-  color: var(--c-accent);
-}
-
-.asp-rv-temas {
-  margin-bottom: var(--sp-5);
-}
-
-.asp-rv-temas--pie {
-  margin: var(--sp-7) 0 0;
-}
-
-/* B: buscador grande y atajos por orador */
-.asp-rv-busca .asp-buscador__campo {
-  font-size: var(--fs-md);
-}
-
-.asp-rv-atajos .asp-temas {
-  gap: var(--sp-2);
-}
-
-.asp-rv-atajos__mas {
-  border-style: dashed;
-}
-
-/* B: estante de conferencias. El flyer entero sobre una banda tonal de
-   proporción fija, para que la fila se lea pareja (regla 5: nunca se
-   recorta). */
-.asp-rv-estante {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sp-6) var(--sp-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.asp-rv-tapa {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-  color: var(--c-dark-fg);
-  text-decoration: none;
-}
-
-.asp-rv-tapa__visual {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: var(--rv-tapa-ratio);
-  padding: var(--sp-2);
-  background: var(--c-dark-surface);
-  border-radius: var(--radius-3);
-  overflow: hidden;
-}
-
-.asp-rv-tapa__visual .asp-flyer.asp-flyer--natural {
-  width: 100%;
-  height: 100%;
-}
-
-.asp-rv-tapa__visual .asp-flyer.asp-flyer--natural img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.asp-rv-tapa__sin {
-  font-family: var(--font-numeral);
-  font-size: var(--fs-3xl);
-  color: var(--c-dark-muted);
-}
-
-.asp-rv-tapa__titulo {
-  font-family: var(--font-display);
-  font-size: var(--fs-md);
-  line-height: var(--lh-heading);
-}
-
-.asp-rv-tapa__meta {
-  font-family: var(--font-ui);
-  font-size: var(--fs-sm);
-  color: var(--c-dark-muted);
-}
-
-.asp-rv-tapa:hover .asp-rv-tapa__titulo {
-  text-decoration: underline;
-  text-decoration-color: var(--c-dark-rule);
-}
-
-.asp-rv-nota {
-  margin: var(--sp-7) 0 0;
-  font-family: var(--font-ui);
-  font-size: var(--fs-sm);
-  color: var(--c-dark-muted);
-}
-
-.asp-rv-nota a {
-  margin-left: var(--sp-1);
-  color: var(--c-dark-fg);
-}
-
-@media (min-width: 768px) {
-  .asp-rv-buscador {
-    padding: var(--sp-6);
-  }
-
-  .asp-rv-indice {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--sp-7);
-  }
-
-  .asp-rv-estante {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .asp-rv-busca {
-    max-width: var(--w-prose);
-  }
-}
-
-@media (min-width: 1024px) {
-  .asp-rv-buscador .asp-filtros {
-    grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)) auto;
-  }
-
-  .asp-rv-buscador .asp-filtro--texto,
-  .asp-rv-buscador .asp-filtros__acciones {
-    grid-column: auto;
-  }
-
-  .asp-rv-estante {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
 }

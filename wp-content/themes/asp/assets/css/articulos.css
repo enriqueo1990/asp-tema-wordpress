@@ -1,0 +1,2322 @@
+/* ==========================================================================
+   Artículos (/recursos/articulos/) y ficha — rediseño del 3-12-2026.
+   Piezas compartidas. Valores solo desde tokens.css.
+   ========================================================================== */
+
+/* Firma: avatar solo si hay foto, nombre y fecha · minutos */
+.asp-firma {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-family: var(--font-ui);
+}
+
+.asp-firma__foto {
+  flex: none;
+  width: var(--avatar-sm);
+  height: var(--avatar-sm);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.asp-firma__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  line-height: var(--lh-ui);
+}
+
+.asp-firma__nombre {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--c-text);
+}
+
+a.asp-firma__nombre:hover {
+  color: var(--c-accent);
+}
+
+.asp-firma__fecha {
+  font-size: var(--fs-xs);
+  color: var(--c-text-faint);
+}
+
+/* ==========================================================================
+   Artículos · sección 1: cabecera y portada (parts/articulos/portada.php).
+   Teléfono primero: h1, bajada si existe, foto a sangre en 3:2 y el texto
+   debajo. Desde 1024: grilla de 12 columnas; h1 y bajada juntos en 1-7,
+   encima de la foto (1-7) y el texto en 8-12 pegado abajo. El h1 baja a
+   --titulo-seccion y el título de la portada queda en --titulo-pagina:
+   la nota de portada es lo más grande de la pantalla (regla 2).
+   ========================================================================== */
+
+/* --- Contenedor y cabecera ------------------------------------------- */
+.asp-artp {
+  padding-block: var(--sp-6) var(--sp-8);
+}
+
+.asp-artp__cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.asp-artp__h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--titulo-pagina);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--c-text);
+}
+
+.asp-artp__bajada {
+  margin: 0;
+  max-width: var(--artp-bajada-w);
+  font-family: var(--font-body);
+  font-size: var(--texto-destacado);
+  line-height: var(--lh-heading);
+  color: var(--c-text-muted);
+  text-wrap: pretty;
+}
+
+/* --- Portada ---------------------------------------------------------- */
+.asp-artp__pieza {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  margin-top: var(--sp-6);
+}
+
+/* A sangre en el teléfono: sale del gutter del contenedor. */
+.asp-artp__media {
+  margin-inline: calc(-1 * var(--w-gutter));
+  aspect-ratio: var(--ratio-portada);
+  overflow: hidden;
+  background: var(--c-surface-2);
+}
+
+.asp-artp__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--artp-foco);
+}
+
+.asp-artp__texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Tipografía y color: .asp-label.asp-label--acento (base.css). */
+.asp-artp__tema {
+  margin: 0 0 var(--sp-3);
+}
+
+.asp-artp__titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--titulo-seccion);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.asp-artp__enlace {
+  color: var(--c-text);
+  text-decoration: none;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: var(--artp-subrayado-offset);
+}
+
+/* Toda la pieza es el enlace del título. */
+.asp-artp__enlace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.asp-artp__pieza:hover .asp-artp__enlace {
+  text-decoration-line: underline;
+  text-decoration-color: var(--c-accent);
+}
+
+.asp-artp__resumen {
+  margin: var(--sp-4) 0 0;
+  max-width: var(--artp-resumen-w);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--c-text-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--artp-resumen-lineas);
+  line-clamp: var(--artp-resumen-lineas);
+  overflow: hidden;
+}
+
+.asp-artp__firma {
+  margin-top: var(--sp-5);
+}
+
+/* Sin foto: solo texto, con un filete arriba y el título un paso más
+   grande. Ningún hueco donde iba la imagen. */
+.asp-artp__pieza--sin-foto {
+  padding-top: var(--sp-5);
+  border-top: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-artp__pieza--sin-foto .asp-artp__titulo {
+  font-size: var(--titulo-pagina);
+}
+
+/* --- Tableta ---------------------------------------------------------- */
+@media (min-width: 768px) {
+  .asp-artp__media {
+    margin-inline: 0;
+  }
+
+  .asp-artp__resumen {
+    -webkit-line-clamp: unset;
+    line-clamp: none;
+    display: block;
+  }
+}
+
+/* --- Escritorio: 12 columnas ------------------------------------------ */
+@media (min-width: 1024px) {
+  .asp-artp {
+    --artp-gap: var(--sp-5);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--artp-gap);
+    row-gap: var(--sp-7);
+    padding-block: var(--sp-8) var(--sp-9);
+    padding-inline: var(--w-gutter-desktop);
+  }
+
+  /* Cabecera en la columna de la foto: h1 y, debajo, la bajada. */
+  .asp-artp__cabecera {
+    grid-column: 1 / 8;
+    gap: var(--sp-2);
+  }
+
+  .asp-artp__pieza {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    column-gap: var(--artp-gap);
+    margin-top: 0;
+  }
+
+  .asp-artp__h1 {
+    font-size: var(--titulo-seccion);
+  }
+
+  .asp-artp__media {
+    grid-column: 1 / 8;
+  }
+
+  .asp-artp__texto {
+    grid-column: 8 / -1;
+    align-self: end;
+  }
+
+  .asp-artp__titulo,
+  .asp-artp__pieza--sin-foto .asp-artp__titulo {
+    font-size: var(--titulo-pagina);
+    line-height: var(--lh-tight);
+  }
+
+  .asp-artp__resumen {
+    margin-top: var(--sp-5);
+  }
+
+  .asp-artp__firma {
+    margin-top: var(--sp-6);
+  }
+
+  .asp-artp__pieza--sin-foto .asp-artp__texto {
+    grid-column: 1 / 9;
+  }
+}
+
+/* ==========================================================================
+   Artículos · La serie en banda oscura (parts/articulos/serie.php),
+   3-12-2026. Un sumario de revista: la foto de la parte 1 una sola vez,
+   el título, y las partes en orden de lectura con numerales grandes.
+   Teléfono primero; escritorio desde 1024 px.
+   ========================================================================== */
+
+.asp-artserie {
+  background: var(--artserie-bg);
+  color: var(--c-dark-fg);
+  scroll-margin-top: var(--header-h);
+}
+
+.asp-artserie :focus-visible {
+  outline-color: var(--c-focus-ring-inverso);
+}
+
+/* Teléfono: una sola columna. El rótulo se apoya sobre la foto. */
+.asp-artserie__marco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "foto"
+    "rotulo"
+    "cab"
+    "lista"
+    "accion"
+    "otras";
+  max-width: var(--w-page);
+  margin-inline: auto;
+  padding: var(--sp-7) var(--w-gutter);
+}
+
+.asp-artserie--con-foto .asp-artserie__marco {
+  padding-top: 0;
+}
+
+/* --- Foto de la parte 1 -------------------------------------------------- */
+.asp-artserie__foto {
+  grid-area: foto;
+  position: relative;
+  margin-inline: calc(-1 * var(--w-gutter));
+  aspect-ratio: var(--artserie-ratio-foto);
+  overflow: hidden;
+  background: var(--c-dark-surface);
+}
+
+.asp-artserie__foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--artserie-scrim);
+}
+
+.asp-artserie__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Rótulo -------------------------------------------------------------- */
+.asp-artserie__rotulo {
+  grid-area: rotulo;
+  margin: 0 0 var(--sp-3);
+}
+
+.asp-artserie--con-foto .asp-artserie__rotulo {
+  grid-area: foto;
+  align-self: end;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding-bottom: var(--sp-4);
+}
+
+/* --- Cabecera: título, autor, minutos, descripción ----------------------- */
+.asp-artserie__cab {
+  grid-area: cab;
+}
+
+.asp-artserie--con-foto .asp-artserie__cab {
+  padding-top: var(--sp-6);
+}
+
+.asp-artserie__titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--titulo-seccion);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+  color: var(--c-dark-fg);
+}
+
+.asp-artserie__titulo a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.asp-artserie__titulo a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.15em;
+}
+
+.asp-artserie__meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--sp-2);
+  margin: var(--sp-3) 0 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  color: var(--c-dark-muted);
+}
+
+.asp-artserie__autor {
+  color: var(--c-dark-fg);
+  font-weight: var(--fw-medium);
+}
+
+.asp-artserie__autor + .asp-artserie__total::before {
+  content: "·";
+  margin-right: var(--sp-2);
+}
+
+.asp-artserie__desc {
+  max-width: var(--artserie-desc-w);
+  margin-top: var(--sp-4);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--c-dark-muted);
+}
+
+.asp-artserie__desc > * {
+  margin: 0;
+}
+
+.asp-artserie__desc > * + * {
+  margin-top: var(--sp-3);
+}
+
+/* --- Partes en orden de lectura ------------------------------------------ */
+.asp-artserie__partes {
+  grid-area: lista;
+  margin: var(--sp-6) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--border-hairline) solid var(--c-dark-rule);
+}
+
+.asp-artserie__parte {
+  border-bottom: var(--border-hairline) solid var(--c-dark-rule);
+}
+
+.asp-artserie__enlace {
+  display: grid;
+  grid-template-columns: var(--artserie-num-w) minmax(0, 1fr);
+  column-gap: var(--sp-3);
+  align-items: start;
+  min-height: var(--control-h);
+  margin-inline: calc(-1 * var(--sp-3));
+  padding: var(--sp-5) var(--sp-3);
+  color: var(--c-dark-fg);
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.asp-artserie__enlace:hover {
+  background: var(--c-dark-surface);
+}
+
+.asp-artserie__enlace:focus-visible {
+  outline-offset: calc(-1 * var(--focus-offset));
+}
+
+.asp-artserie__num {
+  font-family: var(--font-numeral);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-regular);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: var(--lh-solid);
+  letter-spacing: var(--tracking-display);
+  color: var(--c-dark-muted);
+  transition: color var(--dur) var(--ease);
+}
+
+.asp-artserie__enlace:hover .asp-artserie__num,
+.asp-artserie__enlace:focus-visible .asp-artserie__num {
+  color: var(--c-dark-fg);
+}
+
+.asp-artserie__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.asp-artserie__parte-titulo {
+  font-family: var(--font-display);
+  font-size: var(--titulo-tarjeta);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-heading);
+  text-wrap: pretty;
+}
+
+.asp-artserie__bajada {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--c-dark-muted);
+}
+
+.asp-artserie__enlace:hover .asp-artserie__parte-titulo,
+.asp-artserie__enlace:focus-visible .asp-artserie__parte-titulo {
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.2em;
+}
+
+.asp-artserie__min {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-ui);
+  line-height: var(--lh-ui);
+  color: var(--c-dark-muted);
+}
+
+/* --- Botón y otras series ------------------------------------------------ */
+.asp-artserie__accion {
+  grid-area: accion;
+  margin: var(--sp-6) 0 0;
+}
+
+.asp-artserie__boton {
+  display: flex;
+  width: 100%;
+}
+
+.asp-artserie__otras {
+  grid-area: otras;
+  margin: var(--sp-5) 0 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--c-dark-muted);
+}
+
+.asp-artserie__otras-rotulo {
+  margin-right: var(--sp-1);
+}
+
+.asp-artserie__otras a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  color: var(--c-dark-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--c-dark-border);
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.2em;
+}
+
+.asp-artserie__otras a:hover {
+  text-decoration-color: var(--c-dark-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asp-artserie__enlace,
+  .asp-artserie__num {
+    transition: none;
+  }
+}
+
+/* --- Tableta: el botón deja de ocupar todo el ancho ---------------------- */
+@media (min-width: 768px) {
+  .asp-artserie__boton {
+    display: inline-flex;
+    width: auto;
+  }
+
+  .asp-artserie__marco {
+    padding-inline: var(--w-gutter-desktop);
+  }
+
+  .asp-artserie__foto {
+    margin-inline: calc(-1 * var(--w-gutter-desktop));
+  }
+}
+
+/* --- Escritorio: sumario de revista -------------------------------------- */
+/* Con foto: la imagen 4:5 a la izquierda; a la derecha rótulo, título y
+   el índice de partes. Sin foto: título a la izquierda, partes a la derecha. */
+@media (min-width: 1024px) {
+  .asp-artserie {
+    scroll-margin-top: var(--header-h-desktop);
+  }
+
+  .asp-artserie__marco,
+  .asp-artserie--con-foto .asp-artserie__marco {
+    grid-template-columns: var(--artserie-cols-desktop);
+    column-gap: var(--sp-8);
+    padding-block: var(--sp-9);
+  }
+
+  .asp-artserie__marco {
+    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas:
+      "rotulo lista"
+      "cab    lista"
+      "accion lista"
+      "otras  lista"
+      ".      lista";
+  }
+
+  .asp-artserie--con-foto .asp-artserie__marco {
+    grid-template-rows: auto auto auto auto auto 1fr;
+    grid-template-areas:
+      "foto rotulo"
+      "foto cab"
+      "foto lista"
+      "foto accion"
+      "foto otras"
+      "foto .";
+  }
+
+  .asp-artserie__foto {
+    align-self: start;
+    margin-inline: 0;
+    aspect-ratio: var(--artserie-ratio-foto-desktop);
+  }
+
+  .asp-artserie__foto::after {
+    content: none;
+  }
+
+  .asp-artserie--con-foto .asp-artserie__rotulo {
+    grid-area: rotulo;
+    align-self: start;
+    margin: 0 0 var(--sp-3);
+    padding-bottom: 0;
+  }
+
+  .asp-artserie--con-foto .asp-artserie__cab {
+    padding-top: 0;
+  }
+
+  .asp-artserie__partes {
+    margin-top: var(--sp-7);
+  }
+
+  .asp-artserie:not(.asp-artserie--con-foto) .asp-artserie__partes {
+    margin-top: 0;
+  }
+
+  .asp-artserie__enlace {
+    grid-template-columns: var(--artserie-num-w-desktop) minmax(0, 1fr);
+    column-gap: var(--sp-5);
+    padding-block: var(--sp-5);
+  }
+
+  .asp-artserie__num {
+    font-size: var(--fs-3xl);
+  }
+
+  .asp-artserie__bajada {
+    max-width: var(--w-prose);
+  }
+}
+
+/* ==========================================================================
+   Artículos, sección 3: el índice que escala (3-12-2026).
+   parts/articulos/indice.php y parts/articulo/fila.php.
+   Las reglas generales de .asp-fila (sin .asp-idx delante) refinan la fila
+   también en la ficha («Seguí leyendo»); el margen de fecha y la grilla de
+   tres pistas solo viven dentro de .asp-idx.
+   ========================================================================== */
+
+/* --- Sección ------------------------------------------------------------ */
+.asp-idx {
+  padding-block: var(--sp-7) var(--sp-8);
+}
+
+.asp-idx__cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-4);
+  padding-bottom: var(--sp-4);
+}
+
+.asp-idx__titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--titulo-seccion);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+  color: var(--c-text);
+}
+
+/* Página 2+: el h1, hermano del de Predicaciones */
+.asp-idx__titulo--pagina {
+  font-size: var(--titulo-pagina);
+}
+
+.asp-idx__total {
+  margin-left: var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tracking-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-text-faint);
+  vertical-align: middle;
+}
+
+/* Bajada del h1: debajo, en la misma columna */
+.asp-idx__pagina {
+  flex-basis: 100%;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--c-text-faint);
+}
+
+/* --- Filtros: enlaces de texto, no chips --------------------------------- */
+.asp-idx__filtros {
+  min-width: 0;
+  border-bottom: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-idx__lista-filtros {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.asp-idx__filtro {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  min-height: var(--control-h);
+  padding-block: var(--sp-3);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--tracking-ui);
+  line-height: var(--lh-ui);
+  color: var(--c-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.asp-idx__filtro-n {
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-text-faint);
+}
+
+.asp-idx__filtro:hover .asp-idx__filtro-nombre {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: var(--artidx-subrayado-offset);
+}
+
+.asp-idx__filtro[aria-current="page"] .asp-idx__filtro-nombre {
+  color: var(--c-text);
+  font-weight: var(--fw-medium);
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent);
+  text-decoration-thickness: var(--artidx-subrayado);
+  text-underline-offset: var(--artidx-subrayado-offset);
+}
+
+.asp-idx__filtro:focus-visible {
+  outline: var(--focus-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Tipografía y color: .asp-label .asp-label--acento (base.css) */
+.asp-idx__rotulo {
+  margin: 0;
+}
+
+/* Teléfono: los temas en una sola fila que se desliza, con el borde
+   derecho desvanecido para que se note que sigue. */
+.asp-idx__grupo--temas .asp-idx__rotulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.asp-idx__lista-filtros--temas {
+  display: flex;
+  gap: var(--sp-2);
+  margin-inline: calc(-1 * var(--w-gutter));
+  padding-inline: var(--w-gutter) var(--desvanecido-fila);
+  /* aire para que el anillo de foco no lo recorte el desplazamiento */
+  padding-block: calc(var(--focus-w) + var(--focus-offset));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--w-gutter);
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, var(--c-text) calc(100% - var(--desvanecido-fila)), transparent);
+          mask-image: linear-gradient(to right, var(--c-text) calc(100% - var(--desvanecido-fila)), transparent);
+}
+
+.asp-idx__lista-filtros--temas::-webkit-scrollbar {
+  display: none;
+}
+
+.asp-idx__lista-filtros--temas li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.asp-idx__lista-filtros--temas li + li::before {
+  content: "·" / "";
+  font-family: var(--font-ui);
+  color: var(--c-text-faint);
+}
+
+/* «Por autor»: desplegable bajo la fila de temas */
+.asp-idx__desplegable {
+  border-top: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-idx__resumen-autores {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--control-h);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--tracking-ui);
+  color: var(--c-text-muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.asp-idx__resumen-autores::-webkit-details-marker {
+  display: none;
+}
+
+.asp-idx__resumen-autores::after {
+  content: "+" / "";
+  font-size: var(--fs-md);
+  line-height: var(--lh-solid);
+  color: var(--c-text-faint);
+}
+
+.asp-idx__desplegable[open] > .asp-idx__resumen-autores::after {
+  content: "−" / "";
+}
+
+.asp-idx__resumen-autores:hover {
+  color: var(--c-accent);
+}
+
+.asp-idx__resumen-autores:focus-visible {
+  outline: var(--focus-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.asp-idx__desplegable .asp-idx__lista-filtros {
+  padding-bottom: var(--sp-3);
+}
+
+.asp-idx__desplegable .asp-idx__filtro,
+.asp-idx__grupo--autores .asp-idx__filtro {
+  display: flex;
+  justify-content: space-between;
+  padding-block: var(--sp-2);
+}
+
+/* La lista abierta de autores es la de escritorio */
+.asp-idx__grupo--autores {
+  display: none;
+}
+
+/* --- Lista de filas ------------------------------------------------------ */
+.asp-idx__filas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.asp-idx__filas > li:last-child .asp-fila {
+  border-bottom: 0;
+}
+
+.asp-idx__vacio {
+  margin: 0;
+  padding-block: var(--sp-6);
+  font-size: var(--fs-md);
+  color: var(--c-text-muted);
+}
+
+.asp-idx__vacio a {
+  display: inline-block;
+  margin-left: var(--sp-2);
+  color: var(--c-accent);
+}
+
+/* --- Paginación ---------------------------------------------------------- */
+.asp-idx__paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-5);
+  border-top: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-idx__paginacion .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--control-h);
+  min-height: var(--control-h);
+  padding-inline: var(--sp-2);
+  font-family: var(--font-numeral);
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-text-muted);
+  text-decoration: none;
+}
+
+.asp-idx__paginacion .prev,
+.asp-idx__paginacion .next {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--tracking-ui);
+  color: var(--c-accent);
+}
+
+.asp-idx__paginacion .next {
+  margin-left: auto;
+}
+
+.asp-idx__paginacion a.page-numbers:hover {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: var(--artidx-titulo-offset);
+}
+
+.asp-idx__paginacion .page-numbers.current {
+  color: var(--c-text);
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent);
+  text-decoration-thickness: var(--artidx-subrayado);
+  text-underline-offset: var(--artidx-subrayado-offset);
+}
+
+.asp-idx__paginacion a.page-numbers:focus-visible {
+  outline: var(--focus-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* --- La fila (también en la ficha) -------------------------------------- */
+.asp-fila {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--w-miniatura-fila);
+  grid-template-areas:
+    "cab     media"
+    "resumen resumen"
+    "meta    meta";
+  column-gap: var(--sp-4);
+  row-gap: var(--sp-2);
+  align-items: start;
+  padding-block: var(--sp-5);
+  border-bottom: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-fila--sin-foto {
+  grid-template-areas:
+    "cab     cab"
+    "resumen resumen"
+    "meta    meta";
+}
+
+.asp-fila__margen {
+  display: none;
+}
+
+.asp-fila__cab {
+  grid-area: cab;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+/* Tipografía y color: .asp-label .asp-label--acento (base.css) */
+.asp-fila__tema {
+  margin: 0;
+  line-height: var(--lh-ui);
+}
+
+.asp-fila__titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--titulo-tarjeta);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+  text-wrap: pretty;
+}
+
+.asp-fila__titulo a {
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.asp-fila__titulo a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.asp-fila:hover .asp-fila__titulo a {
+  color: var(--c-text);
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent);
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: var(--artidx-titulo-offset);
+}
+
+/* Foco: el enlace del título cubre la fila, así que el anillo va en la fila. */
+.asp-fila__titulo a:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent);
+  text-decoration-thickness: var(--artidx-subrayado);
+  text-underline-offset: var(--artidx-titulo-offset);
+}
+
+.asp-fila:has(.asp-fila__titulo a:focus-visible) {
+  outline: var(--focus-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.asp-fila__foto {
+  grid-area: media;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio-fila);
+  object-fit: cover;
+  border-radius: var(--radius-2);
+}
+
+.asp-fila__resumen {
+  grid-area: resumen;
+  display: -webkit-box;
+  max-width: 60ch;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--c-text-muted);
+}
+
+.asp-fila__meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--sp-2);
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-ui);
+  line-height: var(--lh-ui);
+  color: var(--c-text-faint);
+}
+
+.asp-fila__meta > * + *::before {
+  content: "·" / "";
+  margin-right: var(--sp-2);
+}
+
+.asp-fila__autor {
+  color: var(--c-text-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .asp-idx__filtro-nombre,
+  .asp-fila__titulo a {
+    transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+  }
+}
+
+/* --- Tableta ------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .asp-fila__titulo {
+    font-size: var(--titulo-subseccion);
+  }
+
+  .asp-fila__resumen {
+    font-size: var(--fs-base);
+  }
+}
+
+/* --- Escritorio: filtros a la izquierda, fijos; la lista a la derecha --- */
+@media (min-width: 1024px) {
+  .asp-idx {
+    padding-block: var(--sp-9);
+  }
+
+  .asp-idx__titulo--pagina {
+    font-size: var(--titulo-seccion);
+  }
+
+  .asp-idx__cab {
+    padding-bottom: var(--sp-5);
+    border-bottom: var(--border-hairline) solid var(--c-border);
+  }
+
+  .asp-idx__cuerpo {
+    display: grid;
+    grid-template-columns: var(--w-col-cabeza) minmax(0, 1fr);
+    column-gap: var(--sp-8);
+    align-items: start;
+  }
+
+  .asp-idx__cuerpo--sin-filtros {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .asp-idx__filtros {
+    position: sticky;
+    top: calc(var(--header-h-desktop) + var(--sp-5));
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+    padding-top: var(--sp-5);
+    border-bottom: 0;
+  }
+
+  .asp-idx__grupo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .asp-idx__grupo--temas .asp-idx__rotulo {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .asp-idx__lista-filtros--temas {
+    display: block;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+    -webkit-mask-image: none;
+            mask-image: none;
+  }
+
+  .asp-idx__lista-filtros--temas li {
+    display: block;
+  }
+
+  .asp-idx__lista-filtros--temas li + li::before {
+    content: none;
+  }
+
+  .asp-idx__grupo .asp-idx__filtro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 0;
+    white-space: normal;
+  }
+
+  .asp-idx__desplegable {
+    display: none;
+  }
+
+  .asp-idx__grupo--autores {
+    display: flex;
+  }
+
+  /* La fila del índice: fecha en el margen, texto, miniatura */
+  .asp-idx .asp-fila {
+    grid-template-columns: var(--artidx-fecha-w) minmax(0, 1fr) var(--w-miniatura-fila-desktop);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "margen cab     media"
+      "margen resumen media"
+      "margen meta    media";
+    column-gap: var(--sp-6);
+    row-gap: var(--sp-3);
+    padding-block: var(--sp-6);
+  }
+
+  .asp-idx .asp-fila--sin-foto {
+    grid-template-columns: var(--artidx-fecha-w) minmax(0, 1fr);
+    grid-template-areas:
+      "margen cab"
+      "margen resumen"
+      "margen meta";
+  }
+
+  .asp-idx .asp-fila__margen {
+    grid-area: margen;
+    display: block;
+    padding-top: var(--sp-1);
+    font-family: var(--font-ui);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-ui);
+    line-height: var(--lh-ui);
+    font-variant-numeric: tabular-nums;
+    color: var(--c-text-faint);
+  }
+
+  .asp-idx .asp-fila__fecha {
+    display: none;
+  }
+
+  .asp-idx .asp-fila__fecha:first-child + *::before {
+    content: none;
+  }
+
+  .asp-idx .asp-fila__titulo {
+    font-size: var(--fs-xl);
+  }
+}
+
+/* ==========================================================================
+   Artículos · secciones 4 y 5 (parts/articulos/autores.php y puerta.php).
+
+   4. «Quiénes escriben»: la única superficie tonal clara de la página, a
+      sangre. En el teléfono, lista de filas (retrato a la izquierda, texto
+      a la derecha); desde 1024, el h2 en una columna angosta a la izquierda
+      (el mismo margen que los filtros del índice) y los autores apilados en
+      columnas auto-fill, alineadas a la izquierda: nada de grilla centrada
+      de «equipo». Sin foto no hay avatar genérico: el texto queda en la
+      misma línea que el de los demás.
+   5. Puerta a Predicaciones: una franja de texto entre filetes, la pieza más
+      liviana, a propósito: pausa antes del pie oscuro.
+
+   Contraste medido (3-12-2026) sobre --c-surface #F5F6FA: --c-text 16,7:1;
+   --c-text-muted 6,4:1; --c-text-faint 5,0:1; --c-accent 10,3:1;
+   --c-accent-alt 7,4:1. Todos AA para texto chico.
+   ========================================================================== */
+
+/* --- 4. Quiénes escriben ---------------------------------------------- */
+.asp-arta {
+  background: var(--c-surface);
+  padding-block: var(--sp-7);
+}
+
+.asp-arta__titulo {
+  margin: 0 0 var(--sp-5);
+  font-family: var(--font-display);
+  font-size: var(--titulo-seccion);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+  color: var(--c-text);
+}
+
+.asp-arta__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+/* Fila: retrato | texto. Sin foto, el texto cae en la segunda columna
+   igual, así los nombres quedan sobre la misma vertical. */
+.asp-arta__autor {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--arta-retrato) minmax(0, 1fr);
+  column-gap: var(--sp-5);
+  align-items: center;
+  padding-block: var(--sp-5);
+  border-top: var(--border-hairline) solid var(--c-border-strong);
+}
+
+.asp-arta__autor:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.asp-arta__autor:last-child {
+  padding-bottom: 0;
+}
+
+.asp-arta__texto {
+  grid-column: 2;
+  min-width: 0;
+}
+
+/* Si nadie tiene foto, la columna del retrato no existe. */
+.asp-arta__lista--sin-retratos .asp-arta__autor {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.asp-arta__lista--sin-retratos .asp-arta__texto {
+  grid-column: 1;
+}
+
+.asp-arta__retrato {
+  grid-column: 1;
+  display: block;
+  width: var(--arta-retrato);
+  height: var(--arta-retrato);
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  background: var(--c-surface-2);
+}
+
+.asp-arta__nombre {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--titulo-tarjeta);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+}
+
+/* Toda la fila es el enlace; el anillo de foco se dibuja en el nombre. */
+.asp-arta__enlace {
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.asp-arta__enlace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.asp-arta__enlace:focus-visible {
+  outline: none;
+}
+
+.asp-arta__autor:has(.asp-arta__enlace:focus-visible) .asp-arta__enlace {
+  outline: var(--focus-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.asp-arta__cargo {
+  margin: var(--sp-1) 0 0;
+  max-width: var(--arta-texto-w);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  color: var(--c-text-muted);
+}
+
+.asp-arta__cuenta {
+  margin: var(--sp-2) 0 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-ui);
+  line-height: var(--lh-ui);
+  color: var(--c-text-muted);
+}
+
+.asp-arta__flecha {
+  color: var(--c-accent);
+}
+
+.asp-arta__flecha,
+.asp-artpu__flecha {
+  display: inline-block;
+  transition: transform var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  .asp-arta__autor:hover .asp-arta__enlace {
+    text-decoration: underline;
+    text-decoration-thickness: var(--arta-subrayado-grosor);
+    text-underline-offset: var(--arta-subrayado-offset);
+  }
+
+  .asp-arta__autor:hover .asp-arta__flecha {
+    transform: translateX(var(--arta-flecha-corrimiento));
+  }
+}
+
+/* --- 5. Puerta a Predicaciones ---------------------------------------- */
+.asp-artpu {
+  padding-block: var(--sp-7);
+}
+
+.asp-artpu__enlace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "rotulo rotulo"
+    "linea  flecha";
+  column-gap: var(--sp-4);
+  row-gap: var(--sp-2);
+  align-items: end;
+  padding-block: var(--sp-6);
+  border-block: var(--border-hairline) solid var(--c-border-strong);
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.asp-artpu__rotulo {
+  grid-area: rotulo;
+}
+
+.asp-artpu__linea {
+  grid-area: linea;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--sp-3);
+  row-gap: var(--sp-1);
+}
+
+.asp-artpu__titulo {
+  font-family: var(--font-display);
+  font-size: var(--titulo-subseccion);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+  max-width: var(--artpu-titulo-w);
+}
+
+.asp-artpu__cuenta {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--tracking-ui);
+  line-height: var(--lh-ui);
+  color: var(--c-text-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.asp-artpu__flecha {
+  grid-area: flecha;
+  font-family: var(--font-display);
+  font-size: var(--titulo-subseccion);
+  line-height: var(--lh-heading);
+  color: var(--c-accent);
+}
+
+@media (hover: hover) {
+  .asp-artpu__enlace:hover .asp-artpu__titulo {
+    text-decoration: underline;
+    text-decoration-thickness: var(--arta-subrayado-grosor);
+    text-underline-offset: var(--arta-subrayado-offset);
+  }
+
+  .asp-artpu__enlace:hover .asp-artpu__flecha {
+    transform: translateX(var(--arta-flecha-corrimiento));
+  }
+}
+
+/* --- Escritorio ------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .asp-arta {
+    padding-block: var(--sp-9);
+  }
+
+  .asp-arta__interior {
+    display: grid;
+    grid-template-columns: var(--w-col-cabeza) minmax(0, 1fr);
+    column-gap: var(--sp-8);                  /* el mismo hueco que filtros | índice */
+    align-items: start;
+  }
+
+  .asp-arta__titulo {
+    margin: 0;
+  }
+
+  /* Columnas auto-fill: con pocos autores sobra lugar a la derecha, no se
+     estiran ni se centran. Cada autor ocupa dos filas de una subgrilla
+     (retrato / texto), así un autor sin foto alinea el nombre con los
+     demás en vez de subir. */
+  .asp-arta__lista {
+    grid-template-columns: repeat(auto-fill, minmax(var(--arta-col-min), 1fr));
+    column-gap: var(--sp-7);
+    row-gap: var(--sp-8);
+  }
+
+  .asp-arta__autor,
+  .asp-arta__lista--sin-retratos .asp-arta__autor {
+    grid-row: span 2;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    row-gap: var(--sp-5);
+    align-items: start;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .asp-arta__lista--sin-retratos .asp-arta__autor {
+    grid-row: span 1;
+    grid-template-rows: auto;
+  }
+
+  .asp-arta__retrato {
+    grid-column: 1;
+    grid-row: 1;
+    width: var(--avatar-xl);
+    height: var(--avatar-xl);
+  }
+
+  .asp-arta__texto {
+    grid-column: 1;
+    grid-row: 2;
+    padding-top: var(--sp-4);
+    border-top: var(--border-hairline) solid var(--c-border-strong);
+  }
+
+  .asp-arta__lista--sin-retratos .asp-arta__texto {
+    grid-row: 1;
+  }
+
+  .asp-artpu {
+    padding-block: var(--sp-8);
+  }
+
+  .asp-artpu__enlace {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas:
+      "rotulo rotulo rotulo rotulo rotulo rotulo rotulo rotulo . . . ."
+      "linea  linea  linea  linea  linea  linea  linea  linea  . . . flecha";
+    column-gap: var(--sp-5);
+    padding-block: var(--sp-7);
+  }
+
+  .asp-artpu__titulo,
+  .asp-artpu__flecha {
+    font-size: var(--titulo-seccion);
+  }
+
+  .asp-artpu__titulo {
+    max-width: none;
+  }
+
+  .asp-artpu__flecha {
+    justify-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asp-arta__flecha,
+  .asp-artpu__flecha {
+    transition: none;
+  }
+
+  .asp-arta__autor:hover .asp-arta__flecha,
+  .asp-artpu__enlace:hover .asp-artpu__flecha {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Sección art-ficha: la ficha del artículo (single.php), 3-12-2026.
+   Teléfono primero; escritorio desde 1024 px. Los estilos viejos de la
+   ficha (.asp-articulo*, .asp-grid-articulo, .asp-aside-caja…) ya no se
+   usan acá; .asp-prose sí, y se ajusta bajo .asp-ficha-art.
+   ========================================================================== */
+
+/* --- Estructura -------------------------------------------------------- */
+.asp-ficha-art {
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--sp-6) var(--sp-8);
+}
+
+.asp-ficha-art__cabecera,
+.asp-ficha-art__lectura,
+.asp-ficha-art__pie-articulo {
+  width: 100%;
+  max-width: var(--w-lectura);
+  margin-inline: auto;
+}
+
+.asp-ficha-art__margen {
+  display: none;
+}
+
+/* --- Cabecera ---------------------------------------------------------- */
+.asp-ficha-art__cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+/* Una sola línea de rótulo: «Artículos · Serie, parte 2 de 3» (o el tema).
+   La tipografía y el color son de .asp-label--acento. */
+.asp-ficha-art__ruta-lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--sp-2);
+  margin: 0 0 calc(-1 * var(--sp-2));
+  padding: 0;
+  list-style: none;
+}
+
+.asp-ficha-art__ruta-lista li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.asp-ficha-art__ruta-lista li + li::before {
+  content: "·";
+  color: var(--c-text-faint);
+}
+
+.asp-ficha-art__ruta-lista a,
+.asp-ficha-art__ruta-lista span {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  color: inherit;
+  text-decoration: none;
+}
+
+.asp-ficha-art__ruta-lista a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.3em;
+}
+
+.asp-ficha-art__titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--titulo-pagina);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.asp-ficha-art__bajada {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--texto-destacado);
+  line-height: var(--lh-heading);
+  color: var(--c-text-muted);
+  text-wrap: pretty;
+}
+
+.asp-ficha-art__firma {
+  margin-top: var(--sp-2);
+}
+
+/* --- Foto: después de la firma, a sangre en el teléfono ---------------- */
+.asp-ficha-art__foto {
+  margin: var(--sp-6) calc(-1 * var(--w-gutter)) 0;
+}
+
+.asp-ficha-art__foto-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio-portada);
+  object-fit: cover;
+}
+
+.asp-ficha-art__pie {
+  margin-top: var(--sp-2);
+  padding-inline: var(--w-gutter);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-ui);
+  color: var(--c-text-muted);
+}
+
+/* --- Cuerpo ------------------------------------------------------------ */
+.asp-ficha-art__lectura {
+  margin-top: var(--sp-6);
+}
+
+.asp-ficha-art .asp-ficha-art__prosa {
+  max-width: none;
+  font-family: var(--font-body);
+  font-size: var(--fs-lectura);
+  line-height: var(--lh-lectura);
+  overflow-wrap: break-word;
+}
+
+.asp-ficha-art .asp-ficha-art__prosa > * + * {
+  margin-top: 1em;
+}
+
+/* Primer nivel (sección) y segundo (subsección): el filtro de la ficha
+   sube los h3/h4 importados a h2/h3 cuando el texto no trae h2. */
+.asp-ficha-art .asp-ficha-art__prosa h2 {
+  margin-top: var(--sp-8);
+  font-family: var(--font-display);
+  font-size: var(--titulo-seccion);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+}
+
+/* Negritas sueltas dentro de un subtítulo importado: el peso lo da el nivel */
+.asp-ficha-art .asp-ficha-art__prosa :is(h2, h3, h4) :is(strong, b) {
+  font-weight: inherit;
+}
+
+.asp-ficha-art .asp-ficha-art__prosa :is(h3, h4) {
+  margin-top: var(--sp-6);
+  font-family: var(--font-display);
+  font-size: var(--titulo-tarjeta);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+.asp-ficha-art .asp-ficha-art__prosa > :first-child {
+  margin-top: 0;
+}
+
+.asp-ficha-art .asp-ficha-art__prosa :is(h2, h3, h4) + * {
+  margin-top: var(--sp-3);
+}
+
+/* Los artículos migrados abren con un h5 que hace de bajada
+   («Una perspectiva desde las epístolas pastorales»): se lee como tal. */
+.asp-ficha-art .asp-ficha-art__prosa > :is(h5, h6):first-child {
+  font-family: var(--font-display);
+  font-size: var(--texto-destacado);
+  font-style: italic;
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  color: var(--c-text-muted);
+}
+
+.asp-ficha-art .asp-ficha-art__prosa > :is(h5, h6):not(:first-child) {
+  margin-top: var(--sp-6);
+  font-family: var(--font-ui);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--c-accent-alt);
+}
+
+.asp-ficha-art .asp-ficha-art__prosa blockquote {
+  margin-inline: 0;
+  padding: 0 0 0 var(--sp-5);
+  background: none;
+  border-radius: 0;
+  border-left: var(--border-cita) solid var(--c-accent-alt);
+  font-family: var(--font-display);
+  font-size: var(--fs-lectura);
+  font-style: italic;
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-lectura);
+}
+
+.asp-ficha-art .asp-ficha-art__prosa blockquote > * + * {
+  margin-top: 1em;
+}
+
+.asp-ficha-art .asp-ficha-art__prosa :is(ul, ol):not(.asp-lista-num) li + li {
+  margin-top: var(--sp-2);
+}
+
+.asp-ficha-art .asp-ficha-art__prosa img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Llamadas de nota: el mismo tamaño visual, con un área de 24×24 que
+   sale del padding (el margen negativo lo descuenta del renglón). */
+.asp-ficha-art .asp-ficha-art__prosa sup a,
+.asp-ficha-art .asp-ficha-art__prosa .asp-ficha-art__llamada {
+  padding: var(--llamada-pad-b) var(--llamada-pad-i);
+  margin-inline: calc(-1 * var(--llamada-pad-i));
+  box-shadow: none;
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  color: var(--c-accent);
+  text-decoration: none;
+}
+
+.asp-ficha-art .asp-ficha-art__prosa .asp-ficha-art__llamada:hover {
+  text-decoration: underline;
+}
+
+.asp-ficha-art .asp-ficha-art__prosa :target {
+  scroll-margin-top: calc(var(--header-h-desktop) + var(--sp-5));
+}
+
+/* Notas al pie migradas: un filete corto y el texto en voz baja */
+.asp-ficha-art .asp-ficha-art__prosa hr {
+  width: var(--sp-8);
+  height: 0;
+  margin: var(--sp-7) 0 var(--sp-5);
+  border: 0;
+  border-top: var(--border-hairline) solid var(--c-border-strong);
+}
+
+.asp-ficha-art .asp-ficha-art__prosa .asp-ficha-art__nota {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--c-text-muted);
+}
+
+.asp-ficha-art__nota-num {
+  margin-right: var(--sp-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+}
+
+.asp-ficha-art .asp-ficha-art__prosa .asp-ficha-art__nota-volver {
+  padding: var(--llamada-pad-b) var(--llamada-pad-i);
+  box-shadow: none;
+  font-family: var(--font-ui);
+  color: var(--c-accent);
+  text-decoration: none;
+}
+
+/* --- Índice plegado (teléfono): entre la foto y el cuerpo -------------- */
+.asp-ficha-art-indice--plegado {
+  margin-bottom: var(--sp-6);
+  border-block: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-ficha-art-indice--plegado summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--control-h);
+  padding-block: var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+}
+
+.asp-ficha-art-indice--plegado summary::-webkit-details-marker {
+  display: none;
+}
+
+.asp-ficha-art-indice__titulo {
+  font-weight: var(--fw-semibold);
+  color: var(--c-text);
+}
+
+.asp-ficha-art-indice__cuenta {
+  color: var(--c-text-faint);
+}
+
+.asp-ficha-art-indice--plegado summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-solid);
+  color: var(--c-accent);
+}
+
+.asp-ficha-art-indice--plegado[open] summary::after {
+  content: "−";
+}
+
+.asp-ficha-art-indice__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: asp-indice;
+}
+
+.asp-ficha-art-indice--plegado .asp-ficha-art-indice__lista {
+  padding-bottom: var(--sp-4);
+}
+
+.asp-ficha-art-indice__lista a {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-h);
+  padding-block: var(--sp-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-base);
+  line-height: var(--lh-heading);
+  color: var(--c-text-muted);
+  text-decoration: none;
+}
+
+.asp-ficha-art-indice__lista .asp-ficha-art-indice__sub a {
+  padding-left: var(--sp-4);
+  color: var(--c-text-faint);
+}
+
+.asp-ficha-art-indice__lista a:hover,
+.asp-ficha-art-indice__lista .asp-ficha-art-indice__sub a:hover {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.2em;
+}
+
+/* --- Compartir --------------------------------------------------------- */
+.asp-ficha-art-compartir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3) var(--sp-5);
+  margin-top: var(--sp-7);
+  padding-top: var(--sp-5);
+  border-top: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-ficha-art-compartir__rotulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-style: italic;
+  color: var(--c-text-muted);
+}
+
+.asp-ficha-art-compartir__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.asp-ficha-art-compartir__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-h);
+  padding-inline: var(--control-px);
+  border: var(--border-hairline) solid var(--c-border-strong);
+  border-radius: var(--radius-3);
+  background: var(--c-bg);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--c-accent);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.asp-ficha-art-compartir__boton:hover {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+.asp-ficha-art-compartir__boton--nativo {
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+
+.asp-ficha-art-compartir__boton--nativo:hover {
+  border-color: var(--c-text);
+  background: var(--c-text);
+  color: var(--c-accent-ink);
+}
+
+.asp-ficha-art-compartir__boton[hidden] {
+  display: none;
+}
+
+/* --- Serie: sumario en banda oscura corta, al pie ---------------------- */
+.asp-ficha-art__pie-articulo {
+  display: flex;
+  flex-direction: column;
+}
+
+.asp-ficha-art-serie {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin: var(--sp-8) calc(-1 * var(--w-gutter)) 0;
+  padding: var(--sp-7) var(--w-gutter);
+  background: var(--c-dark-bg);
+  color: var(--c-dark-fg);
+}
+
+.asp-ficha-art-serie :focus-visible {
+  outline-color: var(--c-focus-ring-inverso);
+}
+
+.asp-ficha-art-serie__rotulo {
+  margin: 0;
+}
+
+.asp-ficha-art-serie__titulo {
+  margin: 0 0 var(--sp-3);
+  font-family: var(--font-display);
+  font-size: var(--titulo-seccion);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  text-wrap: balance;
+}
+
+.asp-ficha-art-serie__titulo a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  color: var(--c-dark-fg);
+  text-decoration: none;
+}
+
+.asp-ficha-art-serie__titulo a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.2em;
+}
+
+.asp-ficha-art-serie__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.asp-ficha-art-serie__parte a {
+  display: grid;
+  grid-template-columns: var(--w-numeral-serie) minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: baseline;
+  padding-block: var(--sp-4);
+  text-decoration: none;
+}
+
+.asp-ficha-art-serie .asp-ficha-art-serie__parte {
+  border-top: var(--border-hairline) solid var(--c-dark-rule);
+}
+
+.asp-ficha-art-serie .asp-ficha-art-serie__parte:last-child {
+  border-bottom: var(--border-hairline) solid var(--c-dark-rule);
+}
+
+.asp-ficha-art-serie__num {
+  font-family: var(--font-numeral);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-solid);
+  font-variant-numeric: tabular-nums;
+}
+
+.asp-ficha-art-serie__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.asp-ficha-art-serie__parte-titulo {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  line-height: var(--lh-heading);
+}
+
+.asp-ficha-art-serie__bajada {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-style: italic;
+  line-height: var(--lh-heading);
+  color: var(--c-dark-muted);
+}
+
+/* En la banda oscura */
+.asp-ficha-art-serie .asp-ficha-art-serie__num {
+  color: var(--c-dark-muted);
+}
+
+.asp-ficha-art-serie .asp-ficha-art-serie__parte-titulo {
+  color: var(--c-dark-fg);
+}
+
+.asp-ficha-art-serie .asp-ficha-art-serie__parte a:hover .asp-ficha-art-serie__parte-titulo {
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.2em;
+}
+
+.asp-ficha-art-serie .is-actual .asp-ficha-art-serie__num {
+  color: var(--c-dark-fg);
+}
+
+.asp-ficha-art-serie .is-actual .asp-ficha-art-serie__parte-titulo {
+  font-style: italic;
+}
+
+.asp-ficha-art-serie__seguir {
+  display: flex;
+  width: 100%;
+  margin-top: var(--sp-5);
+}
+
+/* --- Autor al pie, sobre filete, sin caja ------------------------------ */
+/* En el teléfono la foto acompaña a nombre y cargo, y la bio toma todo
+   el ancho; desde tableta, la foto queda al costado de todo. */
+.asp-ficha-art-autor {
+  display: grid;
+  grid-template-columns: var(--avatar-lg) minmax(0, 1fr);
+  grid-template-areas:
+    "foto nombre"
+    "foto cargo"
+    "bio  bio"
+    "mas  mas";
+  grid-template-rows: auto 1fr;
+  column-gap: var(--sp-5);
+  row-gap: var(--sp-1);
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-6);
+  border-top: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-ficha-art-autor--sin-foto {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "nombre" "cargo" "bio" "mas";
+  grid-template-rows: none;
+}
+
+.asp-ficha-art-autor__texto {
+  display: contents;
+}
+
+.asp-ficha-art-autor__foto {
+  grid-area: foto;
+  align-self: start;
+  display: block;
+  width: var(--avatar-lg);
+  height: var(--avatar-lg);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.asp-ficha-art-autor__nombre {
+  grid-area: nombre;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--titulo-tarjeta);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-heading);
+}
+
+.asp-ficha-art-autor__nombre a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.asp-ficha-art-autor__nombre a:hover {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.2em;
+}
+
+.asp-ficha-art-autor__cargo {
+  grid-area: cargo;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  color: var(--c-text-muted);
+}
+
+.asp-ficha-art-autor__bio {
+  grid-area: bio;
+  margin: var(--sp-4) 0 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  color: var(--c-text-muted);
+}
+
+.asp-ficha-art-autor__mas {
+  grid-area: mas;
+  min-height: var(--control-h);
+}
+
+/* --- Seguí leyendo ----------------------------------------------------- */
+.asp-ficha-art-seguir {
+  padding-block: var(--sp-7) var(--sp-8);
+  border-top: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-ficha-art-seguir__cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-5);
+  margin-bottom: var(--sp-2);
+}
+
+.asp-ficha-art-seguir__titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--titulo-seccion);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+}
+
+.asp-ficha-art-seguir__lista .asp-fila:last-child {
+  border-bottom: 0;
+}
+
+/* --- Tableta ----------------------------------------------------------- */
+@media (min-width: 768px) {
+  .asp-ficha-art__foto {
+    margin-inline: 0;
+  }
+
+  .asp-ficha-art__pie {
+    padding-inline: 0;
+  }
+
+  .asp-ficha-art-serie {
+    margin-inline: 0;
+    padding: var(--sp-7);
+  }
+
+  .asp-ficha-art-autor {
+    grid-template-areas:
+      "foto nombre"
+      "foto cargo"
+      "foto bio"
+      "foto mas";
+    grid-template-rows: none;
+    align-content: start;
+  }
+
+  .asp-ficha-art-autor__bio {
+    margin-top: var(--sp-3);
+  }
+
+  .asp-ficha-art-serie__seguir {
+    display: inline-flex;
+    width: auto;
+    align-self: flex-start;
+  }
+}
+
+/* --- Escritorio -------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .asp-ficha-art {
+    padding-block: var(--sp-8) var(--sp-9);
+  }
+
+  .asp-ficha-art__cabecera {
+    gap: var(--sp-5);
+  }
+
+  .asp-ficha-art__foto {
+    width: 100%;
+    max-width: var(--w-foto-ficha);
+    margin: var(--sp-7) auto 0;
+  }
+
+  .asp-ficha-art__lectura {
+    margin-top: var(--sp-7);
+  }
+
+  /* Sin margen, nada que pliegue: el índice va en el margen */
+  .asp-ficha-art-indice--plegado {
+    display: none;
+  }
+
+  /* Con índice: la columna de lectura y, a su derecha, el margen.
+     El grupo va centrado; título, firma y cuerpo comparten eje. */
+  .asp-ficha-art--con-margen .asp-ficha-art__cabecera,
+  .asp-ficha-art--con-margen .asp-ficha-art__pie-articulo {
+    max-width: calc(var(--w-lectura) + var(--sp-8) + var(--w-aside));
+    padding-right: calc(var(--sp-8) + var(--w-aside));
+  }
+
+  .asp-ficha-art--con-margen .asp-ficha-art__foto {
+    max-width: calc(var(--w-lectura) + var(--sp-8) + var(--w-aside));
+  }
+
+  .asp-ficha-art--con-margen .asp-ficha-art__lectura {
+    display: grid;
+    grid-template-columns: minmax(0, var(--w-lectura)) minmax(0, var(--w-aside));
+    gap: var(--sp-8);
+    max-width: calc(var(--w-lectura) + var(--sp-8) + var(--w-aside));
+  }
+
+  .asp-ficha-art__margen {
+    position: sticky;
+    top: calc(var(--header-h-desktop) + var(--sp-6));
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-7);
+    max-height: calc(100vh - var(--header-h-desktop) - var(--sp-8));
+    overflow-y: auto;
+  }
+
+  .asp-ficha-art-indice__rotulo {
+    margin: 0 0 var(--sp-2);
+  }
+
+  .asp-ficha-art-indice--margen .asp-ficha-art-indice__lista a {
+    padding-block: var(--sp-1);
+    font-size: var(--fs-sm);
+  }
+
+  /* Seguí leyendo: tres columnas, miniatura arriba (la única grilla) */
+  .asp-ficha-art-seguir {
+    padding-block: var(--sp-8) var(--sp-9);
+  }
+
+  .asp-ficha-art-seguir__cab {
+    margin-bottom: var(--sp-6);
+  }
+
+  .asp-ficha-art-seguir__lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-7);
+  }
+
+  .asp-ficha-art-seguir__lista .asp-fila,
+  .asp-ficha-art-seguir__lista .asp-fila--sin-foto {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "media"
+      "cab"
+      "resumen"
+      "meta";
+    row-gap: var(--sp-3);
+    padding-block: 0;
+    border-bottom: 0;
+  }
+
+  .asp-ficha-art-seguir__lista .asp-fila__foto {
+    margin-bottom: var(--sp-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asp-ficha-art-compartir__boton {
+    transition: none;
+  }
+}

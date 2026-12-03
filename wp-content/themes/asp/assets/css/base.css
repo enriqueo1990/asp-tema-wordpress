@@ -69,8 +69,8 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--c-focus-ring);
-  outline-offset: 3px;
+  outline: var(--focus-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 /* Sobre fondos oscuros y fotos el anillo azul no se veía (1,0:1 sobre la
@@ -139,9 +139,18 @@ summary::-webkit-details-marker {
   color: var(--c-text-muted);
 }
 
-.asp-label--strong {
+/* Rótulo de sección (3-12-2026): el único rótulo de Predicaciones y
+   Artículos. Violeta y semibold; sobre banda oscura, gris claro. */
+.asp-label--acento,
+:where(h2, h3, h4).asp-label--acento {
   font-weight: var(--fw-semibold);
-  color: inherit;
+  color: var(--c-accent-alt);
+}
+
+.asp-label--oscuro,
+:where(h2, h3, h4).asp-label--oscuro {
+  font-weight: var(--fw-semibold);
+  color: var(--c-dark-muted);
 }
 
 .asp-muted {

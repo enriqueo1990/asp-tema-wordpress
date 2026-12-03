@@ -105,7 +105,26 @@ function asp_url_eventos(): string {
 }
 
 /**
- * URL del listado de recursos (la página de entradas) o la home.
+ * ¿La vista es de Predicaciones (archivo o ficha)? Para el menú.
+ *
+ * @return bool
+ */
+function asp_vista_predicaciones(): bool {
+	return is_post_type_archive( 'predicacion' ) || is_singular( 'predicacion' );
+}
+
+/**
+ * ¿La vista es de Artículos (archivo, ficha, tema, serie o autor)?
+ *
+ * @return bool
+ */
+function asp_vista_articulos(): bool {
+	return is_home() || is_singular( 'post' ) || is_category() || is_tag() || is_tax( 'serie' ) || is_author();
+}
+
+/**
+ * URL de la página de entradas (/recursos/). Desde el 3-12-2026 esa
+ * dirección redirige a Predicaciones; se mantiene para las reglas.
  *
  * @return string
  */
@@ -156,11 +175,20 @@ function asp_menu_items_fallback(): array {
 		];
 	}
 
+	/* Desde el 3-12-2026 Recursos son dos entradas: Predicaciones y Artículos. */
+	if ( get_posts( [ 'post_type' => 'predicacion', 'posts_per_page' => 1, 'post_status' => 'publish', 'fields' => 'ids' ] ) ) {
+		$items[] = [
+			'url'    => (string) get_post_type_archive_link( 'predicacion' ),
+			'label'  => __( 'Predicaciones', 'asp' ),
+			'actual' => asp_vista_predicaciones(),
+		];
+	}
+
 	if ( (int) get_option( 'page_for_posts' ) ) {
 		$items[] = [
-			'url'    => asp_url_recursos(),
-			'label'  => __( 'Recursos', 'asp' ),
-			'actual' => is_home() || is_singular( 'post' ) || is_category() || is_tag() || is_tax( 'serie' ),
+			'url'    => asp_url_articulos(),
+			'label'  => __( 'Artículos', 'asp' ),
+			'actual' => asp_vista_articulos(),
 		];
 	}
 
@@ -806,16 +834,17 @@ function asp_evento_precio_monto( int $post_id ): ?array {
  * @return string[]
  */
 function asp_menu_clases( array $clases, $item ): array {
-	$es_recursos = is_home() || is_singular( 'post' ) || is_category() || is_tag() || is_tax( 'serie' ) || is_author();
-	if ( ! $es_recursos ) {
-		$clases = array_diff( $clases, [ 'current_page_parent' ] );
-	}
+	/* WordPress marca la página de entradas en cualquier ficha: se saca, y
+	   los ítems de Predicaciones y Artículos (links propios, ver
+	   tools/menu-recursos.php) se marcan por la URL. */
+	$clases = array_diff( $clases, [ 'current_page_parent' ] );
 	if ( 'post_type_archive' === $item->type && is_singular( $item->object ) ) {
 		$clases[] = 'current-menu-ancestor';
 	}
-	/* Predicaciones viven dentro de Recursos: el ítem Recursos queda marcado. */
-	if ( ( is_singular( 'predicacion' ) || is_post_type_archive( 'predicacion' ) ) && (int) $item->object_id === (int) get_option( 'page_for_posts' ) ) {
-		$clases[] = 'current-menu-ancestor';
+	$url = untrailingslashit( (string) $item->url );
+	if ( ( asp_vista_predicaciones() && untrailingslashit( (string) get_post_type_archive_link( 'predicacion' ) ) === $url )
+		|| ( asp_vista_articulos() && untrailingslashit( asp_url_articulos() ) === $url ) ) {
+		$clases[] = 'current-menu-item';
 	}
 	return array_values( array_unique( $clases ) );
 }

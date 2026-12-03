@@ -81,7 +81,7 @@ function asp_destino_redirect( string $ruta ): string {
 		if ( $term ) {
 			return (string) get_category_link( $term );
 		}
-		return asp_url_recursos();
+		return asp_url_articulos();
 	}
 	if ( preg_match( '#^/([^/]+)/$#', $ruta, $m ) ) {
 		/* Artículos del blog y, del institucional viejo, las páginas de
@@ -112,7 +112,7 @@ function asp_redirigir_blog_viejo(): void {
 
 	$destino = asp_destino_redirect( $ruta );
 	if ( '' === $destino && $es_blog_viejo ) {
-		$destino = asp_url_recursos();
+		$destino = asp_url_articulos();
 	}
 	if ( '' === $destino ) {
 		return;

@@ -28,7 +28,7 @@ while ( have_posts() ) :
 	<div class="asp-container asp-section">
 		<div class="asp-grid-articulo">
 			<article class="asp-articulo__cabecera">
-				<?php asp_migas( [ [ __( 'Recursos', 'asp' ), asp_url_recursos() ], [ __( 'Predicaciones', 'asp' ), (string) get_post_type_archive_link( 'predicacion' ) ] ] ); ?>
+				<?php asp_migas( [ [ __( 'Predicaciones', 'asp' ), (string) get_post_type_archive_link( 'predicacion' ) ] ] ); ?>
 				<div class="asp-row">
 					<span class="asp-chip asp-chip--accent"><?php echo esc_html( asp_predicacion_tipo_etiqueta( $asp_tipo ) ); ?></span>
 					<?php if ( $asp_evento ) : ?>

@@ -87,6 +87,15 @@ function asp_recursos_redirigir_paginas(): void {
 		wp_safe_redirect( trailingslashit( asp_url_articulos() ) . user_trailingslashit( 'page/' . (int) get_query_var( 'paged' ) ), 301 );
 		exit;
 	}
+	/* Desde el 3-12-2026 Recursos son dos páginas: /recursos/ lleva a
+	   Predicaciones, lo más buscado. */
+	if ( is_home() && ! get_query_var( 'asp_articulos' ) && ! is_paged() ) {
+		$destino = (string) get_post_type_archive_link( 'predicacion' );
+		if ( '' !== $destino ) {
+			wp_safe_redirect( $destino, 301 );
+			exit;
+		}
+	}
 }
 add_action( 'template_redirect', 'asp_recursos_redirigir_paginas' );
 

@@ -314,3 +314,32 @@
 		});
 	});
 })();
+
+/* ---- Compartir un artículo: la hoja nativa donde existe ---- */
+/* Con navigator.share (casi todos los teléfonos) queda un solo botón,
+   «Compartir»; sin él, o sin JavaScript, WhatsApp y «Copiar enlace». */
+(function () {
+	'use strict';
+
+	if (!navigator.share) {
+		return;
+	}
+	document.querySelectorAll('[data-asp-compartir-articulo]').forEach(function (fila) {
+		var boton = fila.querySelector('[data-asp-compartir-nativo]');
+		if (!boton) {
+			return;
+		}
+		fila.querySelectorAll('[data-asp-compartir-alternativa]').forEach(function (el) {
+			el.hidden = true;
+		});
+		boton.hidden = false;
+		boton.addEventListener('click', function () {
+			navigator.share({
+				title: boton.getAttribute('data-titulo'),
+				url: boton.getAttribute('data-url')
+			}).catch(function () {
+				/* Cancelado por quien comparte: no hay nada que avisar. */
+			});
+		});
+	});
+})();

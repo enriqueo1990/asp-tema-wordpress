@@ -253,7 +253,7 @@ function asp_seo_canonical_archivos(): void {
 	if ( is_home() && get_query_var( 'asp_articulos' ) ) {
 		$url = asp_url_articulos();
 	} elseif ( is_home() ) {
-		$url = asp_url_recursos();
+		$url = asp_url_articulos();
 	} elseif ( is_post_type_archive() ) {
 		$url = (string) get_post_type_archive_link( (string) get_query_var( 'post_type' ) );
 	} elseif ( is_category() || is_tax() ) {

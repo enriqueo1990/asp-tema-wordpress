@@ -105,6 +105,17 @@
   --logo-h-footer: 30px;   /* a 18 px el logo casi no se leía */
   --avatar-md: 48px;
   --avatar-lg: 96px;
+  --avatar-sm: 32px;                    /* firma de artículos (portada, filas, ficha) */
+  --w-numeral-sesion: 2.25rem;          /* columna del numeral 01, 02… en los renglones de sesión */
+  --w-miniatura-fila: 6rem;             /* miniatura de la fila de artículos, 390 */
+  --w-miniatura-fila-desktop: 12.5rem;
+  --ratio-fila: 4 / 3;
+  --ratio-portada: 3 / 2;               /* foto de portada de Artículos y de la ficha */
+  --avatar-xl: 120px;                   /* Quiénes escriben, escritorio */
+  --w-col-cabeza: 14rem;                /* columna izquierda de Predicaciones/Artículos a 1024+: filtros, títulos de sección */
+  --focus-w: 2px;                       /* anillo de foco */
+  --focus-offset: 3px;
+  --desvanecido-fila: 2.5rem;           /* borde que se desvanece en filas con scroll horizontal */
   --hero-min-h: 520px;
   --hero-min-h-desktop: 620px;
   /* Nosotros (2-10-2026): más alto para que la foto respire y el texto,
@@ -222,7 +233,6 @@
   /* Cartel de /eventos/ sin flyer: la fecha en la forma de los flyers
      de al lado, que casi todos vienen en 16:9. */
   --poster-ratio-sin-flyer: 16 / 9;
-  --rv-tapa-ratio: 4 / 5;               /* estante de conferencias en Recursos (alternativa B): la proporción de Instagram */
 
   /* --- Transiciones ------------------------------------------------- */
   --ease: cubic-bezier(0.2, 0, 0.13, 1);
@@ -301,4 +311,76 @@
   --c-avatar-stripe-a: #EAEDF5;
   --c-avatar-stripe-b: #FFFFFF;
   --avatar-stripe: 5px;
+}
+
+/* ------------------------------------------------------------------------
+   Predicaciones y Artículos (rediseño del 3-12-2026). Los armó un equipo
+   por sección; se agrupan por sección para encontrarlos.
+   --------------------------------------------------------------------- */
+:root {
+  --trazo: 2px;        /* subrayados y marcas finas activas */
+  --trazo-fino: 1px;
+
+  /* Cabecera, buscador y resultados */
+  --pred-cab-orador-w: 13rem;          /* select de orador en la fila del buscador, 1024+ */
+  --pred-chevron: 0.4375rem;           /* flecha del select dibujada con bordes */
+  --pred-res-flyer-w: 3rem;            /* flyer junto al nombre del grupo, 390 (en 1024+, --w-flyer-mini) */
+  --pred-res-flyer-ratio: 4 / 5;       /* caja del flyer mini: el flyer entra entero (contain) */
+
+  /* Lo último que se predicó (banda oscura) */
+  --pred-ultima-flyer-h: 16rem;           /* alto máximo del flyer en el teléfono: deja ver el índice antes */
+  --pred-ultima-flyer-h-desktop: 34rem;   /* alto máximo a 1024+, además del alto de la ventana */
+
+  /* Índice por conferencia */
+  --w-flyer-indice: 4rem;              /* miniatura del flyer en el índice, 390 */
+  --w-flyer-indice-desktop: 5rem;      /* ≈ 80 px: la fila queda en ~110 px */
+  --ratio-flyer-indice: 1 / 1;         /* banda fija cuadrada: el flyer 4:5 o apaisado se contiene adentro */
+  --indice-icono: 1rem;                /* indicador +/− y flecha */
+  --indice-trazo: var(--trazo);                 /* grosor del +/− y del subrayado del año */
+
+  /* Por orador */
+  --pred-oradores-avatar: 40px;          /* foto del orador en el renglón */
+  --pred-oradores-renglon-min-h: 3.5rem; /* 56 px: área táctil holgada con o sin foto */
+
+  /* Cabecera y portada */
+  --artp-foco: 50% 40%;                /* encuadre: las fotos verticales pierden más abajo que arriba */
+  --artp-resumen-lineas: 3;            /* tope del resumen en el teléfono */
+  --artp-resumen-w: 46ch;
+  --artp-bajada-w: 38ch;
+  --artp-subrayado-offset: 0.2em;
+
+  /* La serie (banda oscura) */
+  --artserie-bg: var(--c-dark-bg);                       /* alias de --c-serie-bg del concepto */
+  --artserie-ratio-foto: 16 / 9;                         /* teléfono: foto a sangre, apaisada */
+  --artserie-ratio-foto-desktop: 4 / 5;                  /* escritorio: columna de imagen */
+  --artserie-scrim: linear-gradient(to top, var(--c-photo-scrim-strong) 0%, var(--c-photo-scrim-none) 65%);
+  --artserie-num-w: 2.75rem;                             /* columna del numeral 01 a 390 */
+  --artserie-num-w-desktop: 4.75rem;                     /* a 1440, con el numeral en --fs-3xl */
+  --artserie-cols-desktop: minmax(0, 5fr) minmax(0, 7fr);
+  --artserie-desc-w: 52ch;
+
+  /* Índice de artículos y fila */
+  --artidx-fecha-w: 6.5rem;           /* margen de fecha de la fila en escritorio */
+  --artidx-subrayado: var(--trazo);            /* filtro activo */
+  --artidx-subrayado-offset: 0.35em;
+  --artidx-titulo-offset: 0.2em;      /* subrayado del título al pasar */
+
+  /* Quiénes escriben y puerta a Predicaciones */
+  --arta-retrato: var(--avatar-lg);          /* 96 px en el teléfono */
+  --arta-col-min: 15rem;                      /* ancho mínimo de cada autor a 1024+ */
+  --arta-texto-w: 30ch;                       /* cargo · iglesia, sin renglones larguísimos */
+  --artpu-titulo-w: 22ch;                     /* la línea de la puerta, en col 1-8 */
+  --arta-subrayado-grosor: var(--trazo-fino);
+  --arta-subrayado-offset: 0.2em;
+  --arta-flecha-corrimiento: 4px;
+
+  /* Ficha del artículo */
+  --w-lectura: 38rem;                                         /* columna de lectura, ~66ch a 19-20 px */
+  --fs-lectura: clamp(1.125rem, 0.3vw + 1.05rem, 1.25rem);    /* cuerpo: 18 → 20 px */
+  --lh-lectura: 1.65;
+  --w-foto-ficha: 64rem;                                      /* la foto es más ancha que el texto en escritorio */
+  --border-cita: var(--trazo);                                         /* filete izquierdo de citas */
+  --w-numeral-serie: 2.5rem;                                  /* columna del numeral 01, 02… del sumario de la serie */
+  --llamada-pad-b: 0.4em;                                     /* llamadas de nota [1] y «↩»: padding que lleva */
+  --llamada-pad-i: 0.5em;                                     /* el área táctil a 24×24 sin mover el texto */
 }

@@ -16,11 +16,7 @@ $asp_grupos      = $asp_con_termino ? asp_busqueda_grupos() : [];
 <div class="asp-container asp-section">
 	<div class="asp-column asp-section__inner asp-section__inner--loose">
 		<div class="asp-stack">
-			<?php if ( asp_busqueda_en_recursos() ) : ?>
-				<?php asp_migas( [ [ __( 'Recursos', 'asp' ), asp_url_recursos() ] ] ); ?>
-			<?php else : ?>
-				<span class="asp-label"><?php esc_html_e( 'Búsqueda', 'asp' ); ?></span>
-			<?php endif; ?>
+			<span class="asp-label"><?php echo esc_html( asp_busqueda_en_recursos() ? __( 'Búsqueda en predicaciones y artículos', 'asp' ) : __( 'Búsqueda', 'asp' ) ); ?></span>
 			<h1 class="asp-pagina__titulo"><?php echo $asp_con_termino ? esc_html( get_search_query() ) : esc_html__( 'Buscar en el sitio', 'asp' ); ?></h1>
 			<?php get_search_form(); ?>
 		</div>

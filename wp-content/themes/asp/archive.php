@@ -14,7 +14,7 @@ $asp_es_serie = is_tax( 'serie' );
 <div class="asp-container asp-section">
 	<div class="asp-column asp-section__inner asp-section__inner--loose">
 		<div class="asp-stack">
-			<?php asp_migas( [ [ __( 'Recursos', 'asp' ), asp_url_recursos() ], [ __( 'Artículos', 'asp' ), asp_url_articulos() ] ] ); ?>
+			<?php asp_migas( [ [ __( 'Artículos', 'asp' ), asp_url_articulos() ] ] ); ?>
 			<span class="asp-label"><?php echo $asp_es_serie ? esc_html__( 'Serie', 'asp' ) : ( is_author() ? esc_html__( 'Autor', 'asp' ) : esc_html__( 'Tema', 'asp' ) ); ?></span>
 			<h1 class="asp-pagina__titulo"><?php echo esc_html( is_author() ? get_the_author() : single_term_title( '', false ) ); ?></h1>
 			<?php if ( term_description() ) : ?>

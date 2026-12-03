@@ -56,7 +56,27 @@ function asp_stylesheets(): array {
 		'asp-base'       => 'assets/css/base.css',
 		'asp-layout'     => 'assets/css/layout.css',
 		'asp-components' => 'assets/css/components.css',
-	];
+	] + asp_stylesheets_recursos();
+}
+
+/**
+ * Hojas de Predicaciones y Artículos (rediseño del 3-12-2026), solo en sus
+ * vistas. La búsqueda de Recursos mezcla las dos.
+ *
+ * @return array<string,string>
+ */
+function asp_stylesheets_recursos(): array {
+	if ( is_admin() || ! did_action( 'wp' ) ) {
+		return [];
+	}
+	$salida = [];
+	if ( asp_vista_predicaciones() || is_search() ) {
+		$salida['asp-predicaciones'] = 'assets/css/predicaciones.css';
+	}
+	if ( asp_vista_articulos() || is_search() ) {
+		$salida['asp-articulos'] = 'assets/css/articulos.css';
+	}
+	return $salida;
 }
 
 /**

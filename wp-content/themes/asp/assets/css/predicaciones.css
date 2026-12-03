@@ -1,0 +1,1594 @@
+/* ==========================================================================
+   Predicaciones (/recursos/predicaciones/) — rediseño del 3-12-2026.
+   Piezas compartidas por las secciones. Valores solo desde tokens.css.
+   ========================================================================== */
+
+/* Renglón de sesión: lista de texto, numerada cuando es un <ol> */
+.asp-renglones {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: asp-sesion;
+}
+
+.asp-renglon {
+  break-inside: avoid;
+  border-bottom: var(--border-hairline) solid var(--c-border);
+}
+
+ol.asp-renglones > .asp-renglon {
+  counter-increment: asp-sesion;
+}
+
+.asp-renglon__enlace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-1);
+  min-height: var(--control-h);
+  padding-block: var(--sp-4);
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+ol.asp-renglones .asp-renglon__enlace {
+  grid-template-columns: var(--w-numeral-sesion) minmax(0, 1fr);
+  column-gap: var(--sp-3);
+}
+
+ol.asp-renglones .asp-renglon__enlace::before {
+  content: counter(asp-sesion, decimal-leading-zero);
+  grid-row: span 2;
+  font-family: var(--font-numeral);
+  font-size: var(--fs-lg);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-tight);
+  color: var(--c-text-faint);
+}
+
+.asp-renglon__titulo {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  line-height: var(--lh-heading);
+  text-wrap: pretty;
+}
+
+.asp-renglon__meta {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+
+.asp-renglon__enlace:hover .asp-renglon__titulo,
+.asp-renglon__enlace:focus-visible .asp-renglon__titulo {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.2em;
+}
+
+/* Sobre la banda oscura */
+.asp-renglones--oscuro .asp-renglon {
+  border-color: var(--c-dark-rule);
+}
+
+.asp-renglones--oscuro .asp-renglon__enlace,
+.asp-renglones--oscuro .asp-renglon__enlace:hover .asp-renglon__titulo {
+  color: var(--c-dark-fg);
+}
+
+.asp-renglones--oscuro .asp-renglon__meta,
+.asp-renglones--oscuro .asp-renglon__enlace::before {
+  color: var(--c-dark-muted);
+}
+
+.asp-renglones--oscuro .asp-renglon__enlace:hover::before {
+  color: var(--c-dark-fg);
+}
+
+.asp-renglones--oscuro .asp-renglon__enlace:focus-visible {
+  outline-color: var(--c-focus-ring-inverso);
+}
+
+/* En pantallas anchas, listas largas en dos columnas */
+@media (min-width: 1024px) {
+  .asp-renglones--dos {
+    columns: 2;
+    column-gap: var(--sp-7);
+  }
+}
+
+/* ==========================================================================
+   Predicaciones · cabecera con buscador corto y resultados (3-12-2026).
+   parts/predicaciones/cabecera.php y resultados.php. Mobile primero;
+   escritorio desde 1024. Valores solo desde tokens.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Cabecera
+   --------------------------------------------------------------------- */
+.asp-pred-cab {
+  padding-block: var(--sp-6) var(--sp-6);
+  border-bottom: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-pred-cab__grilla {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.asp-pred-cab__texto-cab {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.asp-pred-cab__titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--titulo-pagina);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  color: var(--c-text);
+}
+
+/* Hermano del h1 de Artículos: desde 1024 baja a --titulo-seccion para que
+   el contenido sea lo más grande de la pantalla. */
+@media (min-width: 1024px) {
+  .asp-pred-cab__titulo {
+    font-size: var(--titulo-seccion);
+  }
+}
+
+.asp-pred-cab__bajada {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: var(--lh-heading);
+  color: var(--c-text-muted);
+  text-wrap: pretty;
+}
+
+.asp-pred-cab__form {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+}
+
+.asp-pred-cab__rotulo {
+  margin: 0;
+}
+
+.asp-pred-cab__campos {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+/* Input y botón pegados: una sola pieza */
+.asp-pred-cab__texto {
+  display: flex;
+  min-width: 0;
+}
+
+.asp-pred-cab__input,
+.asp-pred-cab__select {
+  width: 100%;
+  min-width: 0;
+  height: var(--control-h);
+  margin: 0;
+  border: var(--border-hairline) solid var(--c-border-control);
+  border-radius: var(--radius-3);
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-base);   /* 16 px: iOS no hace zoom al enfocar */
+  line-height: var(--lh-ui);
+}
+
+.asp-pred-cab__input {
+  flex: 1 1 auto;
+  padding-inline: var(--sp-3);
+  border-right: 0;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.asp-pred-cab__input::placeholder {
+  color: var(--c-text-faint);
+  opacity: 1;
+}
+
+.asp-pred-cab__boton {
+  flex: 0 0 auto;
+  padding-inline: var(--sp-4);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.asp-pred-cab__input:focus-visible,
+.asp-pred-cab__select:focus-visible {
+  outline: var(--focus-w) solid var(--c-focus-ring);
+  outline-offset: 0;
+  border-color: var(--c-accent);
+  position: relative;
+  z-index: 1;
+}
+
+.asp-pred-cab__boton:focus-visible {
+  outline-offset: var(--focus-offset);
+}
+
+/* Select con flecha propia: el nativo de iOS es una píldora gris */
+.asp-pred-cab__orador {
+  position: relative;
+  min-width: 0;
+}
+
+.asp-pred-cab__select {
+  padding-inline: var(--sp-3) calc(var(--sp-3) * 2 + var(--pred-chevron));
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.asp-pred-cab__orador::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--sp-4);
+  width: var(--pred-chevron);
+  height: var(--pred-chevron);
+  border-right: var(--focus-w) solid var(--c-accent);
+  border-bottom: var(--focus-w) solid var(--c-accent);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.asp-pred-cab__input:hover,
+.asp-pred-cab__select:hover {
+  border-color: var(--c-text-muted);
+}
+
+@media (min-width: 768px) {
+  /* En fila: el select va antes que el botón a la vista, el botón cierra */
+  .asp-pred-cab__texto {
+    display: contents;
+  }
+
+  .asp-pred-cab__campos {
+    grid-template-columns: minmax(0, 1fr) var(--pred-cab-orador-w) auto;
+  }
+
+  .asp-pred-cab__input {
+    grid-column: 1;
+    grid-row: 1;
+    border-right: var(--border-hairline) solid var(--c-border-control);
+    border-radius: var(--radius-3);
+  }
+
+  .asp-pred-cab__orador {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .asp-pred-cab__boton {
+    grid-column: 3;
+    grid-row: 1;
+    border-radius: var(--radius-3);
+  }
+}
+
+@media (min-width: 1024px) {
+  .asp-pred-cab {
+    padding-block: var(--sp-8) var(--sp-7);
+  }
+
+  .asp-pred-cab__grilla {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--w-gutter-desktop);
+    align-items: end;
+  }
+
+  .asp-pred-cab__texto-cab {
+    grid-column: 1 / 6;
+  }
+
+  .asp-pred-cab__form {
+    grid-column: 6 / 13;
+  }
+
+  .asp-pred-cab__boton {
+    padding-inline: var(--control-px);
+  }
+
+  /* Sin buscador (archivo vacío), el texto no queda partido */
+  .asp-pred-cab__texto-cab:only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   5. Resultados
+   --------------------------------------------------------------------- */
+.asp-pred-res {
+  padding-block: var(--sp-5) var(--sp-8);
+}
+
+.asp-pred-res__grilla {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.asp-pred-res__principal {
+  min-width: 0;
+  max-width: var(--w-column);
+}
+
+/* Chips de filtros activos */
+.asp-pred-res__filtros {
+  display: grid;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-6);
+}
+
+.asp-pred-res__filtros-rotulo {
+  margin: 0;
+}
+
+.asp-pred-res__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.asp-pred-res__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  max-width: 100%;
+  min-height: var(--control-h);
+  padding-inline: var(--sp-3) var(--sp-2);
+  border: var(--border-hairline) solid var(--c-border-strong);
+  border-radius: var(--radius-3);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  color: var(--c-text);
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.asp-pred-res__chip-texto {
+  overflow-wrap: anywhere;
+}
+
+.asp-pred-res__chip-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-md);
+  line-height: var(--lh-solid);
+  color: var(--c-text-muted);
+  padding-inline: var(--sp-1);
+}
+
+.asp-pred-res__chip:hover {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+.asp-pred-res__chip:hover .asp-pred-res__chip-x {
+  color: var(--c-accent);
+}
+
+.asp-pred-res__limpiar,
+.asp-pred-res__volver,
+.asp-pred-res__conf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: var(--control-h);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-ui);
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.3em;
+}
+
+.asp-pred-res__limpiar {
+  padding-inline: var(--sp-2);
+}
+
+.asp-pred-res__limpiar:hover,
+.asp-pred-res__volver:hover,
+.asp-pred-res__conf-link:hover {
+  color: var(--c-text);
+}
+
+/* Cantidad */
+.asp-pred-res__cuenta {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--font-display);
+  font-size: var(--titulo-seccion);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+  color: var(--c-text);
+}
+
+.asp-pred-res__pagina {
+  font-size: var(--fs-md);
+  color: var(--c-text-muted);
+  letter-spacing: 0;
+}
+
+/* Grupo por conferencia */
+.asp-pred-res__grupo {
+  margin-top: var(--sp-6);
+}
+
+.asp-pred-res__grupo + .asp-pred-res__grupo {
+  margin-top: var(--sp-6);
+}
+
+.asp-pred-res__grupo-cab {
+  padding-bottom: var(--sp-3);
+  border-bottom: var(--border-hairline) solid var(--c-border-strong);
+}
+
+.asp-pred-res__grupo-enlace {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.asp-pred-res__grupo-flyer {
+  flex: 0 0 var(--pred-res-flyer-w);
+  align-self: flex-start;
+}
+
+/* Caja 4:5 sobre la banda tonal; el flyer entra entero (regla 5). La caja
+   se reserva aunque no haya flyer (vacía y tonal), así el título queda
+   siempre en el mismo lugar. */
+.asp-pred-res__grupo-flyer,
+.asp-pred-res__grupo-flyer .asp-flyer,
+.asp-pred-res__conf-flyer .asp-flyer {
+  aspect-ratio: var(--pred-res-flyer-ratio);
+}
+
+.asp-pred-res__grupo-flyer {
+  background: var(--c-flyer-band);
+  border-radius: var(--radius-4);
+  overflow: hidden;
+}
+
+.asp-pred-res__grupo-flyer .asp-flyer img {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.asp-pred-res__grupo-texto {
+  display: grid;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.asp-pred-res__grupo-titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--titulo-subseccion);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  text-wrap: balance;
+}
+
+.asp-pred-res__sigue {
+  font-style: italic;
+  color: var(--c-text-muted);
+}
+
+.asp-pred-res__grupo-meta,
+.asp-pred-res__conf-meta {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-ui);
+  color: var(--c-text-muted);
+}
+
+a.asp-pred-res__grupo-enlace:hover .asp-pred-res__grupo-titulo,
+a.asp-pred-res__grupo-enlace:focus-visible .asp-pred-res__grupo-titulo {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.2em;
+}
+
+/* Una conferencia sola: en grande, sesiones numeradas */
+.asp-pred-res__conf {
+  display: grid;
+  grid-template-columns: var(--w-flyer-mini) minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: start;
+  padding-bottom: var(--sp-5);
+  border-bottom: var(--border-hairline) solid var(--c-border-strong);
+}
+
+.asp-pred-res__conf-texto {
+  display: grid;
+  gap: var(--sp-2);
+  justify-items: start;
+  min-width: 0;
+}
+
+.asp-pred-res__conf-texto:only-child {
+  grid-column: 1 / -1;
+}
+
+.asp-pred-res__conf-meta {
+  margin: 0;
+}
+
+.asp-pred-res__conf-titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--titulo-seccion);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.asp-pred-res__conf-cuenta {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+
+.asp-pred-res__conf-flyer {
+  display: block;
+}
+
+/* Sin resultados */
+.asp-pred-res__vacio {
+  display: grid;
+  gap: var(--sp-3);
+  justify-items: start;
+  padding-top: var(--sp-2);
+}
+
+.asp-pred-res__vacio-texto {
+  margin: 0;
+  max-width: var(--w-prose);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--c-text-muted);
+}
+
+.asp-pred-res__paginas {
+  margin-top: var(--sp-7);
+}
+
+/* Aside del orador: arriba y compacto en el teléfono */
+.asp-pred-res__persona-enlace {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding-block: var(--sp-3);
+  border-bottom: var(--border-hairline) solid var(--c-border);
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.asp-pred-res__persona-foto {
+  flex: 0 0 var(--avatar-md);
+  width: var(--avatar-md);
+  height: var(--avatar-md);
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+}
+
+.asp-pred-res__persona-texto {
+  display: grid;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.asp-pred-res__persona-nombre {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-heading);
+}
+
+.asp-pred-res__persona-cargo {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  color: var(--c-text-muted);
+}
+
+.asp-pred-res__persona-link {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-ui);
+  color: var(--c-accent);
+}
+
+.asp-pred-res__persona-enlace:hover .asp-pred-res__persona-link,
+.asp-pred-res__persona-enlace:focus-visible .asp-pred-res__persona-link {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+@media (min-width: 1024px) {
+  .asp-pred-res {
+    padding-block: var(--sp-6) var(--sp-9);
+  }
+
+  .asp-pred-res__grilla {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--w-gutter-desktop);
+    align-items: start;
+  }
+
+  /* Sin aside, los resultados toman todo el ancho; con aside, nueve
+     columnas y el orador en las tres de la derecha. */
+  .asp-pred-res__principal {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    max-width: none;
+  }
+
+  .asp-pred-res__grilla--con-aside .asp-pred-res__principal {
+    grid-column: 1 / 10;
+  }
+
+  .asp-pred-res__persona {
+    grid-column: 10 / 13;
+    grid-row: 1;
+    position: sticky;
+    top: calc(var(--header-h-desktop) + var(--sp-6));
+    padding-top: var(--sp-8);
+  }
+
+  .asp-pred-res__persona-enlace {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-4);
+    padding-block: 0 var(--sp-5);
+  }
+
+  .asp-pred-res__persona-foto {
+    flex-basis: auto;
+    width: var(--avatar-lg);
+    height: var(--avatar-lg);
+  }
+
+  .asp-pred-res__persona-nombre {
+    font-size: var(--titulo-subseccion);
+  }
+
+  /* Grupo en dos pistas: conferencia a la izquierda (sigue a la vista
+     mientras se recorren sus sesiones), sesiones a la derecha. */
+  .asp-pred-res__grupo,
+  .asp-pred-res__solo {
+    display: grid;
+    grid-template-columns: var(--w-col-cabeza) minmax(0, 1fr);
+    column-gap: var(--w-gutter-desktop);
+    align-items: start;
+    border-top: var(--border-hairline) solid var(--c-border-strong);
+  }
+
+  .asp-pred-res__grupo + .asp-pred-res__grupo {
+    margin-top: var(--sp-5);
+  }
+
+  .asp-pred-res__grupo-cab,
+  .asp-pred-res__conf {
+    position: sticky;
+    top: calc(var(--header-h-desktop) + var(--sp-5));
+    padding-block: var(--sp-4) 0;
+    border-bottom: 0;
+  }
+
+  /* La cabecera del grupo es la misma fila del índice: miniatura cuadrada
+     y el título al lado, así la conferencia se ve igual en las dos vistas
+     y un grupo de una sesión no ocupa una pantalla. */
+  .asp-pred-res__grupo-enlace {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .asp-pred-res__grupo-flyer {
+    flex: none;
+    width: var(--w-flyer-indice-desktop);
+    aspect-ratio: var(--ratio-flyer-indice);
+  }
+
+  .asp-pred-res__solo {
+    margin-top: var(--sp-2);
+  }
+
+  .asp-pred-res__conf {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+
+  .asp-pred-res__conf-flyer {
+    width: 100%;
+  }
+
+  .asp-pred-res__lista.asp-renglones .asp-renglon__enlace {
+    padding-inline-end: var(--sp-4);
+  }
+}
+
+/* ==========================================================================
+   Predicaciones · «Lo último que se predicó» (3-12-2026)
+   La conferencia más reciente, abierta, en la única banda oscura de la
+   página. Teléfono: rótulo, flyer entero, título y sesiones en columna.
+   Desde 1024: flyer sticky a la izquierda (columnas 1-4) y la lista a la
+   derecha (6-12). El flyer nunca se recorta: se frena en el alto.
+   ========================================================================== */
+
+.asp-pred-ultima {
+  padding-block: var(--sp-8);
+  background: var(--c-dark-bg);
+  color: var(--c-dark-fg);
+}
+
+.asp-pred-ultima__grilla {
+  display: flex;
+  flex-direction: column;
+}
+
+.asp-pred-ultima .asp-pred-ultima__rotulo {
+  margin: 0 0 var(--sp-5);
+}
+
+/* Flyer: en su proporción, sin banda ni recorte. */
+.asp-pred-ultima__flyer {
+  margin-bottom: var(--sp-6);
+}
+
+.asp-pred-ultima__flyer-enlace {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.asp-pred-ultima .asp-flyer.asp-flyer--natural img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: var(--pred-ultima-flyer-h);
+  border-radius: var(--radius-4);
+}
+
+/* Un apaisado ocupa el ancho entero: así no queda como una tira. */
+.asp-pred-ultima--apaisado .asp-flyer.asp-flyer--natural img {
+  width: 100%;
+}
+
+.asp-pred-ultima__flyer-enlace:hover img {
+  opacity: 0.92;
+}
+
+/* Título de la conferencia y datos */
+.asp-pred-ultima__cabecera {
+  margin-bottom: var(--sp-5);
+}
+
+.asp-pred-ultima__titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--titulo-seccion);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+  color: var(--c-dark-fg);
+  text-wrap: balance;
+}
+
+.asp-pred-ultima__datos {
+  margin: var(--sp-2) 0 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  letter-spacing: var(--tracking-ui);
+  color: var(--c-dark-muted);
+}
+
+/* Lista: el filete de arriba cierra la cabecera; cada renglón trae el suyo abajo. */
+.asp-pred-ultima__lista {
+  border-top: var(--border-hairline) solid var(--c-dark-rule);
+}
+
+/* Teléfono: solo las primeras cuatro sesiones (ASP_PRED_ULTIMA_MOVIL);
+   el resto queda a un toque en «Ver las N sesiones». */
+@media (max-width: 1023.98px) {
+  .asp-pred-ultima__lista > li:nth-child(n+5) {
+    display: none;
+  }
+}
+
+/* Acciones de cierre */
+.asp-pred-ultima__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-6);
+  margin: var(--sp-6) 0 0;
+}
+
+.asp-pred-ultima__accion {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-ui);
+  color: var(--c-dark-fg);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-decoration-color: var(--c-dark-border);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--dur) var(--ease);
+}
+
+.asp-pred-ultima__accion:hover {
+  text-decoration-color: var(--c-dark-fg);
+}
+
+.asp-pred-ultima__flecha {
+  display: inline-block;
+  margin-left: var(--sp-2);
+  transition: transform var(--dur) var(--ease);
+}
+
+.asp-pred-ultima__accion:hover .asp-pred-ultima__flecha {
+  transform: translateX(var(--sp-1));
+}
+
+/* «Ver las N sesiones»: el mismo botón invertido que la banda de la serie. */
+.asp-pred-ultima__boton {
+  align-self: flex-start;
+}
+
+.asp-pred-ultima :focus-visible {
+  outline-color: var(--c-focus-ring-inverso);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asp-pred-ultima__flecha,
+  .asp-pred-ultima__accion {
+    transition: none;
+  }
+  .asp-pred-ultima__accion:hover .asp-pred-ultima__flecha {
+    transform: none;
+  }
+}
+
+/* --- Escritorio: flyer sticky a la izquierda, lista a la derecha ------ */
+@media (min-width: 1024px) {
+  .asp-pred-ultima {
+    padding-block: var(--sp-9);
+  }
+
+  .asp-pred-ultima__grilla {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: var(--sp-5);
+  }
+
+  .asp-pred-ultima .asp-pred-ultima__rotulo,
+  .asp-pred-ultima__cuerpo {
+    grid-column: 1 / -1;
+  }
+
+  .asp-pred-ultima--con-flyer .asp-pred-ultima__rotulo,
+  .asp-pred-ultima--con-flyer .asp-pred-ultima__cuerpo {
+    grid-column: 6 / -1;
+  }
+
+  .asp-pred-ultima__flyer {
+    grid-column: 1 / 5;
+    grid-row: 1 / span 2;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h-desktop) + var(--sp-6));
+    margin-bottom: 0;
+  }
+
+  /* El flyer entra entero en la ventana mientras acompaña a la lista. */
+  .asp-pred-ultima .asp-flyer.asp-flyer--natural img {
+    max-height: min(var(--pred-ultima-flyer-h-desktop), calc(100svh - var(--header-h-desktop) - var(--sp-7)));
+  }
+
+  .asp-pred-ultima__cabecera {
+    margin-bottom: var(--sp-6);
+  }
+
+  /* A 1024+ la lista va entera: el atajo del teléfono sobra. */
+  .asp-pred-ultima__accion--movil {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Predicaciones · índice de conferencias por año (pred-indice, 3-12-2026)
+   parts/predicaciones/indice.php · datos en inc/pagina-predicaciones.php
+
+   Una tabla de contenidos, no una grilla: el año como capitular, cada
+   conferencia en un renglón con su flyer chico, y las sesiones adentro de
+   un <details> nativo. Separación con filetes y aire, sin cajas.
+   Teléfono primero; 768 sangra el panel abierto; 1024 arma las tres
+   columnas (año sticky en --w-col-cabeza · miniatura · texto).
+   ========================================================================== */
+
+/* --- Sección ------------------------------------------------------------ */
+.asp-pind {
+  padding-block: var(--sp-8) var(--sp-8);
+}
+
+.asp-pind__titulo {
+  font-family: var(--font-display);
+  font-size: var(--titulo-seccion);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+}
+
+/* --- Tira de años: fila con scroll horizontal, sin sticky --------------- */
+.asp-pind__anios {
+  margin-block: var(--sp-5) var(--sp-6);
+  margin-inline: calc(-1 * var(--w-gutter));
+  border-bottom: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-pind__anios-lista {
+  display: flex;
+  gap: var(--sp-5);
+  margin: 0;
+  padding: 0 var(--desvanecido-fila) 0 var(--w-gutter);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  /* El borde derecho se desvanece: avisa que la fila sigue (como Temas en Artículos). */
+  -webkit-mask-image: linear-gradient(to right, var(--c-text) calc(100% - var(--desvanecido-fila)), transparent);
+          mask-image: linear-gradient(to right, var(--c-text) calc(100% - var(--desvanecido-fila)), transparent);
+}
+
+.asp-pind__anios-lista::-webkit-scrollbar {
+  display: none;
+}
+
+.asp-pind__anios-lista > li {
+  flex: none;
+}
+
+.asp-pind__anio-enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  border-bottom: var(--indice-trazo) solid transparent;
+  margin-bottom: calc(-1 * var(--border-hairline));
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-text-muted);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.asp-pind__anio-enlace:hover {
+  color: var(--c-accent);
+  border-bottom-color: var(--c-accent);
+}
+
+.asp-pind__anio-enlace:focus-visible {
+  outline-offset: calc(-1 * var(--focus-w));
+}
+
+/* --- Grupos por año ----------------------------------------------------- */
+.asp-pind__grupos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-7);
+}
+
+.asp-pind__grupo,
+.asp-pind__conf {
+  scroll-margin-top: calc(var(--header-h) + var(--sp-4));
+}
+
+.asp-pind__anio {
+  margin-bottom: var(--sp-2);
+  font-family: var(--font-numeral);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-solid);
+  font-variant-numeric: lining-nums;
+  color: var(--c-text-muted);
+}
+
+.asp-pind__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* El filete de cierre va solo al final del índice: entre años manda el aire. */
+.asp-pind__grupo:last-child .asp-pind__lista {
+  border-bottom: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-pind__conf {
+  border-top: var(--border-hairline) solid var(--c-border);
+}
+
+/* --- La fila: summary o enlace directo ---------------------------------- */
+.asp-pind__fila {
+  display: grid;
+  grid-template-columns: var(--w-flyer-indice) minmax(0, 1fr) var(--indice-icono);
+  /* Las dos filas 1fr de los extremos centran el bloque de texto contra la
+     miniatura sin separar sus renglones. */
+  grid-template-rows: 1fr auto auto auto 1fr;
+  column-gap: var(--sp-4);
+  align-items: center;
+  min-height: var(--control-h);
+  padding-block: var(--sp-4);
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.asp-pind__mini {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ratio-flyer-indice);
+  background: var(--c-flyer-band);
+  border-radius: var(--radius-4);
+  overflow: hidden;
+}
+
+/* Entero sobre la banda: nunca recortado (regla 5). */
+.asp-pind__mini-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Con o sin miniatura, el texto empieza en la misma columna. */
+.asp-pind__titulo-conf {
+  grid-column: 2;
+  grid-row: 2;
+  font-family: var(--font-display);
+  font-size: var(--titulo-tarjeta);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-heading);
+  text-wrap: balance;
+}
+
+.asp-pind__datos {
+  grid-column: 2;
+  grid-row: 3;
+  margin-top: var(--sp-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  color: var(--c-text-muted);
+}
+
+.asp-pind__n {
+  font-variant-numeric: tabular-nums;
+}
+
+.asp-pind__lugar {
+  grid-column: 2;
+  grid-row: 4;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  color: var(--c-text-faint);
+}
+
+/* Hover y foco: el título se subraya en azul, como los renglones. */
+.asp-pind__fila:hover .asp-pind__titulo-conf,
+.asp-pind__fila:focus-visible .asp-pind__titulo-conf {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.2em;
+}
+
+.asp-pind__det[open] > .asp-pind__fila .asp-pind__titulo-conf {
+  color: var(--c-accent);
+}
+
+/* --- Indicador +/− (y flecha en la conferencia de una sola sesión) ------ */
+.asp-pind__icono {
+  grid-column: 3;
+  grid-row: 1 / -1;
+  position: relative;
+  width: var(--indice-icono);
+  height: var(--indice-icono);
+  color: var(--c-accent);
+}
+
+.asp-pind__icono::before,
+.asp-pind__icono::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: var(--indice-trazo);
+  margin-top: calc(var(--indice-trazo) / -2);
+  background: currentColor;
+  transition: transform var(--dur) var(--ease);
+}
+
+.asp-pind__icono::after {
+  transform: rotate(90deg);
+}
+
+.asp-pind__det[open] > .asp-pind__fila .asp-pind__icono::after {
+  transform: rotate(90deg) scaleX(0);
+}
+
+.asp-pind__icono--ir::before {
+  content: "→";
+  inset: 0;
+  height: auto;
+  margin: 0;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: var(--fs-base);
+  line-height: var(--lh-solid);
+  text-align: center;
+}
+
+.asp-pind__icono--ir::after {
+  content: none;
+}
+
+.asp-pind__fila--enlace:hover .asp-pind__icono--ir::before {
+  transform: translateX(var(--sp-1));
+}
+
+/* --- Panel abierto ------------------------------------------------------ */
+.asp-pind__panel {
+  padding-bottom: var(--sp-5);
+}
+
+.asp-pind__panel .asp-renglones > .asp-renglon:last-child {
+  border-bottom: 0;
+}
+
+.asp-pind__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--sp-5);
+  margin: var(--sp-3) 0 0;
+  padding-top: var(--sp-3);
+  border-top: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-pind__accion {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-ui);
+  color: var(--c-accent);
+  text-decoration: none;
+}
+
+.asp-pind__accion:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.asp-pind__accion--sec {
+  font-weight: var(--fw-regular);
+  color: var(--c-text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--c-border-strong);
+  text-underline-offset: 0.2em;
+}
+
+.asp-pind__accion--sec:hover {
+  color: var(--c-accent);
+  text-decoration-color: currentColor;
+}
+
+.asp-pind__flecha {
+  display: inline-block;
+  white-space: pre;
+  transition: transform var(--dur) var(--ease);
+}
+
+.asp-pind__accion:hover .asp-pind__flecha {
+  transform: translateX(var(--sp-1));
+}
+
+/* Apertura suave solo donde el navegador sabe animar a height: auto, y
+   nunca con movimiento reducido. Sin soporte, abre de golpe. */
+@media (prefers-reduced-motion: no-preference) {
+  .asp-pind__det {
+    interpolate-size: allow-keywords;
+  }
+
+  .asp-pind__det::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size var(--dur) var(--ease), content-visibility var(--dur) var(--ease) allow-discrete;
+  }
+
+  .asp-pind__det[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* --- Tableta: el panel se sangra al borde del texto ---------------------- */
+@media (min-width: 768px) {
+  .asp-pind__anios {
+    margin-inline: 0;
+  }
+
+  .asp-pind__anios-lista {
+    padding-inline: 0;
+  }
+
+  .asp-pind__panel {
+    padding-left: calc(var(--w-flyer-indice) + var(--sp-4));
+    padding-right: calc(var(--indice-icono) + var(--sp-4));
+  }
+}
+
+/* --- Escritorio: año sticky · miniatura · texto ------------------------- */
+@media (min-width: 1024px) {
+  .asp-pind {
+    padding-block: var(--sp-9);
+  }
+
+  .asp-pind__cabecera,
+  .asp-pind__anios {
+    margin-left: calc(var(--w-col-cabeza) + var(--sp-6));
+  }
+
+  /* A este ancho la fila entra entera: sin desvanecido. */
+  .asp-pind__anios-lista {
+    padding-right: 0;
+    -webkit-mask-image: none;
+            mask-image: none;
+  }
+
+  .asp-pind__grupo,
+  .asp-pind__conf {
+    scroll-margin-top: calc(var(--header-h-desktop) + var(--sp-5));
+  }
+
+  .asp-pind__grupos {
+    gap: var(--sp-8);
+  }
+
+  .asp-pind__grupo {
+    display: grid;
+    grid-template-columns: var(--w-col-cabeza) minmax(0, 1fr);
+    column-gap: var(--sp-6);
+    align-items: start;
+  }
+
+  .asp-pind__anio {
+    position: sticky;
+    top: calc(var(--header-h-desktop) + var(--sp-5));
+    grid-column: 1;
+    margin: 0;
+    padding-top: var(--sp-5);
+    font-size: var(--fs-3xl);
+  }
+
+  .asp-pind__lista {
+    grid-column: 2;
+  }
+
+  .asp-pind__fila {
+    grid-template-columns: var(--w-flyer-indice-desktop) minmax(0, 1fr) auto var(--indice-icono);
+    column-gap: var(--sp-5);
+    padding-block: var(--sp-4);
+  }
+
+  .asp-pind__titulo-conf {
+    font-size: var(--titulo-subseccion);
+    align-self: baseline;
+  }
+
+  /* La cantidad sube a la línea del título, alineada a la derecha. */
+  .asp-pind__datos {
+    display: contents;
+  }
+
+  .asp-pind__sep {
+    display: none;
+  }
+
+  .asp-pind__n {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: baseline;
+    font-family: var(--font-ui);
+    font-size: var(--fs-sm);
+    color: var(--c-text-muted);
+    white-space: nowrap;
+  }
+
+  .asp-pind__oradores {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: var(--sp-1);
+    font-family: var(--font-ui);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-ui);
+    color: var(--c-text-muted);
+  }
+
+  .asp-pind__icono {
+    grid-column: 4;
+  }
+
+  .asp-pind__panel {
+    padding-left: calc(var(--w-flyer-indice-desktop) + var(--sp-5));
+    padding-right: calc(var(--indice-icono) + var(--sp-5));
+    padding-bottom: var(--sp-6);
+  }
+}
+
+/* =========================================================================
+   Predicaciones · «Por orador» (parts/predicaciones/oradores.php)
+   Índice tipográfico de oradores sobre --c-surface a sangre. Dos grupos:
+   renglones (los que más predicaron) y un párrafo corrido con el resto.
+   Contraste medido sobre --c-surface (#F5F6FA): --c-text 16,7:1,
+   --c-text-muted 6,4:1, --c-text-faint 5,0:1, --c-accent-alt 7,4:1,
+   --c-accent 10,3:1.
+   ========================================================================= */
+
+.asp-pred-oradores {
+  background: var(--c-surface);
+  padding-block: var(--sp-8);
+}
+
+.asp-pred-oradores__grilla {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+/* --- Cabeza ------------------------------------------------------------ */
+
+.asp-pred-oradores__cabeza {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.asp-pred-oradores__titulo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--titulo-seccion);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+  color: var(--c-text);
+}
+
+.asp-pred-oradores__bajada {
+  margin: var(--sp-1) 0 0;
+  max-width: var(--w-prose);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  color: var(--c-text-muted);
+}
+
+/* --- Grupo 1: renglones ------------------------------------------------ */
+
+.asp-pred-oradores__destacados {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--border-hairline) solid var(--c-border-strong);
+}
+
+.asp-pred-oradores__destacados > li {
+  border-bottom: var(--border-hairline) solid var(--c-border);
+  break-inside: avoid;
+}
+
+.asp-pred-oradores__renglon {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--pred-oradores-renglon-min-h);
+  padding-block: var(--sp-2);
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+/* Con foto solo si todos los del grupo la tienen (inc/pagina-predicaciones.php: 
+   pred-oradores.php): la columna de avatares nunca queda dentada. */
+.asp-pred-oradores__destacados--fotos .asp-pred-oradores__renglon {
+  display: grid;
+  grid-template-columns: var(--pred-oradores-avatar) minmax(0, 1fr) auto;
+  column-gap: var(--sp-3);
+}
+
+.asp-pred-oradores__destacados--fotos .asp-pred-oradores__nombre {
+  grid-column: 2;
+}
+
+.asp-pred-oradores__foto {
+  grid-column: 1;
+  width: var(--pred-oradores-avatar);
+  height: var(--pred-oradores-avatar);
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  background: var(--c-surface-2);
+}
+
+.asp-pred-oradores__nombre {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  line-height: var(--lh-heading);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.2em;
+  transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+}
+
+.asp-pred-oradores__n {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-ui);
+  color: var(--c-text-muted);
+}
+
+.asp-pred-oradores__renglon:hover .asp-pred-oradores__nombre {
+  color: var(--c-accent);
+  text-decoration-color: var(--c-accent);
+}
+
+.asp-pred-oradores__renglon:focus-visible {
+  outline-offset: 0;
+}
+
+/* --- Grupo 2: párrafo corrido ----------------------------------------- */
+
+.asp-pred-oradores__otros {
+  margin-top: var(--sp-7);
+}
+
+.asp-pred-oradores__subrotulo {
+  margin: 0 0 var(--sp-3);
+}
+
+.asp-pred-oradores__resto {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: var(--w-prose);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--c-text);
+}
+
+.asp-pred-oradores__resto > li {
+  display: inline;
+}
+
+.asp-pred-oradores__resto a {
+  white-space: nowrap;
+  color: var(--c-text);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: 0.2em;
+  transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+}
+
+.asp-pred-oradores__resto a:hover {
+  color: var(--c-accent);
+  text-decoration-color: var(--c-accent);
+}
+
+.asp-pred-oradores__n-chico {
+  font-variant-numeric: tabular-nums;
+  color: var(--c-text-faint);
+  display: inline-block;   /* el subrayado del link no cruza el conteo */
+}
+
+.asp-pred-oradores__sep {
+  color: var(--c-text-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asp-pred-oradores__nombre,
+  .asp-pred-oradores__resto a {
+    transition: none;
+  }
+}
+
+/* --- Tableta: el grupo 1 en dos columnas ------------------------------- */
+
+@media (min-width: 768px) {
+  .asp-pred-oradores__destacados {
+    columns: 2;
+    column-gap: var(--sp-7);
+    border-top: 0;
+  }
+
+  /* Cada renglón lleva filete arriba y abajo, y se monta 1 px sobre el
+     anterior: dentro de una columna los filetes se superponen y el margen
+     negativo se trunca en el salto de columna, así las dos columnas
+     quedan cerradas arriba y abajo. */
+  .asp-pred-oradores__destacados > li {
+    border-top: var(--border-hairline) solid var(--c-border);
+  }
+
+  .asp-pred-oradores__destacados > li + li {
+    margin-top: calc(var(--border-hairline) * -1);
+  }
+}
+
+/* --- Escritorio: cabeza a la izquierda, índice a la derecha ------------ */
+
+@media (min-width: 1024px) {
+  .asp-pred-oradores {
+    padding-block: var(--sp-9);
+  }
+
+  .asp-pred-oradores__grilla {
+    grid-template-columns: var(--w-col-cabeza) minmax(0, 1fr);
+    column-gap: var(--w-gutter-desktop);
+    align-items: start;
+  }
+
+  .asp-pred-oradores__cabeza {
+    grid-column: 1;
+    position: sticky;
+    top: calc(var(--header-h-desktop) + var(--sp-6));
+  }
+
+  .asp-pred-oradores__indice {
+    grid-column: 2;
+  }
+}
