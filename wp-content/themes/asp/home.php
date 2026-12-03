@@ -19,6 +19,11 @@ if ( asp_es_archivo_articulos() ) {
 	return;
 }
 
+if ( asp_recursos_variante() ) {
+	get_template_part( 'parts/recursos/variante-' . asp_recursos_variante() );
+	return;
+}
+
 get_header();
 
 $asp_pagina_id  = (int) get_option( 'page_for_posts' );

@@ -4424,3 +4424,220 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
     transition: none;
   }
 }
+
+/* ------------------------------------------------------------------------
+   Recursos: alternativas A (buscador) y B (estantes), 3-12-2026.
+   Provisorio: al elegir una, lo que no se use se borra.
+   --------------------------------------------------------------------- */
+
+.asp-rv-cab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  padding-block: var(--sp-7) var(--sp-5);
+}
+
+.asp-rv-rotulo {
+  margin: 0 0 var(--sp-3);
+  font-family: var(--font-ui);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--c-accent-alt);
+}
+
+/* A: el formulario del archivo, sobre una superficie que lo separa del título */
+.asp-rv-buscador {
+  padding: var(--sp-5);
+  background: var(--c-surface-2);
+  border-radius: var(--radius-4);
+}
+
+.asp-rv-otro {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+
+.asp-rv-otro a {
+  margin-left: var(--sp-1);
+  font-weight: var(--fw-semibold);
+  color: var(--c-accent);
+}
+
+/* A: índice de conferencias, año en numeral y cantidad a la derecha */
+.asp-rv-indice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.asp-rv-indice__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-1) var(--sp-4);
+  align-items: baseline;
+  padding-block: var(--sp-4);
+  border-bottom: var(--border-hairline) solid var(--c-border);
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.asp-rv-indice__anio {
+  grid-row: span 2;
+  font-family: var(--font-numeral);
+  font-size: var(--fs-lg);
+  color: var(--c-accent-alt);
+}
+
+.asp-rv-indice__titulo {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  line-height: var(--lh-heading);
+}
+
+.asp-rv-indice__n {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+
+.asp-rv-indice__item:hover .asp-rv-indice__titulo {
+  color: var(--c-accent);
+}
+
+.asp-rv-temas {
+  margin-bottom: var(--sp-5);
+}
+
+.asp-rv-temas--pie {
+  margin: var(--sp-7) 0 0;
+}
+
+/* B: buscador grande y atajos por orador */
+.asp-rv-busca .asp-buscador__campo {
+  font-size: var(--fs-md);
+}
+
+.asp-rv-atajos .asp-temas {
+  gap: var(--sp-2);
+}
+
+.asp-rv-atajos__mas {
+  border-style: dashed;
+}
+
+/* B: estante de conferencias. El flyer entero sobre una banda tonal de
+   proporción fija, para que la fila se lea pareja (regla 5: nunca se
+   recorta). */
+.asp-rv-estante {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-6) var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.asp-rv-tapa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  color: var(--c-dark-fg);
+  text-decoration: none;
+}
+
+.asp-rv-tapa__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: var(--rv-tapa-ratio);
+  padding: var(--sp-2);
+  background: var(--c-dark-surface);
+  border-radius: var(--radius-3);
+  overflow: hidden;
+}
+
+.asp-rv-tapa__visual .asp-flyer.asp-flyer--natural {
+  width: 100%;
+  height: 100%;
+}
+
+.asp-rv-tapa__visual .asp-flyer.asp-flyer--natural img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.asp-rv-tapa__sin {
+  font-family: var(--font-numeral);
+  font-size: var(--fs-3xl);
+  color: var(--c-dark-muted);
+}
+
+.asp-rv-tapa__titulo {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  line-height: var(--lh-heading);
+}
+
+.asp-rv-tapa__meta {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--c-dark-muted);
+}
+
+.asp-rv-tapa:hover .asp-rv-tapa__titulo {
+  text-decoration: underline;
+  text-decoration-color: var(--c-dark-rule);
+}
+
+.asp-rv-nota {
+  margin: var(--sp-7) 0 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--c-dark-muted);
+}
+
+.asp-rv-nota a {
+  margin-left: var(--sp-1);
+  color: var(--c-dark-fg);
+}
+
+@media (min-width: 768px) {
+  .asp-rv-buscador {
+    padding: var(--sp-6);
+  }
+
+  .asp-rv-indice {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-7);
+  }
+
+  .asp-rv-estante {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .asp-rv-busca {
+    max-width: var(--w-prose);
+  }
+}
+
+@media (min-width: 1024px) {
+  .asp-rv-buscador .asp-filtros {
+    grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)) auto;
+  }
+
+  .asp-rv-buscador .asp-filtro--texto,
+  .asp-rv-buscador .asp-filtros__acciones {
+    grid-column: auto;
+  }
+
+  .asp-rv-estante {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

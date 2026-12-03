@@ -23,6 +23,7 @@ $asp_modulos = [
 	'ficha-evento',
 	'predicaciones',
 	'predicaciones-filtros',
+	'recursos-variantes',
 	'afirmaciones',
 	'template-tags',
 	'articulo',
