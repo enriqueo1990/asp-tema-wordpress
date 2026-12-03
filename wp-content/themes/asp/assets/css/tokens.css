@@ -50,9 +50,11 @@
   --titulo-tarjeta:  var(--fs-lg);    /* título dentro de una tarjeta o fila */
   --texto-destacado: var(--fs-lg);    /* bajada, primer párrafo, cita */
 
+  --lh-solid:   1;      /* numerales grandes y botones de una línea */
   --lh-tight:   1.06;
   --lh-heading: 1.12;
   --lh-body:    1.6;
+  --lh-ui:      1.4;    /* rótulos y textos de interfaz en Archivo */
 
   /* --- Tipografía --------------------------------------------------- */
   --font-display: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
@@ -62,6 +64,7 @@
 
   --tracking-display: -0.015em;
   --tracking-label:    0.14em;
+  --tracking-ui:       0.04em;   /* botones y enlaces de interfaz */
 
   --fw-regular: 400;
   --fw-medium:  500;
@@ -141,7 +144,7 @@
 
   /* --- Ficha del evento (single-evento.php, assets/css/ficha.css) ------ */
   /* Handoff de Claude Design (2-10-2026). Teléfono primero; escritorio
-     desde 900 px. Los colores salen de la paleta de abajo. */
+     desde 1024 px (antes 900; unificado el 3-12-2026). Los colores salen de la paleta de abajo. */
   --ev-radius: 6px;                    /* la ficha usa esquinas de 6 px (decisión del handoff) */
   /* 3-12-2026: la ficha pasa a la escala común; los datos dejan de
      competir con el título. */

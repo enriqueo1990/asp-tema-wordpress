@@ -1,6 +1,6 @@
 /* =========================================================================
    Ficha del evento — handoff de Claude Design (2-10-2026)
-   Teléfono primero (diseñado a 390 px); escritorio desde 900 px (diseñado
+   Teléfono primero (diseñado a 390 px); escritorio desde 1024 px (diseñado
    a 1280). Se carga solo en la ficha (inc/ficha-evento.php). Los valores
    salen de tokens.css (--ev-* y la paleta del sitio).
 
@@ -74,7 +74,7 @@
 
 /* Un flyer vertical (4:5) a todo el ancho de escritorio mediría casi 1500
    px de alto: se frena en el alto máximo y achica el ancho, sin recortarse */
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .ev-flyer__img {
     width: auto;
     max-width: 100%;
@@ -92,7 +92,7 @@
   margin: 0;
   font-size: var(--ev-titulo);
   font-weight: var(--fw-medium);
-  line-height: 1;
+  line-height: var(--lh-solid);
   letter-spacing: var(--ev-titulo-tracking);
   text-wrap: balance;
 }
@@ -130,20 +130,20 @@
 
 .ev-fact__main {
   font-size: var(--ev-dato);
-  line-height: 1.2;
+  line-height: var(--lh-heading);
 }
 
 .ev-fact--date .ev-fact__main {
   font-size: var(--ev-fecha);
   font-weight: var(--fw-medium);
-  line-height: 1.1;
+  line-height: var(--lh-heading);
   letter-spacing: var(--tracking-display);
   text-wrap: balance;
 }
 
 .ev-fact__sub {
   font-size: var(--ev-dato-sub);
-  line-height: 1.4;
+  line-height: var(--lh-ui);
   color: var(--c-text-muted);
   text-wrap: pretty;
 }
@@ -311,7 +311,7 @@
   background: none;
   font-family: var(--font-ui);
   font-size: var(--fs-xl);
-  line-height: 1;
+  line-height: var(--lh-solid);
   color: var(--c-text-muted);
   cursor: pointer;
 }
@@ -338,7 +338,7 @@
 
 .ev-desc p {
   font-size: var(--ev-desc);
-  line-height: 1.5;
+  line-height: var(--lh-body);
   text-wrap: pretty;
 }
 
@@ -543,7 +543,7 @@
 /* ---------------------------------------------------------------------
    Escritorio
    --------------------------------------------------------------------- */
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .ev-flyer {
     max-width: var(--w-page);
     margin: var(--sp-5) auto 0;
@@ -586,14 +586,14 @@
 
   .ev-fact__main {
     font-size: var(--ev-dato-desktop);
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    line-height: var(--lh-heading);
+    letter-spacing: var(--tracking-display);
   }
 
   .ev-fact--date .ev-fact__main {
     font-size: var(--ev-fecha-desktop);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
+    line-height: var(--lh-heading);
+    letter-spacing: var(--tracking-display);
   }
 
   .ev-fact__sub {
@@ -645,15 +645,15 @@
   .ev-desc p {
     max-width: var(--ev-desc-ancho);
     font-size: var(--ev-desc-desktop);
-    line-height: 1.42;
-    letter-spacing: -0.005em;
+    line-height: var(--lh-body);
+    letter-spacing: var(--tracking-display);
   }
 
   /* Desde el segundo párrafo, un paso menor */
   .ev-desc p + p {
     margin-top: var(--sp-5);
     font-size: var(--ev-desc-resto-desktop);
-    line-height: 1.5;
+    line-height: var(--lh-body);
   }
 
   .ev-extra {

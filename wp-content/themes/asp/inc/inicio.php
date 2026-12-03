@@ -1,16 +1,7 @@
 <?php
 /**
- * Inicio nuevo (rediseño del 28-9-2026), armado como plantilla de página
- * aparte para que el inicio de siempre (front-page.php) no se pierda.
- *
- * Cómo se activa y cómo se vuelve atrás: en Ajustes → Lectura, la página de
- * inicio. Si la página elegida usa la plantilla «Inicio nuevo», el filtro
- * frontpage_template la carga en lugar de front-page.php y la cabecera pasa
- * al botón «Inscribirse». Si se vuelve a elegir la página «Inicio» de antes,
- * todo queda como estaba: nada de este archivo corre fuera de esos dos casos.
- *
- * Mientras no es la portada, la página se puede ver en su propia dirección
- * (ej. /inicio-nuevo/) y no se indexa.
+ * Inicio (front-page.php). Desde el 3-12-2026 es el único: el inicio de
+ * septiembre y su interruptor en Ajustes → Lectura se retiraron.
  *
  * Acá están las consultas y los datos; las plantillas de parts/inicio/ solo
  * imprimen.
@@ -22,62 +13,19 @@ defined( 'ABSPATH' ) || exit;
 
 const ASP_PLANTILLA_INICIO = 'templates/page-inicio.php';
 
-/* ------------------------------------------------------------------------
-   Interruptor
-   --------------------------------------------------------------------- */
-
 /**
- * ¿La portada del sitio es la página con la plantilla nueva?
- *
- * @return bool
- */
-function asp_inicio_nuevo_es_portada(): bool {
-	static $es = null;
-	if ( null === $es ) {
-		$pagina = 'page' === get_option( 'show_on_front' ) ? absint( get_option( 'page_on_front' ) ) : 0;
-		$es     = $pagina && ASP_PLANTILLA_INICIO === get_page_template_slug( $pagina ) && 'publish' === get_post_status( $pagina );
-	}
-	return $es;
-}
-
-/**
- * ¿Se está mostrando el inicio nuevo (como portada o en su propia dirección)?
+ * ¿Se está mostrando el inicio (la portada o la página de la plantilla en
+ * su propia dirección)?
  *
  * @return bool
  */
 function asp_inicio_nuevo_en_vista(): bool {
-	return is_page_template( ASP_PLANTILLA_INICIO ) || ( is_front_page() && asp_inicio_nuevo_es_portada() );
+	return is_front_page() || is_page_template( ASP_PLANTILLA_INICIO );
 }
 
 /**
- * ¿Rigen los cambios del inicio nuevo que tocan todo el sitio (el botón
- * «Inscribirse» de la cabecera)? Solo cuando es la portada, o en la vista
- * previa de la página, para poder revisarlo antes de activarlo.
- *
- * @return bool
- */
-function asp_inicio_nuevo_activo(): bool {
-	return asp_inicio_nuevo_es_portada() || asp_inicio_nuevo_en_vista();
-}
-
-/**
- * Con la plantilla nueva elegida como portada, se carga ella en lugar de
- * front-page.php (que en WordPress le gana a cualquier plantilla de página).
- *
- * @param string $plantilla Ruta que eligió WordPress.
- * @return string
- */
-function asp_inicio_plantilla_portada( string $plantilla ): string {
-	if ( ! asp_inicio_nuevo_es_portada() ) {
-		return $plantilla;
-	}
-	$nueva = locate_template( ASP_PLANTILLA_INICIO );
-	return $nueva ?: $plantilla;
-}
-add_filter( 'frontpage_template', 'asp_inicio_plantilla_portada' );
-
-/**
- * La vista previa no se indexa: es el mismo contenido que tendrá la portada.
+ * La página de la plantilla vista en su propia dirección no se indexa: es
+ * el mismo contenido que la portada.
  *
  * @param array<string,bool|string> $robots Directivas.
  * @return array<string,bool|string>
@@ -92,8 +40,7 @@ function asp_inicio_robots( array $robots ): array {
 add_filter( 'wp_robots', 'asp_inicio_robots' );
 
 /**
- * Cabecera transparente sobre la foto del hero nuevo. Corre después de
- * asp_body_class_portada(), que decide con el evento del inicio viejo.
+ * Cabecera transparente sobre la foto del hero.
  *
  * @param string[] $clases Clases.
  * @return string[]
@@ -102,7 +49,6 @@ function asp_inicio_body_class( array $clases ): array {
 	if ( ! asp_inicio_nuevo_en_vista() ) {
 		return $clases;
 	}
-	$clases = array_values( array_diff( $clases, [ 'asp-con-portada' ] ) );
 	if ( asp_inicio_foto_id() ) {
 		$clases[] = 'asp-con-portada';
 	}
@@ -112,15 +58,12 @@ function asp_inicio_body_class( array $clases ): array {
 add_filter( 'body_class', 'asp_inicio_body_class', 20 );
 
 /**
- * Hoja de estilos propia del inicio nuevo, solo donde se usa: si se vuelve
- * atrás, el resto del sitio no carga nada de más.
+ * Hoja de estilos del inicio. Se carga en todo el sitio: trae también el
+ * botón «Próximo evento» de la cabecera.
  *
  * @return void
  */
 function asp_inicio_estilos(): void {
-	if ( ! asp_inicio_nuevo_activo() ) {
-		return;
-	}
 	wp_enqueue_style( 'asp-inicio', asp_asset_url( 'assets/css/inicio.css' ), [ 'asp-components' ], asp_asset_version( 'assets/css/inicio.css' ) );
 }
 add_action( 'wp_enqueue_scripts', 'asp_inicio_estilos', 20 );

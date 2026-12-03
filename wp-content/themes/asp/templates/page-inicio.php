@@ -3,29 +3,14 @@
  * Template Name: Inicio nuevo
  * Template Post Type: page
  *
- * Inicio rediseñado el 28-9-2026, en paralelo al de siempre (front-page.php),
- * que no se tocó. Para activarlo: Ajustes → Lectura → «Una página estática»
- * y elegir como portada la página que usa esta plantilla. Para volver atrás,
- * elegir de nuevo la página «Inicio». Ver inc/inicio.php.
- *
- * Orden: hero con el evento abierto, quiénes somos con la franja de
- * confianza, cómo servimos, próximos eventos, predicaciones por
- * conferencia, artículos, formas de participar y, antes del pie, aliados. Cada bloque tiene su
- * forma y su fondo; el que no tiene datos no se imprime.
- *
- * El texto y el título de la página no se usan: todo sale de los CPT y de
- * Personalizar → Inicio.
+ * Plantilla de la página que está elegida como portada en Ajustes → Lectura.
+ * Desde el 3-12-2026 el inicio vive en front-page.php (el inicio viejo se
+ * retiró); esta plantilla queda para que esa página, vista en su propia
+ * dirección, muestre lo mismo.
  *
  * @package asp
  */
 
 defined( 'ABSPATH' ) || exit;
 
-get_header();
-
-foreach ( [ 'hero', 'somos', 'servir', 'agenda', 'predicaciones', 'articulos', 'participar' ] as $asp_parte ) {
-	get_template_part( 'parts/inicio/' . $asp_parte );
-}
-get_template_part( 'parts/aliados-franja' );
-
-get_footer();
+require get_theme_file_path( 'front-page.php' );

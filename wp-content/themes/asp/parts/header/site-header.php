@@ -12,12 +12,9 @@ defined( 'ABSPATH' ) || exit;
 $asp_proximo = asp_evento_destacado();
 $asp_fecha   = $asp_proximo ? asp_evento_fecha_display( $asp_proximo->ID ) : null;
 $asp_donar   = asp_url_donar();
-/* Con el inicio nuevo (inc/inicio.php) la cabecera lleva un botón «Próximo
-   evento» hacia la ficha, salvo donde ese evento ya está a la vista. Antes
-   decía «Inscribirse» e iba directo a Eventbrite sin decir a qué evento.
-   Con el inicio de antes, la cabecera sigue igual. */
-$asp_nuevo        = asp_inicio_nuevo_activo();
-$asp_boton_evento = $asp_nuevo ? asp_cabecera_evento() : null;
+/* Botón «Próximo evento» hacia la ficha, salvo donde ese evento ya está a
+   la vista (inc/inicio.php). */
+$asp_boton_evento = asp_cabecera_evento();
 ?>
 <a class="asp-skip" href="#contenido"><?php esc_html_e( 'Ir al contenido', 'asp' ); ?></a>
 <header class="asp-header<?php echo $asp_boton_evento ? ' asp-header--evento' : ''; ?>" data-asp-header>
@@ -43,13 +40,6 @@ $asp_boton_evento = $asp_nuevo ? asp_cabecera_evento() : null;
 		<div class="asp-header__derecha">
 			<?php if ( $asp_boton_evento ) : ?>
 				<a class="asp-header__evento" href="<?php echo esc_url( get_permalink( $asp_boton_evento ) ); ?>"><?php esc_html_e( 'Próximo evento', 'asp' ); ?><span class="visually-hidden"><?php echo esc_html( ': ' . get_the_title( $asp_boton_evento ) ); ?></span></a>
-			<?php elseif ( $asp_proximo && ! $asp_nuevo ) : ?>
-				<a class="asp-header__cta" href="<?php echo esc_url( get_permalink( $asp_proximo ) ); ?>">
-					<span class="asp-header__cta-label"><?php esc_html_e( 'Próximo evento', 'asp' ); ?></span>
-					<?php if ( $asp_fecha && $asp_fecha['dias'] ) : ?>
-						<span class="asp-header__cta-fecha"><?php echo esc_html( str_replace( ' · ', '–', $asp_fecha['dias'] ) . ' ' . mb_substr( $asp_fecha['mes'], 0, 3 ) ); ?></span>
-					<?php endif; ?>
-				</a>
 			<?php endif; ?>
 			<?php if ( $asp_donar ) : ?>
 				<a class="asp-header__donar" href="<?php echo esc_url( $asp_donar ); ?>"><?php esc_html_e( 'Donar', 'asp' ); ?></a>
