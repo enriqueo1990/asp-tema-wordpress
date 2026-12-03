@@ -84,6 +84,22 @@ function asp_predicacion_libro( int $post_id ): string {
 }
 
 /**
+ * Clave para agrupar a un orador en el filtro: la de asp_clave_nombre()
+ * (sin tildes ni mayúsculas) y, además, sin iniciales sueltas ni «Jr»/«Sr».
+ * Los títulos de YouTube escriben al mismo orador de varias formas
+ * («Rodney Brown», «Rodney C Brown», «Rodney C Brown Jr»). Solo se usa
+ * para agrupar: el nombre que se muestra es la grafía más usada.
+ *
+ * @param string $nombre Nombre.
+ * @return string
+ */
+function asp_clave_orador( string $nombre ): string {
+	$palabras = preg_split( '/\s+/u', asp_clave_nombre( str_replace( [ '.', ',' ], ' ', $nombre ) ) ) ?: [];
+	$palabras = array_filter( $palabras, static fn( string $p ): bool => mb_strlen( $p ) > 1 && ! in_array( $p, [ 'jr', 'sr' ], true ) );
+	return implode( ' ', $palabras );
+}
+
+/**
  * Filtros pedidos en la URL, ya saneados.
  *
  * @return array{conferencia:int,orador:string,libro:string,anio:int,buscar:string,pagina:int}
@@ -160,7 +176,7 @@ function asp_predicaciones_indice(): array {
 function asp_predicaciones_filtradas( array $f ): array {
 	$base   = '' !== $f['buscar'] ? asp_predicaciones_buscar( $f['buscar'] ) : asp_predicaciones();
 	$indice = asp_predicaciones_indice();
-	$orador = asp_clave_nombre( $f['orador'] );
+	$orador = asp_clave_orador( $f['orador'] );
 	return array_values(
 		array_filter(
 			$base,
@@ -170,7 +186,7 @@ function asp_predicaciones_filtradas( array $f ): array {
 					return false;
 				}
 				return ( ! $f['conferencia'] || $d['evento'] === $f['conferencia'] )
-					&& ( '' === $orador || asp_clave_nombre( $d['orador'] ) === $orador )
+					&& ( '' === $orador || asp_clave_orador( $d['orador'] ) === $orador )
 					&& ( '' === $f['libro'] || $d['libro'] === $f['libro'] )
 					&& ( ! $f['anio'] || $d['anio'] === $f['anio'] );
 			}
@@ -200,9 +216,10 @@ function asp_predicaciones_opciones(): array {
 			$eventos[ $d['evento'] ] = true;
 		}
 		if ( '' !== $d['orador'] ) {
-			/* «Sugel Michelén» y «Sugél Michelén» son la misma persona: se
-			   agrupan por la clave y se muestra la grafía más usada. */
-			$clave                          = asp_clave_nombre( $d['orador'] );
+			/* «Sugel Michelén» y «Sugél Michelén», o «Rodney Brown» y
+			   «Rodney C Brown Jr», son la misma persona: se agrupan por la
+			   clave y se muestra la grafía más usada. */
+			$clave                          = asp_clave_orador( $d['orador'] );
 			$grafias[ $clave ][ $d['orador'] ] = ( $grafias[ $clave ][ $d['orador'] ] ?? 0 ) + 1;
 		}
 		if ( '' !== $d['libro'] ) {
