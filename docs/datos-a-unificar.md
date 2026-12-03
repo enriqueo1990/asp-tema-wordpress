@@ -46,9 +46,6 @@ cada conferencia las muestran tal como están cargadas.
     en Facebook solo hay fotos del encuentro (álbum «Conferencia '16 | Villa
     Regina») y una portada «Conferencia 2016, pronto más información»; no
     apareció un flyer.
-- TODO: fechas que el sitio viejo contradice (fuentes del propio ministerio):
-  - «Edificando iglesias saludables»: 23 y 24 de febrero de 2018, Denton
-    Bible Church (acá figura 30-5-2018, provisoria).
-  - «La santidad»: 7 y 8 de febrero de 2020, Denton Bible Church, con
-    Salvador Gómez, José Abella, Greg Travis y Joselo Mercado (acá figura
-    5 y 6 de enero de 2021, que es cuando se subieron los videos).
+- Resuelto el 3-12-2026: las fechas de «Edificando iglesias saludables»
+  (23 y 24-2-2018) y «La santidad» (7 y 8-2-2020) se corrigieron con el sitio
+  viejo; ver docs/conferencias-a-confirmar.md.

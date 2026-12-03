@@ -23,10 +23,16 @@ El panel muestra un aviso en cada uno hasta que se cambie la fecha.
 |---|---|---|
 | Conferencia 9Marks en Buenos Aires | 16-10-2015 | |
 | Regresando a la Biblia: la Palabra de Dios | 5-7-2016 | |
-| Edificando iglesias saludables | 30-5-2018 | |
-| La santidad (antes "Conferencia Ante Su Palabra 2020"; el usuario confirmó que fue en 2021 y sobre la santidad) | 5 y 6-1-2021 (Denton, Texas, confirmado por el usuario) | |
 
 TODO: reemplazar por las fechas reales cuando las confirme el consejo.
+
+Corregidas el 3-12-2026 con el sitio viejo antesupalabra.com/eeuu (Wayback
+Machine), a pedido del usuario, en local y producción
+(`tools/corregir-fechas-eeuu.php`):
+
+- Edificando iglesias saludables: 23 y 24 de febrero de 2018 (antes 30-5-2018).
+- La santidad: 7 y 8 de febrero de 2020, Denton Bible Church (antes 5 y
+  6-1-2021, que es cuando se subieron los videos).
 
 ## Tanda 1 · 2015-08-16 → 2015-10-23 · 20 sesiones
 

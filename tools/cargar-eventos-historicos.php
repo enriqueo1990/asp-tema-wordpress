@@ -71,7 +71,8 @@ $eventos = [
 	'asp2017'  => [ 'Reforma: el Espíritu y la Palabra', 'reforma-el-espiritu-y-la-palabra-buenos-aires', '20171027', '20171028', 'Buenos Aires', AR, '', '', 'asp' ],
 	'ref17vr'  => [ 'Reforma: el Espíritu y la Palabra', 'reforma-el-espiritu-y-la-palabra-villa-regina', '20171030', '20171031', 'Villa Regina', AR, '', 'Lisandro de la Torre, Villa Regina, Río Negro', 'asp' ],
 	'mez'      => [ 'La iglesia en lugares difíciles', '', '20180504', '20180505', 'Buenos Aires', AR, '', 'Av. Gaona 3581, Villa Santa Rita, Ciudad Autónoma de Buenos Aires', 'asp' ],
-	'usa2018'  => [ 'Edificando iglesias saludables', '', '20180530', '20180530', 'Denton', US, '', '', 'usa' ], // TODO: días reales; fecha provisoria.
+	// Fechas reales: sitio viejo antesupalabra.com/eeuu (Wayback, 3-12-2026).
+	'usa2018'  => [ 'Edificando iglesias saludables', '', '20180223', '20180224', 'Denton', US, '', '', 'usa' ],
 	'tal18ba'  => [ 'Los Evangelios', 'los-evangelios-buenos-aires', '20180709', '20180710', 'Buenos Aires', AR, 'Iglesia Redil Abierto', 'Av. Gaona 3581, Villa Santa Rita, Ciudad Autónoma de Buenos Aires', 'tal' ],
 	'tal18bb'  => [ 'Los Evangelios', 'los-evangelios-bahia-blanca', '20180713', '20180714', 'Bahía Blanca', AR, 'Iglesia Cristiana de la Gracia', 'Donado 667, Bahía Blanca, Buenos Aires', 'tal' ],
 	'asp2019'  => [ 'Dios es el evangelio', '', '20190301', '20190302', 'Pilar', AR, 'Parque Nazareno', 'Av. Sgto. Cayetano Beliera 1635, Pilar, Buenos Aires', 'asp' ],
@@ -81,9 +82,10 @@ $eventos = [
 	'tal19ba'  => [ 'Salmos de lamento', 'salmos-de-lamento-pilar', '20190708', '20190709', 'Pilar', AR, 'Parque Nazareno de Pilar', 'Av. Sgto. Cayetano Beliera 1635, Pilar, Buenos Aires', 'tal' ],
 	'tal19co'  => [ 'Salmos de lamento', 'salmos-de-lamento-cordoba', '20190712', '20190713', 'Córdoba', AR, 'Iglesia Bíblica Bautista Crecer', 'Lima 849, Córdoba', 'tal' ],
 	'dever'    => [ 'Pastoreando iglesias saludables', '', '20200220', '20200220', 'Presidente Derqui', AR, 'Centro de Desarrollo Cristiano (El Nazareno)', 'Av. Juan Domingo Perón 3251, Presidente Derqui, Buenos Aires', 'asp' ],
-	// Antes "Conferencia Ante Su Palabra 2020": el usuario confirmó que fue en
-	// 2021, en Denton y sobre la santidad. Días según la subida de los videos.
-	'asp2020'  => [ 'La santidad', 'la-santidad', '20210105', '20210106', 'Denton', US, '', '', 'usa' ], // TODO: confirmar días; fecha provisoria.
+	// Antes "Conferencia Ante Su Palabra 2020". Fue el 7 y 8 de febrero de 2020
+	// en la Denton Bible Church (sitio viejo antesupalabra.com/eeuu, Wayback,
+	// 3-12-2026); los videos se subieron en enero de 2021.
+	'asp2020'  => [ 'La santidad', 'la-santidad', '20200207', '20200208', 'Denton', US, 'Denton Bible Church', '2300 East University Drive, Denton, TX 76209', 'usa' ],
 	// En línea, transmitida desde Denton.
 	'disc2021' => [ 'Discipulado eficaz', '', '20210202', '20210205', 'Denton', US, '', '', 'usa' ],
 	'cambios'  => [ 'Cambios profundos: cuando disfrutar a Dios me transforma', '', '20211217', '20211218', 'Rosario', AR, '', 'Rodríguez 542, Rosario, Santa Fe', 'asp' ],
@@ -146,7 +148,7 @@ foreach ( get_posts( [ 'post_type' => 'predicacion', 'post_status' => 'any', 'nu
 }
 
 // Eventos publicados con fecha supuesta: ver el encabezado.
-$provisorias = [ '9marks', 'patag', 'usa2018', 'asp2020' ];
+$provisorias = [ '9marks', 'patag' ];
 
 $ymd_a_input = static fn( string $ymd ): string => $ymd ? substr( $ymd, 0, 4 ) . '-' . substr( $ymd, 4, 2 ) . '-' . substr( $ymd, 6, 2 ) : '';
 
