@@ -32,7 +32,7 @@ while ( have_posts() ) :
 	<div class="asp-container asp-section">
 		<div class="asp-grid-articulo<?php echo $asp_con_aside ? '' : ' asp-grid-articulo--solo'; ?>">
 			<article class="asp-articulo__cabecera">
-				<a class="asp-volver" href="<?php echo esc_url( asp_url_articulos() ); ?>"><span aria-hidden="true">←</span> <?php esc_html_e( 'Artículos', 'asp' ); ?></a>
+				<?php asp_migas( [ [ __( 'Recursos', 'asp' ), asp_url_recursos() ], [ __( 'Artículos', 'asp' ), asp_url_articulos() ] ] ); ?>
 				<div class="asp-row">
 					<?php if ( $asp_serie ) : ?>
 						<span class="asp-chip"><?php esc_html_e( 'Serie', 'asp' ); ?></span>

@@ -16,7 +16,11 @@ $asp_grupos      = $asp_con_termino ? asp_busqueda_grupos() : [];
 <div class="asp-container asp-section">
 	<div class="asp-column asp-section__inner asp-section__inner--loose">
 		<div class="asp-stack">
-			<span class="asp-label"><?php esc_html_e( 'Búsqueda', 'asp' ); ?></span>
+			<?php if ( asp_busqueda_en_recursos() ) : ?>
+				<?php asp_migas( [ [ __( 'Recursos', 'asp' ), asp_url_recursos() ] ] ); ?>
+			<?php else : ?>
+				<span class="asp-label"><?php esc_html_e( 'Búsqueda', 'asp' ); ?></span>
+			<?php endif; ?>
 			<h1 class="asp-pagina__titulo"><?php echo $asp_con_termino ? esc_html( get_search_query() ) : esc_html__( 'Buscar en el sitio', 'asp' ); ?></h1>
 			<?php get_search_form(); ?>
 		</div>
@@ -25,12 +29,12 @@ $asp_grupos      = $asp_con_termino ? asp_busqueda_grupos() : [];
 			<?php foreach ( $asp_grupos as $asp_tipo => $asp_grupo ) : ?>
 				<section class="asp-busqueda-grupo" aria-labelledby="busqueda-<?php echo esc_attr( $asp_tipo ); ?>">
 					<h2 class="asp-label" id="busqueda-<?php echo esc_attr( $asp_tipo ); ?>"><?php echo esc_html( sprintf( '%s · %d', $asp_grupo['nombre'], count( $asp_grupo['posts'] ) ) ); ?></h2>
-					<div>
+					<div<?php echo 'predicacion' === $asp_tipo ? ' class="asp-grilla-predicaciones"' : ''; ?>>
 						<?php foreach ( $asp_grupo['posts'] as $asp_post ) : ?>
 							<?php if ( 'evento' === $asp_tipo ) : ?>
 								<?php get_template_part( 'parts/evento/archivo-item', null, [ 'post_id' => $asp_post->ID ] ); ?>
 							<?php elseif ( 'predicacion' === $asp_tipo ) : ?>
-								<?php get_template_part( 'parts/predicacion/fila', null, [ 'post_id' => $asp_post->ID ] ); ?>
+								<?php get_template_part( 'parts/predicacion/tarjeta', null, [ 'post_id' => $asp_post->ID, 'evento' => true ] ); ?>
 							<?php elseif ( 'post' === $asp_tipo ) : ?>
 								<?php get_template_part( 'parts/articulo/card', null, [ 'post_id' => $asp_post->ID ] ); ?>
 							<?php else : ?>

@@ -279,8 +279,10 @@ add_action( 'wp_head', 'asp_seo_canonical_archivos', 6 );
  * @return array<string,bool|string>
  */
 function asp_seo_robots( array $robots ): array {
+	/* También los filtros del archivo (3-12-2026): conferencia, orador,
+	   libro, año y página de resultados. */
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	if ( isset( $_GET['buscar'] ) ) {
+	if ( array_intersect( [ 'buscar', 'conferencia', 'orador', 'libro', 'anio', 'pagina' ], array_keys( $_GET ) ) ) {
 		$robots['noindex'] = true;
 		$robots['follow']  = true;
 	}

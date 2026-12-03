@@ -19,9 +19,23 @@ function asp_busqueda_sin_paginar( WP_Query $query ): void {
 	if ( ! is_admin() && $query->is_main_query() && $query->is_search() ) {
 		$query->set( 'posts_per_page', 100 );
 		$query->set( 'no_found_rows', true );
+		if ( asp_busqueda_en_recursos() ) {
+			$query->set( 'post_type', [ 'predicacion', 'post' ] );
+		}
 	}
 }
 add_action( 'pre_get_posts', 'asp_busqueda_sin_paginar' );
+
+/**
+ * ¿La búsqueda viene del buscador de Recursos (?ambito=recursos)? Entonces
+ * busca solo en predicaciones y artículos (3-12-2026).
+ *
+ * @return bool
+ */
+function asp_busqueda_en_recursos(): bool {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- búsqueda pública por GET.
+	return isset( $_GET['ambito'] ) && 'recursos' === sanitize_key( wp_unslash( (string) $_GET['ambito'] ) );
+}
 
 /**
  * ¿Hay algo escrito para buscar?
@@ -55,6 +69,17 @@ function asp_busqueda_grupos(): array {
 			];
 		}
 		$grupos[ $tipo ]['posts'][] = $post;
+	}
+
+	/* Predicaciones: la búsqueda propia, que además del título mira el
+	   pasaje y el orador vinculado. La del core se quedaba con el título. */
+	unset( $grupos['predicacion'] );
+	$predicaciones = asp_predicaciones_buscar( get_search_query( false ) );
+	if ( $predicaciones ) {
+		$grupos['predicacion'] = [
+			'nombre' => __( 'Predicaciones', 'asp' ),
+			'posts'  => $predicaciones,
+		];
 	}
 	uksort(
 		$grupos,

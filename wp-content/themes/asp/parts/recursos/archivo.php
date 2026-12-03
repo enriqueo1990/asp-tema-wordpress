@@ -16,7 +16,7 @@ $asp_series = asp_recursos_series();
 <div class="asp-container asp-section">
 	<div class="asp-archivo-articulos">
 		<header class="asp-stack asp-stack--5">
-			<a class="asp-volver" href="<?php echo esc_url( asp_url_recursos() ); ?>"><span aria-hidden="true">←</span> <?php esc_html_e( 'Recursos', 'asp' ); ?></a>
+			<?php asp_migas( [ [ __( 'Recursos', 'asp' ), asp_url_recursos() ] ] ); ?>
 			<h1 class="asp-pagina__titulo"><?php esc_html_e( 'Artículos', 'asp' ); ?></h1>
 			<?php if ( ! empty( $asp_temas ) || ! empty( $asp_series ) ) : ?>
 				<nav aria-label="<?php esc_attr_e( 'Filtrar artículos', 'asp' ); ?>">

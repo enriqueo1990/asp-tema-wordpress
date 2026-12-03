@@ -13,10 +13,13 @@ $asp_id       = (int) ( $args['post_id'] ?? get_the_ID() );
 $asp_oradores = asp_evento_relacionados( $asp_id, 'evento_oradores', 'persona' );
 $asp_aliados  = asp_evento_relacionados( $asp_id, 'evento_aliados', 'aliado' );
 $asp_inic     = asp_evento_iniciativa( $asp_id );
+$asp_n_pred   = asp_evento_cantidad_predicaciones( $asp_id );
 $asp_extra    = array_filter(
 	[
 		implode( ', ', array_map( 'get_the_title', $asp_oradores ) ),
 		implode( ', ', array_map( 'get_the_title', $asp_aliados ) ),
+		/* translators: %d: cantidad de predicaciones del evento */
+		$asp_n_pred ? sprintf( _n( '%d predicación', '%d predicaciones', $asp_n_pred, 'asp' ), $asp_n_pred ) : '',
 	]
 );
 ?>

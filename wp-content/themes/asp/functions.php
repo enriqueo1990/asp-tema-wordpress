@@ -22,6 +22,7 @@ $asp_modulos = [
 	'evento-compartir',
 	'ficha-evento',
 	'predicaciones',
+	'predicaciones-filtros',
 	'afirmaciones',
 	'template-tags',
 	'articulo',

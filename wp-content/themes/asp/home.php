@@ -32,7 +32,9 @@ $asp_total_art  = (int) wp_count_posts( 'post' )->publish;
 $asp_coleccion  = asp_predicaciones_coleccion_reciente( 9 );
 $asp_pasados    = asp_eventos_pasados_por_anio();
 $asp_n_pasados  = array_sum( array_map( 'count', $asp_pasados ) );
-$asp_buscar_id  = 'buscar-recursos';
+$asp_n_predic   = (int) wp_count_posts( 'predicacion' )->publish;
+$asp_af         = asp_afirmaciones();
+$asp_nosotros   = asp_url_pagina_plantilla( 'templates/page-nosotros.php' );
 ?>
 <div class="asp-container">
 	<header class="asp-recursos__cab">
@@ -41,12 +43,7 @@ $asp_buscar_id  = 'buscar-recursos';
 			<?php if ( $asp_bajada ) : ?><p class="asp-recursos__bajada"><?php echo esc_html( $asp_bajada ); ?></p><?php endif; ?>
 		</div>
 		<div class="asp-recursos__entrada">
-			<form class="asp-buscador" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-				<label class="visually-hidden" for="<?php echo esc_attr( $asp_buscar_id ); ?>"><?php esc_html_e( 'Buscar artículos', 'asp' ); ?></label>
-				<input class="asp-buscador__campo" id="<?php echo esc_attr( $asp_buscar_id ); ?>" type="search" name="s" placeholder="<?php esc_attr_e( 'Buscar artículos', 'asp' ); ?>" enterkeyhint="search">
-				<input type="hidden" name="post_type" value="post">
-				<button class="asp-buscador__boton" type="submit"><?php esc_html_e( 'Buscar', 'asp' ); ?></button>
-			</form>
+			<?php get_search_form( [ 'recursos' => true ] ); ?>
 			<?php if ( ! empty( $asp_temas ) ) : ?>
 				<nav aria-label="<?php esc_attr_e( 'Temas', 'asp' ); ?>">
 					<ul class="asp-temas">
@@ -58,6 +55,42 @@ $asp_buscar_id  = 'buscar-recursos';
 			<?php endif; ?>
 		</div>
 	</header>
+	<?php
+	/* Tres puertas (3-12-2026): quien llega a Recursos busca una de estas
+	   cosas. Cada una aparece solo si tiene contenido. */
+	$asp_puertas = array_filter(
+		[
+			$asp_n_predic ? [
+				'url'   => (string) get_post_type_archive_link( 'predicacion' ),
+				'titulo' => __( 'Predicaciones', 'asp' ),
+				/* translators: %d: cantidad de predicaciones */
+				'texto' => sprintf( _n( '%d sesión de nuestras conferencias, por conferencia, orador, libro o año.', '%d sesiones de nuestras conferencias, por conferencia, orador, libro o año.', $asp_n_predic, 'asp' ), $asp_n_predic ),
+			] : null,
+			$asp_total_art ? [
+				'url'   => asp_url_articulos(),
+				'titulo' => __( 'Artículos', 'asp' ),
+				/* translators: %d: cantidad de artículos */
+				'texto' => sprintf( _n( '%d artículo de pastores para pastores, por tema o serie.', '%d artículos de pastores para pastores, por tema o serie.', $asp_total_art, 'asp' ), $asp_total_art ),
+			] : null,
+			( $asp_nosotros && ! empty( $asp_af['articulos'] ) ) ? [
+				'url'   => $asp_nosotros . '#afirmaciones-y-negaciones',
+				'titulo' => __( 'Afirmaciones y Negaciones', 'asp' ),
+				/* translators: %d: cantidad de artículos del documento */
+				'texto' => sprintf( __( 'Lo que creemos, en %d artículos. Para leer o descargar.', 'asp' ), count( $asp_af['articulos'] ) ),
+			] : null,
+		]
+	);
+	?>
+	<?php if ( count( $asp_puertas ) > 1 ) : ?>
+		<nav class="asp-puertas" aria-label="<?php esc_attr_e( 'Secciones de Recursos', 'asp' ); ?>">
+			<?php foreach ( $asp_puertas as $asp_puerta ) : ?>
+				<a class="asp-puerta" href="<?php echo esc_url( $asp_puerta['url'] ); ?>">
+					<span class="asp-puerta__titulo"><?php echo esc_html( $asp_puerta['titulo'] ); ?> <span aria-hidden="true">→</span></span>
+					<span class="asp-puerta__texto"><?php echo esc_html( $asp_puerta['texto'] ); ?></span>
+				</a>
+			<?php endforeach; ?>
+		</nav>
+	<?php endif; ?>
 </div>
 
 <?php if ( ! empty( $asp_destacados ) ) : ?>
@@ -87,7 +120,6 @@ $asp_buscar_id  = 'buscar-recursos';
 				<h2 id="recursos-predicaciones" class="asp-seccion__titulo"><?php esc_html_e( 'Predicaciones', 'asp' ); ?></h2>
 				<a class="asp-cta-link" href="<?php echo esc_url( (string) get_post_type_archive_link( 'predicacion' ) ); ?>"><?php esc_html_e( 'Todas las predicaciones', 'asp' ); ?></a>
 			</div>
-			<?php asp_buscador_predicaciones( 'banda' ); ?>
 			<div class="asp-coleccion">
 				<div class="asp-coleccion__cab">
 					<span class="asp-label"><?php esc_html_e( 'Lo último', 'asp' ); ?></span>

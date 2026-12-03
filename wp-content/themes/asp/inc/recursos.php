@@ -183,9 +183,8 @@ function asp_autores_de( array $posts ): string {
  *
  * Si las predicaciones están vinculadas a un evento, la colección lleva su
  * nombre. Si no, se agrupan por día: son los mensajes de un mismo
- * encuentro, pero el nombre no se adivina a partir de los títulos.
- * TODO: vincular cada predicación con su evento (campo "Evento" de la
- * predicación) para que la colección muestre el nombre de la conferencia.
+ * encuentro, pero el nombre no se adivina a partir de los títulos. (Desde
+ * el 3-12-2026 todas las predicaciones cargadas tienen evento.)
  *
  * @param int $maximo Cuántas predicaciones mostrar como mucho.
  * @return array{titulo:string,evento:?WP_Post,fecha:string,total:int,items:WP_Post[]}|null
@@ -218,4 +217,27 @@ function asp_predicaciones_coleccion_reciente( int $maximo = 6 ): ?array {
 		'total'  => count( $items ),
 		'items'  => array_slice( $items, 0, $maximo ),
 	];
+}
+
+/**
+ * Migas de Recursos: de dónde cuelga la página, sin repetir su título (que
+ * va abajo, en el h1). Cada paso es [texto, url]; uno sin URL no se imprime.
+ *
+ * @param array<int, array{0:string,1:string}> $pasos Pasos, del más general al más cercano.
+ * @return void
+ */
+function asp_migas( array $pasos ): void {
+	$pasos = array_values( array_filter( $pasos, static fn( array $p ): bool => '' !== $p[0] && '' !== $p[1] ) );
+	if ( ! $pasos ) {
+		return;
+	}
+	?>
+	<nav class="asp-migas" aria-label="<?php esc_attr_e( 'Estás en', 'asp' ); ?>">
+		<ol class="asp-migas__lista">
+			<?php foreach ( $pasos as $paso ) : ?>
+				<li><a href="<?php echo esc_url( $paso[1] ); ?>"><?php echo esc_html( $paso[0] ); ?></a></li>
+			<?php endforeach; ?>
+		</ol>
+	</nav>
+	<?php
 }

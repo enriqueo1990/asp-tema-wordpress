@@ -414,42 +414,6 @@ function asp_predicaciones_buscar( string $termino ): array {
 }
 
 /**
- * Oradores con más predicaciones, para los atajos del buscador. Salen de los
- * datos (orador vinculado o el nombre que trae el título), no de una lista
- * cargada a mano. Se cachea: recorrer los títulos en cada visita no vale la
- * pena y la lista cambia solo cuando se carga una predicación.
- *
- * @param int $cantidad Cuántos.
- * @return array<string,int> nombre => cantidad de predicaciones.
- */
-function asp_oradores_frecuentes( int $cantidad = 8 ): array {
-	$cache = get_transient( 'asp_oradores_frecuentes' );
-	if ( ! is_array( $cache ) ) {
-		$cache = [];
-		foreach ( asp_predicaciones() as $p ) {
-			$nombre = asp_predicacion_titulo_partes( $p->ID )['orador'];
-			if ( '' !== $nombre ) {
-				$cache[ $nombre ] = ( $cache[ $nombre ] ?? 0 ) + 1;
-			}
-		}
-		arsort( $cache );
-		set_transient( 'asp_oradores_frecuentes', $cache, DAY_IN_SECONDS );
-	}
-	return array_slice( array_filter( $cache, static fn( int $n ) => $n >= 2 ), 0, $cantidad, true );
-}
-
-/**
- * Al guardar o borrar una predicación, la lista de oradores se recalcula.
- *
- * @return void
- */
-function asp_limpiar_oradores_frecuentes(): void {
-	delete_transient( 'asp_oradores_frecuentes' );
-}
-add_action( 'save_post_predicacion', 'asp_limpiar_oradores_frecuentes' );
-add_action( 'deleted_post', 'asp_limpiar_oradores_frecuentes' );
-
-/**
  * Formulario del buscador de predicaciones. Lo usan el archivo y la banda
  * del inicio; el campo se llama "buscar" para no chocar con la búsqueda
  * general del sitio (?s=).
