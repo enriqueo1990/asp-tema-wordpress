@@ -91,7 +91,7 @@ while ( have_posts() ) :
 
 	<section class="asp-section asp-section--rule" id="afirmaciones-y-negaciones" aria-labelledby="titulo-afirmaciones">
 		<div class="asp-container"><div class="asp-column asp-stack asp-stack--5">
-			<h2 id="titulo-afirmaciones" class="asp-pagina__titulo"><?php esc_html_e( 'Afirmaciones y Negaciones', 'asp' ); ?></h2>
+			<h2 id="titulo-afirmaciones" class="asp-seccion__titulo"><?php esc_html_e( 'Afirmaciones y Negaciones', 'asp' ); ?></h2>
 			<div class="asp-caja">
 				<span class="asp-label"><?php esc_html_e( 'Sobre este documento', 'asp' ); ?></span>
 				<p class="asp-bloque__detalle"><?php echo esc_html( $asp_af['fuente'] ); ?></p>

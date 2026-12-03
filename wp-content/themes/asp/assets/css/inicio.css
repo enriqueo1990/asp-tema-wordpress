@@ -122,7 +122,7 @@
 .asp-inicio-hero__lema {
   max-width: 20ch;
   font-family: var(--font-display);
-  font-size: var(--fs-3xl);
+  font-size: var(--titulo-lema);
   font-weight: var(--fw-medium);
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-display);
@@ -146,7 +146,7 @@
    «¿Cómo predicar 1 Samuel?» quedaban tres renglones gigantes. */
 .asp-inicio-hero__titulo {
   max-width: 20ch;
-  font-size: var(--fs-2xl);
+  font-size: var(--titulo-hero);
   font-weight: var(--fw-medium);
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-display);
@@ -311,17 +311,9 @@
 
 @media (min-width: 1024px) {
   .asp-inicio-hero__titulo {
-    font-size: var(--fs-3xl);
     max-width: 18ch;
   }
 
-  .asp-inicio-hero__tipo {
-    font-size: var(--fs-xl);
-  }
-
-  .asp-inicio-hero__lema {
-    font-size: var(--fs-4xl);
-  }
 }
 
 /* ---------------------------------------------------------------------

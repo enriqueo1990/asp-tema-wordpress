@@ -49,7 +49,7 @@
   font-weight: var(--fw-semibold);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--c-accent);
+  color: var(--c-accent-alt);
   line-height: 1.4;
 }
 
@@ -524,7 +524,7 @@
    titular de sección pesaban lo mismo que «Eventos» y se leían como tres
    portadas seguidas. */
 .asp-eventos__archivo .asp-seccion__titulo {
-  font-size: var(--fs-xl);
+  font-size: var(--titulo-subseccion);
 }
 
 /* El siguiente evento: título por encima de la fecha, no al revés. */
@@ -780,10 +780,6 @@
 
   .asp-eventos__proximos {
     padding-block: var(--sp-8);
-  }
-
-  .asp-eventos__archivo .asp-seccion__titulo {
-    font-size: var(--fs-2xl);
   }
 
   .asp-eventos__proximos .asp-card-evento .asp-fecha {
@@ -1252,7 +1248,7 @@
 }
 
 .asp-hero__titulo {
-  font-size: var(--fs-2xl);
+  font-size: var(--titulo-pagina);
   line-height: var(--lh-tight);
   max-width: 22ch;
 }
@@ -1277,10 +1273,6 @@
   .asp-hero__velo {
     min-height: var(--hero-min-h-desktop);
     padding-block: var(--sp-9) var(--sp-8);
-  }
-
-  .asp-hero__titulo {
-    font-size: var(--fs-3xl);
   }
 
   .asp-hero__texto {
@@ -1570,7 +1562,7 @@
 }
 
 .asp-articulo__titulo {
-  font-size: var(--fs-2xl);
+  font-size: var(--titulo-pagina);
   line-height: var(--lh-tight);
   text-wrap: balance;
 }
@@ -1935,14 +1927,8 @@
 
 /* Página genérica y 404 */
 .asp-pagina__titulo {
-  font-size: var(--fs-2xl);
+  font-size: var(--titulo-pagina);
   line-height: var(--lh-tight);
-}
-
-@media (min-width: 1024px) {
-  .asp-pagina__titulo {
-    font-size: var(--fs-3xl);
-  }
 }
 
 /* Botón del menú móvil */
@@ -2353,10 +2339,6 @@
     align-items: flex-end;
     justify-content: space-between;
     padding-block: var(--sp-8) var(--sp-7);
-  }
-
-  .asp-articulo-destacado__titulo {
-    font-size: var(--fs-3xl);
   }
 
   .asp-articulo-destacado__resumen {
@@ -3560,7 +3542,7 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
 /* Cada bloque abre con un titular de verdad, no con un rótulo de 13 px */
 .asp-seccion__titulo {
   font-family: var(--font-display);
-  font-size: var(--fs-2xl);
+  font-size: var(--titulo-seccion);
   font-weight: var(--fw-medium);
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-display);
@@ -3734,10 +3716,6 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
 }
 
 @media (min-width: 1024px) {
-  .asp-seccion__titulo {
-    font-size: var(--fs-3xl);
-  }
-
   .asp-testimonio__cita {
     font-size: var(--fs-2xl);
   }
@@ -4637,10 +4615,6 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
    los artículos como lista editorial.
    --------------------------------------------------------------------- */
 @media (min-width: 1024px) {
-  .asp-home-bloque .asp-seccion__titulo {
-    font-size: var(--fs-2xl);
-  }
-
   .asp-evento-mini__titulo {
     font-size: var(--fs-lg);
   }

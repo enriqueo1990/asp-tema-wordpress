@@ -217,14 +217,12 @@ summary::-webkit-details-marker {
 }
 .screen-reader-text { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
 
-/* Lectura en serif: un punto más grande en escritorio */
+/* Lectura en serif: el cuerpo se queda en --fs-md (19 px en escritorio);
+   a 24 px un artículo se leía como cartel (3-12-2026). */
 @media (min-width: 1024px) {
-  .asp-prose {
-    font-size: var(--fs-lg);
-  }
-  .asp-prose h2 { font-size: var(--fs-2xl); }
+  .asp-prose h2 { font-size: var(--titulo-subseccion); }
   .asp-prose h3,
-  .asp-prose h4 { font-size: var(--fs-xl); }
+  .asp-prose h4 { font-size: var(--fs-lg); }
   .asp-prose h2,
   .asp-prose h3,
   .asp-prose h4 { scroll-margin-top: calc(var(--header-h-desktop) + var(--sp-5)); }

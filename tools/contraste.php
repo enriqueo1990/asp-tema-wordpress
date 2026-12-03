@@ -56,6 +56,7 @@ $pares = [
 	[ '--c-text-muted', '--c-surface', 'apagado sobre banda', 4.5 ],
 	[ '--c-accent', '--c-surface', 'enlaces sobre banda', 4.5 ],
 	[ '--c-accent-alt', '--c-surface', 'rótulos sobre banda', 4.5 ],
+	[ '--c-accent-alt', '--c-surface-2', 'rótulos sobre la banda de la serie', 4.5 ],
 	[ '--c-text-faint', '--c-surface-2', 'tenue sobre superficie', 4.5 ],
 	[ '--c-accent-ink', '--c-accent', 'texto del botón principal', 4.5 ],
 	[ '--c-flyer-band-ink', '--c-flyer-band', 'texto sobre la banda del flyer', 4.5 ],

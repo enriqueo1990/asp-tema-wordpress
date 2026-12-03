@@ -3,10 +3,11 @@
    Único archivo con valores literales. Ningún color, tamaño de fuente ni
    espaciado se escribe fuera de acá.
 
-   Dirección editorial (11-9-2026, revisión posterior al canvas):
+   Dirección editorial (revisada el 3-12-2026):
    Newsreader para display, cuerpo y numerales; Archivo para rótulos e
-   interfaz. Hueso, casi negro y tinta azul como único acento. Sin esquinas
-   redondeadas: filetes en vez de cajas.
+   interfaz. Fondo blanco, texto casi negro, azul para acciones y enlaces,
+   violeta para rótulos. Filetes y aire en vez de cajas; la ficha del
+   evento es la única pieza con esquinas (--ev-radius).
    ========================================================================= */
 
 :root {
@@ -31,12 +32,25 @@
   --fs-base: 1rem;
   --fs-md:   clamp(1.0625rem, 0.3vw + 1rem,   1.1875rem);
   --fs-lg:   clamp(1.25rem,   0.6vw + 1.1rem, 1.5rem);
-  --fs-xl:   clamp(1.5rem,    1.2vw + 1.2rem, 2rem);
-  --fs-2xl:  clamp(2rem,      2.4vw + 1.4rem, 3.25rem);
-  --fs-3xl:  clamp(2.5rem,    4.6vw + 1.4rem, 4.75rem);
-  --fs-4xl:  clamp(3.75rem,   8vw + 1.5rem,   8rem);
+  /* Desde xl, progresión pareja de ~1,25 con techos editoriales, no de
+     cartel (3-12-2026). Antes los títulos de sección llegaban a 76 px y el
+     lema del inicio a 128. Valores a 390 → 1440 px de ancho: */
+  --fs-xl:   clamp(1.375rem,  0.57vw + 1.24rem, 1.75rem);   /* 22 → 28 */
+  --fs-2xl:  clamp(1.625rem,  0.95vw + 1.39rem, 2.25rem);   /* 26 → 36 */
+  --fs-3xl:  clamp(2rem,      1.33vw + 1.675rem, 2.875rem); /* 32 → 46 */
+  --fs-4xl:  clamp(2.375rem,  1.71vw + 1.96rem, 3.5rem);    /* 38 → 56 */
 
-  --lh-tight:   1.02;
+  /* Roles: cada pieza apunta a un rol, no a un tamaño. Un retoque de
+     jerarquía se hace acá, en una línea. */
+  --titulo-hero:     var(--fs-3xl);   /* evento en el hero del inicio */
+  --titulo-lema:     var(--fs-4xl);   /* hero sin evento: el único 4xl del sitio */
+  --titulo-pagina:   var(--fs-3xl);   /* h1 de páginas, archivos y fichas */
+  --titulo-seccion:  var(--fs-2xl);   /* h2 que abre cada bloque */
+  --titulo-subseccion: var(--fs-xl);  /* subtítulos dentro de una página */
+  --titulo-tarjeta:  var(--fs-lg);    /* título dentro de una tarjeta o fila */
+  --texto-destacado: var(--fs-lg);    /* bajada, primer párrafo, cita */
+
+  --lh-tight:   1.06;
   --lh-heading: 1.12;
   --lh-body:    1.6;
 
@@ -129,14 +143,16 @@
   /* Handoff de Claude Design (2-10-2026). Teléfono primero; escritorio
      desde 900 px. Los colores salen de la paleta de abajo. */
   --ev-radius: 6px;                    /* la ficha usa esquinas de 6 px (decisión del handoff) */
-  --ev-titulo: 2.25rem;                /* 36 px; con 44 un título largo iba en tres renglones */
-  --ev-titulo-desktop: 3.5rem;         /* 56 px */
-  --ev-titulo-tracking: -0.025em;
-  --ev-titulo-tracking-desktop: -0.03em;
-  --ev-fecha: 1.75rem;                 /* 28 px */
-  --ev-fecha-desktop: 2.25rem;         /* 36 px */
-  --ev-dato: 1.5rem;                   /* 24 px: lugar y monto */
-  --ev-dato-desktop: 2rem;             /* 32 px */
+  /* 3-12-2026: la ficha pasa a la escala común; los datos dejan de
+     competir con el título. */
+  --ev-titulo: var(--titulo-pagina);
+  --ev-titulo-desktop: var(--titulo-pagina);
+  --ev-titulo-tracking: var(--tracking-display);
+  --ev-titulo-tracking-desktop: var(--tracking-display);
+  --ev-fecha: 1.5rem;                  /* 24 px */
+  --ev-fecha-desktop: 1.75rem;         /* 28 px */
+  --ev-dato: 1.25rem;                  /* 20 px: lugar y monto */
+  --ev-dato-desktop: 1.5rem;           /* 24 px */
   --ev-dato-sub: 1.0625rem;            /* 17 px */
   --ev-dato-sub-desktop: 1.125rem;     /* 18 px */
   --ev-link: 0.9375rem;                /* 15 px */
@@ -149,13 +165,13 @@
   --ev-bandera-borde: rgba(20, 22, 28, 0.12);
   --ev-orador-foto: 72px;
   --ev-orador-foto-desktop: 104px;
-  --ev-orador-nombre: 1.375rem;        /* 22 px */
-  --ev-orador-nombre-desktop: 1.75rem; /* 28 px */
+  --ev-orador-nombre: 1.25rem;         /* 20 px */
+  --ev-orador-nombre-desktop: 1.5rem;  /* 24 px */
   --ev-orador-cargo: 0.875rem;         /* 14 px */
   --ev-orador-cargo-desktop: 0.9375rem;
-  --ev-desc: 1.3125rem;                /* 21 px */
-  --ev-desc-desktop: 1.875rem;         /* 30 px, el primer párrafo */
-  --ev-desc-resto-desktop: 1.5rem;     /* 24 px, los siguientes */
+  --ev-desc: 1.1875rem;                /* 19 px */
+  --ev-desc-desktop: 1.375rem;         /* 22 px, el primer párrafo */
+  --ev-desc-resto-desktop: 1.1875rem;  /* 19 px, los siguientes: medida de lectura */
   --ev-desc-ancho: 820px;
   --ev-aliado-h: 56px;
   --ev-aliado-h-desktop: 72px;
@@ -220,9 +236,9 @@
   --c-text-faint: #646A78;   /* 5,6:1 sobre bg */
   --c-accent:     #1E3A6E;   /* azul · enlaces, botones y estado abierto */
   --c-accent-ink: #FFFFFF;
-  /* Violeta: reservado. Desde el 24-9-2026 ninguna pieza lo usa; en un
-     solo rótulo chico no se leía como color de marca y la paleta quedó en
-     azules. Se conserva por si vuelve con un rol claro. */
+  /* Violeta: rótulos de categoría y serie (.asp-chip) sobre fondos
+     claros. Desde el 3-12-2026 va en todos los rótulos a la vez, no en uno
+     solo, para que se lea como rol de marca. Nunca sobre la banda oscura. */
   --c-accent-alt:      #5B3E9E;
   --c-accent-alt-soft: #EFEAFA;
   /* Tarjetas de iniciativa sin foto: cuatro tonos de la misma familia, con
