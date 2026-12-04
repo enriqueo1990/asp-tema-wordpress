@@ -1,6 +1,6 @@
 <?php
 /**
- * Formas de participar: una grilla de tarjetas con la misma forma (título,
+ * Cómo sumarte: una grilla de tarjetas con la misma forma (título,
  * texto o lista, y acciones). Las tarjetas salen de asp_inicio_participar();
  * una sin datos no entra y la grilla se reacomoda sola, así que sumar
  * «Donar» más adelante es agregar una entrada ahí.
@@ -10,15 +10,17 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$asp_tarjetas = asp_inicio_participar();
-$asp_faltan   = asp_inicio_participar_faltan();
-if ( empty( $asp_tarjetas ) && ! current_user_can( 'edit_theme_options' ) ) {
+/* Con menos de dos tarjetas no hay sección: el pedido de taller va en
+   Quiénes somos, con los avisos de lo que falta (4-12-2026). */
+if ( ! asp_inicio_participar_visible() ) {
 	return;
 }
+$asp_tarjetas = asp_inicio_participar();
+$asp_faltan   = asp_inicio_participar_faltan();
 ?>
 <section class="asp-inicio-participar" aria-labelledby="inicio-participar">
 	<div class="asp-container">
-		<h2 id="inicio-participar" class="asp-seccion__titulo"><?php esc_html_e( 'Formas de participar', 'asp' ); ?></h2>
+		<h2 id="inicio-participar" class="asp-seccion__titulo"><?php esc_html_e( 'Cómo sumarte', 'asp' ); ?></h2>
 		<?php if ( ! empty( $asp_tarjetas ) ) : ?>
 			<ul class="asp-inicio-participar__grilla">
 				<?php foreach ( $asp_tarjetas as $asp_clave => $asp_t ) : ?>

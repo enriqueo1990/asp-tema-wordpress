@@ -29,5 +29,5 @@ $asp_img   = asp_imagen_destacada( $asp_id, 'asp-apertura', 'asp-imagen asp-imag
 		<?php if ( $asp_autor['nombre'] ) : ?><span><?php echo esc_html( $asp_autor['nombre'] ); ?></span><span class="asp-lugar__sep" aria-hidden="true"></span><?php endif; ?>
 		<span class="asp-articulo-item__fecha"><?php echo esc_html( asp_fecha_articulo( $asp_id ) ); ?></span>
 	</div>
-	<a class="asp-cta-link" href="<?php echo esc_url( get_permalink( $asp_id ) ); ?>"><?php esc_html_e( 'Leer', 'asp' ); ?></a>
+	<a class="asp-cta-link" href="<?php echo esc_url( get_permalink( $asp_id ) ); ?>"><?php esc_html_e( 'Leer el artículo', 'asp' ); ?></a>
 </article>

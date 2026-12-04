@@ -30,6 +30,20 @@ foreach ( $r as $x ) {
 	$t[ $x[1] . '@blanco' ] = $hex;
 }
 
+/* Y sobre la banda oscura (--c-dark-bg), para bordes y velos claros que
+   solo se usan ahí: "--x@oscuro". */
+if ( isset( $t['--c-dark-bg'] ) ) {
+	foreach ( $r as $x ) {
+		$a   = (float) $x[5];
+		$hex = '#';
+		foreach ( [ 2, 3, 4 ] as $n => $i ) {
+			$fondo = hexdec( substr( $t['--c-dark-bg'], 1 + 2 * $n, 2 ) );
+			$hex  .= sprintf( '%02X', (int) round( (int) $x[ $i ] * $a + $fondo * ( 1 - $a ) ) );
+		}
+		$t[ $x[1] . '@oscuro' ] = $hex;
+	}
+}
+
 $lum = static function ( string $hex ): float {
 	$c = [];
 	foreach ( [ 1, 3, 5 ] as $i ) {
@@ -63,6 +77,7 @@ $pares = [
 	[ '--c-flyer-band-ink', '--c-flyer-band', 'texto sobre la banda del flyer', 4.5 ],
 	[ '--c-dark-fg', '--c-dark-bg', 'pie', 4.5 ],
 	[ '--c-dark-muted', '--c-dark-bg', 'apagado del pie', 4.5 ],
+	[ '--c-dark-border@oscuro', '--c-dark-bg', 'borde de campos en la banda oscura (no texto)', 3.0 ],
 	[ '--c-dark-fg', '--c-accent', 'texto sobre el tono más claro del degradado oscuro', 4.5 ],
 	[ '--c-dark-muted', '--c-accent', 'apagado sobre el tono más claro del degradado oscuro', 4.5 ],
 	[ '--c-btn-invertido-fg', '--c-btn-invertido-bg', 'botón invertido', 4.5 ],

@@ -26,7 +26,7 @@ while ( have_posts() ) :
 		<div class="asp-suscribite__inner">
 			<?php asp_logo( 'asp-suscribite__logo' ); ?>
 			<h1 id="suscribite-titulo" class="asp-suscribite__titulo"><?php the_title(); ?></h1>
-			<p class="asp-suscribite__bajada"><?php esc_html_e( 'Recibí por email los próximos eventos, talleres y novedades del ministerio. Desde 2015 queremos ayudar a pastores e iglesias a ser más bíblicos.', 'asp' ); ?></p>
+			<p class="asp-suscribite__bajada"><?php esc_html_e( 'Recibí por mail los próximos eventos, talleres y novedades del ministerio. Desde 2015 queremos ayudar a pastores e iglesias a ser más bíblicos.', 'asp' ); ?></p>
 			<?php
 			get_template_part(
 				'parts/suscripcion',

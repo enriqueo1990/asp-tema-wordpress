@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** Formulario «Recibí los próximos eventos» en Kit. */
+/** Formulario «Enterate de los próximos eventos» en Kit. */
 const ASP_SUSCRIPCION_ENDPOINT = 'https://app.kit.com/forms/10117047/subscriptions';
 
 /**

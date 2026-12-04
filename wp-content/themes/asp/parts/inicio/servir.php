@@ -3,13 +3,15 @@
  * Cómo servimos: una tarjeta por iniciativa con foto real (si hay; nunca un
  * bloque de color en su lugar), el país, el nombre, qué es en una línea,
  * para quién y la próxima fecha. Toda la tarjeta lleva a la iniciativa.
+ * Solo entran las que tienen foto o bajada; sin ninguna, no hay sección y
+ * los nombres van en Quiénes somos (4-12-2026).
  *
  * @package asp
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$asp_iniciativas = asp_iniciativas_portada( 6 );
+$asp_iniciativas = asp_inicio_servir();
 if ( empty( $asp_iniciativas ) ) {
 	return;
 }

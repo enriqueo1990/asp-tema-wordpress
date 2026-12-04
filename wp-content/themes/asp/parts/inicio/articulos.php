@@ -1,29 +1,33 @@
 <?php
 /**
- * Artículos a todo el ancho: el último en grande (con su foto si tiene) y
- * al costado una lista de los siguientes, cada uno con su categoría arriba
- * del título.
+ * Artículos en la banda tonal (rediseño del 4-12-2026): una lista compacta,
+ * cada uno con su categoría o serie, título, autor y fecha. El último va en
+ * grande solo si es reciente (asp_inicio_articulo_reciente()); si no, todos
+ * en la lista.
  *
  * @package asp
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$asp_articulos = asp_articulos_portada( 5 );
-if ( empty( $asp_articulos ) ) {
+$asp_datos     = asp_inicio_articulos();
+$asp_primero   = $asp_datos['primero'];
+$asp_articulos = $asp_datos['lista'];
+if ( ! $asp_primero && empty( $asp_articulos ) ) {
 	return;
 }
-$asp_primero = array_shift( $asp_articulos );
 ?>
 <section class="asp-inicio-articulos" aria-labelledby="inicio-articulos">
 	<div class="asp-container">
 		<h2 id="inicio-articulos" class="asp-seccion__titulo"><?php esc_html_e( 'Artículos', 'asp' ); ?></h2>
-		<div class="asp-inicio-articulos__grilla<?php echo empty( $asp_articulos ) ? ' asp-inicio-articulos__grilla--uno' : ''; ?>">
-			<div class="asp-inicio-articulos__principal">
-				<?php get_template_part( 'parts/articulo/destacado', null, [ 'post_id' => $asp_primero->ID ] ); ?>
-			</div>
+		<div class="asp-inicio-articulos__grilla<?php echo ( ! $asp_primero || empty( $asp_articulos ) ) ? ' asp-inicio-articulos__grilla--uno' : ''; ?>">
+			<?php if ( $asp_primero ) : ?>
+				<div class="asp-inicio-articulos__principal">
+					<?php get_template_part( 'parts/articulo/destacado', null, [ 'post_id' => $asp_primero->ID ] ); ?>
+				</div>
+			<?php endif; ?>
 			<?php if ( ! empty( $asp_articulos ) ) : ?>
-				<ul class="asp-inicio-articulos__lista">
+				<ul class="asp-inicio-articulos__lista<?php echo $asp_primero ? '' : ' asp-inicio-articulos__lista--sola'; ?>">
 					<?php foreach ( $asp_articulos as $asp_post ) :
 						$asp_rotulo = asp_inicio_articulo_rotulo( $asp_post->ID );
 						$asp_autor  = asp_autor_articulo( $asp_post->ID );

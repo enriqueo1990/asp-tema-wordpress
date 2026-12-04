@@ -156,6 +156,28 @@
   color: var(--c-photo-text);
 }
 
+/* Estado y cuánto falta: la línea de /eventos/ (.asp-label). */
+.asp-inicio-hero__estado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  margin: 0;
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+.asp-inicio-hero__faltan {
+  font-weight: var(--fw-medium);
+}
+
+/* Quiénes enseñan en una línea (teléfono). El aro de las caras, del color
+   del velo. */
+.asp-inicio-hero .asp-oradores-mini {
+  --cara-fondo: var(--c-dark-bg);
+  margin-top: 0;
+  color: var(--c-photo-text);
+}
+
 /* Para quién y cupo: una sola línea, chica, que no compite */
 .asp-inicio-hero__secundario {
   display: flex;
@@ -192,13 +214,12 @@
   color: var(--c-photo-text);
 }
 
-/* Quiénes enseñan: bloque propio, separado por un filete */
+/* Quiénes enseñan con fotos grandes: bloque propio a la derecha, solo en
+   escritorio; en el teléfono va la línea de arriba. */
 .asp-inicio-hero__oradores {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: var(--sp-3);
-  padding-top: var(--sp-5);
-  border-top: var(--border-hairline) solid var(--c-photo-rule);
 }
 
 .asp-inicio-hero__oradores ul {
@@ -245,10 +266,13 @@
     align-items: end;
   }
 
+  .asp-inicio-hero__evento--con-oradores .asp-oradores-mini {
+    display: none;
+  }
+
   .asp-inicio-hero__oradores {
-    padding-top: 0;
+    display: flex;
     padding-left: var(--sp-6);
-    border-top: 0;
     border-left: var(--border-hairline) solid var(--c-photo-rule);
   }
 
@@ -341,6 +365,64 @@
   color: var(--c-text-muted);
 }
 
+/* Las iniciativas, una por renglón: los nombres son largos y en una sola
+   línea el punto medio quedaba colgando al final. */
+.asp-inicio-somos__iniciativas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.asp-inicio-somos__iniciativas ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+.asp-inicio-somos__iniciativas a,
+.asp-inicio-somos__taller a {
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+}
+
+.asp-inicio-somos__taller {
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+.asp-inicio-somos__lateral {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-7);
+  align-self: start;
+}
+
+/* Aliados dentro de Quiénes somos: sin franja propia, a la izquierda. */
+.asp-aliados-franja--somos {
+  padding: 0;
+  border-top: 0;
+}
+
+.asp-aliados-franja--somos .asp-aliados-franja__fila {
+  align-items: flex-start;
+  gap: var(--sp-4);
+}
+
+.asp-aliados-franja--somos .asp-label {
+  text-align: left;
+}
+
+.asp-aliados-franja--somos .asp-aliados-franja__lista {
+  justify-content: flex-start;
+  gap: var(--sp-5) var(--sp-6);
+}
+
 .asp-inicio-somos__testimonio {
   padding-top: var(--sp-6);
   border-top: var(--border-hairline) solid var(--c-border);
@@ -355,6 +437,9 @@
 
   .asp-inicio-cifras {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .asp-inicio-somos__lateral {
     margin-top: var(--sp-9);
   }
 
@@ -448,6 +533,19 @@
   color: var(--c-accent);
 }
 
+/* El foco, en la tarjeta entera, que es lo que se toca (sin :has(), queda
+   en el enlace). */
+@supports selector(:has(*)) {
+  .asp-inicio-servir__enlace:focus-visible {
+    outline: 0;
+  }
+
+  .asp-inicio-servir__item:has(.asp-inicio-servir__enlace:focus-visible) {
+    outline: var(--focus-ring-w) solid var(--c-focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
 .asp-inicio-servir__bajada {
   max-width: 48ch;
   margin: 0;
@@ -491,286 +589,69 @@
 }
 
 /* ---------------------------------------------------------------------
-   4. Próximos eventos (fondo blanco, carteles)
+   4. Próximos eventos (fondo blanco, el cartel de /eventos/)
    --------------------------------------------------------------------- */
-/* El bloque de imagen del inicio: viene entre dos listas (Cómo servimos y
-   las filas con miniatura de Predicaciones), así que cada evento es un
-   cartel con el flyer grande. Sin cajas ni filetes: imagen, aire y texto. */
+/* Los que siguen al del hero, con el cartel de /eventos/ (4-12-2026). En el
+   teléfono, lista vertical con el flyer al costado: entero, sin recortar, y
+   tres eventos en menos de una pantalla y media. Desde tableta, en columnas. */
 .asp-inicio-agenda {
   padding-block: var(--sp-home);
 }
 
 .asp-inicio-agenda__cab {
   display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-5);
   margin-bottom: var(--sp-6);
 }
 
-.asp-inicio-agenda__acciones {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-5);
-}
-
-/* Flechas del carril, desde tableta: en el teléfono se desliza con el dedo
-   y el cartel que asoma ya avisa que hay más. app.js las muestra solo si
-   hay más carteles de los que entran. */
-.asp-inicio-agenda__flechas {
-  display: none;
-  gap: var(--sp-2);
-}
-
-.asp-inicio-agenda__flecha {
-  display: inline-grid;
-  place-items: center;
-  width: var(--control-h);
-  height: var(--control-h);
-  padding: 0;
-  border: var(--border-hairline) solid var(--c-border-control);
-  border-radius: var(--radius);
-  background: transparent;
-  font-family: var(--font-ui);
-  font-size: var(--fs-md);
-  color: var(--c-text);
-  cursor: pointer;
-  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
-}
-
-.asp-inicio-agenda__flecha:hover:not(:disabled) {
-  border-color: var(--c-accent);
-  color: var(--c-accent);
-}
-
-.asp-inicio-agenda__flecha:disabled {
-  border-color: var(--c-border);
-  color: var(--c-border-strong);
-  cursor: default;
-}
-
-/* El carril se desplaza de costado y llega hasta el borde de la pantalla:
-   en el teléfono asoma el cartel siguiente, que es lo que avisa que hay
-   más. Cada cartel encaja al inicio al soltar. */
-.asp-inicio-agenda__carril {
-  margin-inline: calc(-1 * var(--w-gutter));
-  padding-inline: var(--w-gutter);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--w-gutter);
-  scrollbar-width: none;
-}
-
-.asp-inicio-agenda__carril::-webkit-scrollbar {
-  display: none;
-}
-
-.asp-inicio-agenda__carril:focus-visible {
-  outline: var(--focus-ring-w) solid var(--c-focus-ring);
-  /* Hacia adentro: el carril ocupa todo el ancho y el anillo quedaría fuera de pantalla */
-  outline-offset: calc(-1 * var(--focus-ring-offset));
-}
-
-.asp-inicio-agenda__grilla {
-  --carril-gap: var(--sp-5);
-  display: flex;
-  gap: var(--carril-gap);
-  margin: 0;
+.asp-inicio-agenda__lista {
+  display: grid;
+  gap: var(--sp-7);
+  margin: 0 0 var(--sp-home);
   padding: 0;
   list-style: none;
 }
 
-/* El margen del final: el relleno del carril no siempre cuenta al
-   desplazar, así que el último cartel no quedaría pegado al borde. */
-.asp-inicio-agenda__grilla::after {
-  content: "";
-  flex: 0 0 calc(var(--w-gutter) - var(--carril-gap));
-}
-
-.asp-inicio-agenda__evento {
-  position: relative;
-  display: flex;
-  flex: 0 0 var(--inicio-carril-movil);
-  flex-direction: column;
-  gap: var(--sp-4);
-  min-width: 0;
-  scroll-snap-align: start;
-}
-
-.asp-inicio-agenda__grilla--1 .asp-inicio-agenda__evento {
-  flex-basis: 100%;
-}
-
-/* La imagen: siempre 16:9 (la forma habitual de los flyers), así los
-   carteles de una misma fila miden lo mismo y los textos arrancan a la par. */
-.asp-inicio-agenda__visual {
-  position: relative;
-  display: block;
-  aspect-ratio: var(--inicio-ratio-agenda);
-  overflow: hidden;
-  background: var(--c-flyer-band);
-}
-
-.asp-inicio-agenda__img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* El flyer no se recorta (regla 5): un 4:5 o un cuadrado entra entero
-   sobre la banda tonal. */
-.asp-inicio-agenda__visual--flyer .asp-inicio-agenda__img {
-  object-fit: contain;
-}
-
-/* Sin flyer ni foto: la fecha grande sobre la misma banda, como en Eventos.
-   Es lo único seguro de un evento que recién se anuncia. */
-.asp-inicio-agenda__visual--fecha {
+.asp-inicio-agenda .asp-poster {
   display: grid;
-  place-content: center;
-  gap: var(--sp-2);
-  text-align: center;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--sp-4);
+  align-items: start;
 }
 
-.asp-inicio-agenda__dias {
-  font-family: var(--font-numeral);
-  font-size: var(--fs-3xl);
-  font-weight: var(--fw-regular);
-  line-height: var(--lh-tight);
-  letter-spacing: var(--tracking-display);
-  white-space: nowrap;   /* «12–13» nunca en dos renglones */
-  color: var(--c-accent);
+.asp-inicio-agenda .asp-poster__titulo {
+  font-size: var(--fs-lg);
 }
 
-.asp-inicio-agenda__mes {
-  font-family: var(--font-display);
-  font-size: var(--fs-md);
-  font-style: italic;
-  color: var(--c-flyer-band-ink);
-}
-
-.asp-inicio-agenda__texto {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--sp-3);
-  min-width: 0;
-}
-
-/* Tipo y título son una sola pieza, como en el hero: el tipo en itálica
-   chica arriba, el nombre grande abajo. */
-.asp-inicio-agenda__titulo {
-  margin: 0;
-  font-size: inherit;
-  font-weight: inherit;
-}
-
-.asp-inicio-agenda__enlace {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-  color: var(--c-text);
-}
-
-.asp-inicio-agenda__enlace::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-/* Tipografía y color: .asp-tipo (base.css) */
-
-.asp-inicio-agenda__nombre {
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-heading);
-  letter-spacing: var(--tracking-display);
-  transition: color var(--dur) var(--ease);
-}
-
-.asp-inicio-agenda__evento:hover .asp-inicio-agenda__nombre {
-  color: var(--c-accent);
-}
-
-/* Cuándo y dónde, uno debajo del otro: en una sola línea, «Estados Unidos»
-   se partía en la columna angosta. La fecha con más peso que el lugar. */
-.asp-inicio-agenda__datos {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  font-family: var(--font-ui);
-  font-size: var(--fs-sm);
-  line-height: var(--lh-body);
-  color: var(--c-text-muted);
-}
-
-.asp-inicio-agenda__datos time {
-  font-weight: var(--fw-semibold);
-  color: var(--c-text);
+.asp-inicio-agenda .asp-poster__estado {
+  margin-top: var(--sp-1);
 }
 
 @media (min-width: 768px) {
-  .asp-inicio-agenda__cab {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: var(--sp-7);
+  .asp-inicio-agenda__lista--2,
+  .asp-inicio-agenda__lista--3 {
+    gap: var(--sp-8) var(--sp-6);
   }
 
-  .asp-inicio-agenda__flechas:not([hidden]) {
+  .asp-inicio-agenda__lista--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .asp-inicio-agenda__lista--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* En columnas, el cartel vuelve a su forma: flyer arriba, texto abajo. */
+  .asp-inicio-agenda__lista--2 .asp-poster,
+  .asp-inicio-agenda__lista--3 .asp-poster {
     display: flex;
   }
 
-  .asp-inicio-agenda__grilla {
-    --carril-gap: var(--sp-6);
-  }
-
-  /* Tableta: dos carteles a la vista */
-  .asp-inicio-agenda__evento {
-    flex-basis: calc((100% - (var(--inicio-carril-tableta) - 1) * var(--carril-gap)) / var(--inicio-carril-tableta));
-  }
-
-  /* Un solo evento: el cartel se acuesta, imagen a la izquierda */
-  .asp-inicio-agenda__grilla--1 .asp-inicio-agenda__evento {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    align-items: center;
-    gap: var(--sp-7);
-  }
-
-  /* Con un solo evento el título crece y el rótulo lo acompaña */
-  .asp-inicio-agenda__grilla--1 .asp-inicio-agenda__tipo {
-    font-size: var(--fs-lg);
-  }
-
-  .asp-inicio-agenda__grilla--1 .asp-inicio-agenda__nombre {
-    font-size: var(--fs-2xl);
-  }
-
-  .asp-inicio-agenda__grilla--1 .asp-inicio-agenda__datos {
-    font-size: var(--fs-base);
-  }
-
-  .asp-inicio-agenda__dias {
-    font-size: var(--fs-2xl);
-  }
-}
-
-/* Escritorio: tres a la vista */
-@media (min-width: 1024px) {
-  .asp-inicio-agenda__evento {
-    flex-basis: calc((100% - (var(--inicio-carril-escritorio) - 1) * var(--carril-gap)) / var(--inicio-carril-escritorio));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .asp-inicio-agenda__nombre,
-  .asp-inicio-agenda__flecha {
-    transition: none;
+  .asp-inicio-agenda .asp-poster__titulo {
+    font-size: var(--fs-xl);
   }
 }
 
@@ -800,13 +681,6 @@
   width: 100%;
   max-width: var(--inicio-buscador-w);
   margin-bottom: 0;
-}
-
-.asp-inicio-predicaciones__grupos {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--sp-8);
-  margin-block: var(--sp-2);
 }
 
 .asp-inicio-conferencia {
@@ -897,6 +771,65 @@
   min-width: 0;
 }
 
+/* La primera de la conferencia, en grande: la miniatura a todo el ancho
+   y el texto debajo, un escalón más grande. */
+.asp-inicio-conferencia__lista li:first-child {
+  border-bottom: 0;
+}
+
+.asp-inicio-sermon--grande.asp-inicio-sermon--con-miniatura {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.asp-inicio-sermon--grande .asp-inicio-sermon__pasaje {
+  font-size: var(--fs-xl);
+}
+
+.asp-inicio-sermon--grande .asp-inicio-sermon__titulo,
+.asp-inicio-sermon--grande.asp-inicio-sermon--sin-pasaje .asp-inicio-sermon__titulo {
+  font-size: var(--fs-xl);
+}
+
+/* Las conferencias anteriores, en una línea de enlaces. */
+.asp-inicio-predicaciones__tambien {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding-top: var(--sp-5);
+  border-top: var(--border-hairline) solid var(--c-dark-rule);
+}
+
+.asp-inicio-predicaciones__tambien ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+.asp-inicio-predicaciones__tambien li:not(:last-child)::after {
+  content: "·";
+  padding-inline: var(--sp-2);
+  color: var(--c-dark-muted);
+}
+
+.asp-inicio-predicaciones__tambien a {
+  color: var(--c-dark-fg);
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+}
+
+.asp-inicio-predicaciones__tambien a:hover {
+  color: var(--c-dark-fg);
+  text-decoration-color: transparent;
+}
+
 /* El pasaje es lo primero que se lee */
 .asp-inicio-sermon__pasaje {
   font-family: var(--font-display);
@@ -957,17 +890,30 @@
     justify-content: space-between;
   }
 
-  .asp-inicio-predicaciones__grupos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--sp-9);
+  /* La primera en grande a la izquierda; las demás, en lista al costado. */
+  .asp-inicio-conferencia__lista {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-auto-rows: min-content;
+    column-gap: var(--sp-8);
+  }
+
+  .asp-inicio-conferencia__lista li:first-child {
+    grid-row: 1 / span 4;
+  }
+
+  .asp-inicio-conferencia__lista li:nth-child(2) .asp-inicio-sermon {
+    padding-top: 0;
   }
 }
 
 /* ---------------------------------------------------------------------
-   6. Artículos a todo el ancho (fondo blanco)
+   6. Artículos (banda tonal, lista compacta)
    --------------------------------------------------------------------- */
 .asp-inicio-articulos {
   padding-block: var(--sp-home);
+  background: var(--c-surface);
+  border-top: var(--border-hairline) solid var(--c-border);
 }
 
 .asp-inicio-articulos .asp-container {
@@ -1021,6 +967,20 @@
   color: var(--c-accent);
 }
 
+/* Toda la fila es el enlace: el foco se dibuja en la fila, no solo en el
+   título (el ::after ya la hace tocable entera). Sin :has(), queda en el
+   enlace. */
+@supports selector(:has(*)) {
+  .asp-inicio-articulos__enlace:focus-visible {
+    outline: 0;
+  }
+
+  .asp-inicio-articulos__item:has(.asp-inicio-articulos__enlace:focus-visible) {
+    outline: var(--focus-ring-w) solid var(--c-focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
 .asp-inicio-articulos__meta {
   margin: 0;
   font-family: var(--font-ui);
@@ -1039,6 +999,17 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* Sin artículo en grande, la lista en dos columnas. */
+  .asp-inicio-articulos__lista--sola {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-8);
+  }
+
+  .asp-inicio-articulos__lista--sola .asp-inicio-articulos__item:nth-child(2) {
+    padding-top: 0;
+  }
+
   .asp-inicio-articulos__lista {
     border-top: 0;
   }
@@ -1049,7 +1020,7 @@
 }
 
 /* ---------------------------------------------------------------------
-   7. Formas de participar (banda tonal, tarjetas iguales sin caja)
+   7. Cómo sumarte (banda tonal, tarjetas iguales sin caja)
    --------------------------------------------------------------------- */
 .asp-inicio-participar {
   padding-block: var(--sp-home);

@@ -33,8 +33,8 @@ $asp_id       = asp_suscripcion_id();
 <?php else : ?>
 <section class="asp-suscripcion asp-suscripcion--<?php echo esc_attr( $asp_variante ); ?>" aria-labelledby="<?php echo esc_attr( $asp_id ); ?>-titulo">
 	<div class="asp-suscripcion__texto">
-		<<?php echo $asp_nivel; // phpcs:ignore WordPress.Security.EscapeOutput ?> id="<?php echo esc_attr( $asp_id ); ?>-titulo" class="asp-suscripcion__titulo"><?php esc_html_e( 'Recibí los próximos eventos', 'asp' ); ?></<?php echo $asp_nivel; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
-		<p class="asp-suscripcion__bajada"><?php esc_html_e( 'Te avisamos por email de los próximos eventos, talleres y novedades de Ante Su Palabra. Sin spam; te podés dar de baja cuando quieras.', 'asp' ); ?></p>
+		<<?php echo $asp_nivel; // phpcs:ignore WordPress.Security.EscapeOutput ?> id="<?php echo esc_attr( $asp_id ); ?>-titulo" class="asp-suscripcion__titulo"><?php esc_html_e( 'Enterate de los próximos eventos', 'asp' ); ?></<?php echo $asp_nivel; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
+		<p class="asp-suscripcion__bajada"><?php esc_html_e( 'Te avisamos por mail de los próximos eventos, talleres y novedades de Ante Su Palabra. Sin spam; te podés dar de baja cuando quieras.', 'asp' ); ?></p>
 	</div>
 <?php endif; ?>
 	<div class="asp-suscripcion__accion">
@@ -45,8 +45,8 @@ $asp_id       = asp_suscripcion_id();
 			data-enviando="<?php esc_attr_e( 'Enviando…', 'asp' ); ?>">
 			<label class="visually-hidden" for="<?php echo esc_attr( $asp_id ); ?>-nombre"><?php esc_html_e( 'Nombre (opcional)', 'asp' ); ?></label>
 			<input class="asp-suscripcion__campo" id="<?php echo esc_attr( $asp_id ); ?>-nombre" type="text" name="fields[first_name]" autocomplete="given-name" placeholder="<?php esc_attr_e( 'Tu nombre (opcional)', 'asp' ); ?>">
-			<label class="visually-hidden" for="<?php echo esc_attr( $asp_id ); ?>-email"><?php esc_html_e( 'Email', 'asp' ); ?></label>
-			<input class="asp-suscripcion__campo" id="<?php echo esc_attr( $asp_id ); ?>-email" type="email" name="email_address" autocomplete="email" required placeholder="<?php esc_attr_e( 'Tu email', 'asp' ); ?>">
+			<label class="visually-hidden" for="<?php echo esc_attr( $asp_id ); ?>-email"><?php esc_html_e( 'Mail', 'asp' ); ?></label>
+			<input class="asp-suscripcion__campo" id="<?php echo esc_attr( $asp_id ); ?>-email" type="email" name="email_address" autocomplete="email" required placeholder="<?php esc_attr_e( 'Tu mail', 'asp' ); ?>">
 			<div class="asp-suscripcion__trampa" aria-hidden="true">
 				<label for="<?php echo esc_attr( $asp_id ); ?>-web"><?php esc_html_e( 'No completes este campo', 'asp' ); ?></label>
 				<input id="<?php echo esc_attr( $asp_id ); ?>-web" type="text" name="asp_web" tabindex="-1" autocomplete="off">

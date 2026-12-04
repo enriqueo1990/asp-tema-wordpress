@@ -66,7 +66,7 @@ wp-content/themes/asp/
 │   ├── evento/programa.php      Filas por día; se autooculta
 │   ├── evento/menu-calendario.php  Menú «Guardar en el calendario» (details) de la ficha
 │   ├── evento/menu-compartir.php   Menú «Compartir» (details) de la ficha
-│   ├── aliados-franja.php       Franja de logos de aliados antes del pie (inicio y Nosotros)
+│   ├── aliados-franja.php       Logos de aliados: franja antes del pie en Nosotros; dentro de Quiénes somos en el inicio
 │   ├── articulo/card.php        Fila de artículo
 │   ├── persona/card.php         Box del consejo pastoral
 │   ├── predicacion/fila.php     Fila de predicación: formato, título, orador, pasaje, evento, fecha

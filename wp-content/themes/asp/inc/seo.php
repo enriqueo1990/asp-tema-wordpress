@@ -120,7 +120,7 @@ function asp_seo_datos(): array {
 	} elseif ( is_page_template( ASP_PLANTILLA_SUSCRIBITE ) ) {
 		/* /suscribite/ se comparte en redes: imagen propia con el logo y
 		   «Suscribite» (la genera tools/generar-og-suscribite.php). */
-		$descripcion = __( 'Recibí por email los próximos eventos, talleres y novedades del ministerio.', 'asp' );
+		$descripcion = __( 'Recibí por mail los próximos eventos, talleres y novedades del ministerio.', 'asp' );
 		$imagen      = [ 'url' => asp_asset_url( 'assets/img/og-suscribite.jpg' ), 'ancho' => 1200, 'alto' => 630 ];
 		$url         = (string) get_permalink( (int) get_queried_object_id() );
 	} elseif ( asp_es_logos() ) {

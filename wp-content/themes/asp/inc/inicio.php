@@ -180,7 +180,7 @@ function asp_inicio_foto_id(): int {
  * no se cargó, y la plantilla lo omite.
  *
  * @param int $id Evento.
- * @return array{tipo:string,titulo:string,publico:string,cupo:string,fecha:string,iso:string,lugar:string,oradores:WP_Post[],url:string,registro:string}
+ * @return array{tipo:string,titulo:string,publico:string,cupo:string,fecha:string,iso:string,lugar:string,estado:string,faltan:string,oradores:WP_Post[],url:string,registro:string}
  */
 function asp_inicio_hero_datos( int $id ): array {
 	$iniciativa = asp_evento_iniciativa( $id );
@@ -193,7 +193,9 @@ function asp_inicio_hero_datos( int $id ): array {
 		/* El año solo si no es el actual: en noviembre, «de 2026» sobra. */
 		'fecha'    => asp_evento_fecha_texto( $id, asp_evento_anio( $id ) !== (int) current_time( 'Y' ) ),
 		'iso'      => asp_fecha_iso( $inicio ),
-		'lugar'    => implode( ', ', array_filter( [ asp_evento_ciudad( $id ), asp_evento_pais( $id ) ] ) ),
+		'lugar'    => asp_evento_sede_y_lugar( $id ),
+		'estado'   => asp_evento_estado_etiqueta( asp_evento_estado( $id ), $id ),
+		'faltan'   => asp_evento_faltan_texto( $id ),
 		'oradores' => asp_evento_relacionados( $id, 'evento_oradores', 'persona' ),
 		'url'      => (string) get_permalink( $id ),
 		'registro' => asp_evento_url_registro( $id ),
@@ -279,58 +281,31 @@ function asp_inicio_proximos( int $cantidad = 6 ): array {
 }
 
 /**
- * Datos de un evento para su cartel en «Próximos eventos», ya priorizados
- * (1-10-2026). El orden de lectura repite el del hero: tipo y título como
- * una sola pieza, después la línea que decide (cuándo y dónde) y, solo si
- * pide hacer algo o avisa algo, el estado. «Reservá la fecha» no se
- * muestra: es lo esperable de un evento futuro y en el inicio solo sumaba
- * un rótulo más; sigue en Eventos y en la ficha.
+ * Eventos de «Próximos eventos» en el inicio (4-12-2026): los que vienen
+ * sin el del hero, que ya está arriba, hasta $max, con la nota de los
+ * encadenados («A continuación de…»), igual que en /eventos/.
  *
- * La imagen es el flyer (lo que la gente ya vio en Instagram), entero y sin
- * recortar sobre la banda tonal (regla 5); si no hay flyer, la foto del
- * evento. Sin ninguna de las dos, el cartel lleva la fecha grande sobre la
- * misma banda, como en Eventos: un dato real, no un placeholder.
- *
- * @param int $id Evento.
- * @return array{tipo:string,titulo:string,url:string,fecha:string,iso:string,lugar:string,estado:string,imagen:string,clase:string,dias:string,mes:string}
+ * @param int $max Cuántos mostrar.
+ * @return array{hay:bool,eventos:WP_Post[],notas:array<int,string>}
  */
-function asp_inicio_agenda_datos( int $id ): array {
-	$iniciativa = asp_evento_iniciativa( $id );
-	$estado     = asp_evento_estado( $id );
-	$flyer      = absint( get_post_meta( $id, 'evento_flyer', true ) );
-	$foto       = absint( get_post_meta( $id, 'evento_foto', true ) );
-	$imagen     = '';
-	$clase      = 'fecha';
-	if ( $flyer ) {
-		$imagen = (string) wp_get_attachment_image( $flyer, 'asp-flyer-card', false, [ 'loading' => 'lazy', 'alt' => '', 'class' => 'asp-inicio-agenda__img' ] );
-		$clase  = 'flyer';
+function asp_inicio_agenda( int $max = 3 ): array {
+	static $agenda = [];
+	if ( isset( $agenda[ $max ] ) ) {
+		return $agenda[ $max ];
 	}
-	if ( '' === $imagen && $foto ) {
-		$imagen = (string) wp_get_attachment_image( $foto, 'asp-tarjeta', false, [ 'loading' => 'lazy', 'alt' => '', 'class' => 'asp-inicio-agenda__img' ] );
-		$clase  = 'foto';
-	}
-	if ( '' === $imagen ) {
-		$clase = 'fecha';
-	}
-	$grande = asp_evento_fecha_grande( $id );
-	return [
-		'tipo'   => $iniciativa ? get_the_title( $iniciativa ) : '',
-		'titulo' => get_the_title( $id ),
-		'url'    => (string) get_permalink( $id ),
-		/* El año solo si no es el actual, como en el hero. */
-		'fecha'  => asp_evento_fecha_texto( $id, asp_evento_anio( $id ) !== (int) current_time( 'Y' ) ),
-		'iso'    => asp_fecha_iso( (string) get_post_meta( $id, 'evento_fecha_inicio', true ) ),
-		'lugar'  => implode( ', ', array_filter( [ asp_evento_ciudad( $id ), asp_evento_pais( $id ) ] ) ),
-		'estado' => 'reserva' === $estado ? '' : $estado,
-		'imagen' => $imagen,
-		'clase'  => $clase,
-		'dias'   => $grande['dias'],
-		'mes'    => $grande['mes'],
+	$proximos = asp_inicio_proximos( -1 );
+	$hero     = asp_evento_hero();
+	$resto    = array_values( array_filter( $proximos, static fn( WP_Post $p ): bool => ! $hero || $p->ID !== $hero->ID ) );
+	$agenda[ $max ] = [
+		'hay'     => ! empty( $proximos ),
+		'eventos' => array_slice( $resto, 0, $max ),
+		'notas'   => asp_eventos_encadenados( $proximos ),
 	];
+	return $agenda[ $max ];
 }
 
 /* ------------------------------------------------------------------------
-   Formas de participar
+   Cómo sumarte
    --------------------------------------------------------------------- */
 
 /**
@@ -367,7 +342,7 @@ function asp_inicio_motivos_oracion(): array {
 }
 
 /**
- * Tarjetas de "Formas de participar", en orden. Cada una trae su título,
+ * Tarjetas de "Cómo sumarte", en orden. Cada una trae su título,
  * su texto, una lista opcional y sus acciones; una tarjeta sin datos no
  * entra. Para sumar "Donar" más adelante alcanza con agregar una entrada
  * acá: la grilla se reacomoda sola.
@@ -375,6 +350,10 @@ function asp_inicio_motivos_oracion(): array {
  * @return array<string, array{titulo:string,texto:string,lista:string[],acciones:array<int,array{texto:string,url:string,externo:bool}>}>
  */
 function asp_inicio_participar(): array {
+	static $memo = null;
+	if ( null !== $memo ) {
+		return $memo;
+	}
 	$tarjetas = [];
 
 	$suscripcion = (string) get_theme_mod( 'asp_suscripcion_url', '' );
@@ -426,11 +405,82 @@ function asp_inicio_participar(): array {
 		];
 	}
 
+	$memo = $tarjetas;
 	return $tarjetas;
 }
 
+/** Tarjetas mínimas para que «Cómo sumarte» tenga sección propia. */
+const ASP_INICIO_PARTICIPAR_MIN = 2;
+
 /**
- * Qué tarjetas de "Formas de participar" faltan cargar, para el aviso de
+ * Si «Cómo sumarte» va como sección (4-12-2026): con una sola
+ * tarjeta era una pantalla entera para una línea; esa línea pasa a Quiénes
+ * somos (ver asp_inicio_somos_extras()).
+ *
+ * @return bool
+ */
+function asp_inicio_participar_visible(): bool {
+	return count( asp_inicio_participar() ) >= ASP_INICIO_PARTICIPAR_MIN;
+}
+
+/**
+ * Iniciativas de «Cómo servimos»: solo las que tienen foto o bajada
+ * (4-12-2026). Un nombre solo, sin qué es ni imagen, no justificaba una
+ * sección; sin ninguna completa, la sección no aparece y los nombres van en
+ * una línea dentro de Quiénes somos.
+ *
+ * @return WP_Post[]
+ */
+function asp_inicio_servir(): array {
+	static $servir = null;
+	if ( null !== $servir ) {
+		return $servir;
+	}
+	$servir = array_values(
+		array_filter(
+			asp_iniciativas_portada( 6 ),
+			static function ( WP_Post $p ): bool {
+				$i = asp_inicio_iniciativa( $p->ID );
+				return ! empty( $i['foto'] ) || ! empty( $i['bajada'] );
+			}
+		)
+	);
+	return $servir;
+}
+
+/**
+ * Lo que Quiénes somos absorbe cuando las secciones propias no aparecen:
+ * los nombres de las iniciativas (sin «Cómo servimos») y el pedido de
+ * taller (sin «Cómo sumarte»).
+ *
+ * @return array{iniciativas:WP_Post[],taller:string,lateral:bool}
+ */
+function asp_inicio_somos_extras(): array {
+	$tarjetas = asp_inicio_participar();
+	$aliados  = asp_aliados_franja();
+	return [
+		'iniciativas' => empty( asp_inicio_servir() ) ? asp_iniciativas_portada( 6 ) : [],
+		'taller'      => ( ! asp_inicio_participar_visible() && isset( $tarjetas['taller'] ) ) ? $tarjetas['taller']['acciones'][0]['url'] : '',
+		/* La columna de la derecha solo si tiene algo (cifras, aliados o, para
+		   quien administra, el aviso de lo que falta). */
+		'lateral'     => ! empty( asp_inicio_cifras() ) || ! empty( $aliados['con_logo'] ) || ! empty( $aliados['sin_logo'] ) || current_user_can( 'edit_theme_options' ),
+	];
+}
+
+/**
+ * Artículos del inicio: el último aparte si es reciente (va en grande) y
+ * la lista con el resto, cinco en total.
+ *
+ * @return array{primero:?WP_Post,lista:WP_Post[]}
+ */
+function asp_inicio_articulos(): array {
+	$articulos = asp_articulos_portada( 5 );
+	$primero   = ( $articulos && asp_inicio_articulo_reciente( $articulos[0]->ID ) ) ? array_shift( $articulos ) : null;
+	return [ 'primero' => $primero, 'lista' => $articulos ];
+}
+
+/**
+ * Qué tarjetas de "Cómo sumarte" faltan cargar, para el aviso de
  * quien administra.
  *
  * @return array<int, array{falta:string,donde:string}>
@@ -453,6 +503,22 @@ function asp_inicio_participar_faltan(): array {
 /* ------------------------------------------------------------------------
    Artículos
    --------------------------------------------------------------------- */
+
+/** Meses en que un artículo todavía se muestra en grande en el inicio. */
+const ASP_INICIO_ARTICULO_RECIENTE_MESES = 3;
+
+/**
+ * Si el último artículo va en grande (4-12-2026): solo si es reciente. Uno
+ * viejo con el rótulo «Último artículo» y foto grande hacía parecer
+ * abandonado el sitio; en ese caso todos van en la lista.
+ *
+ * @param int $id Artículo.
+ * @return bool
+ */
+function asp_inicio_articulo_reciente( int $id ): bool {
+	$fecha = get_post_datetime( $id );
+	return $fecha && $fecha > current_datetime()->modify( '-' . ASP_INICIO_ARTICULO_RECIENTE_MESES . ' months' );
+}
 
 /**
  * Rótulo de un artículo: la serie si es parte de una, si no la categoría.

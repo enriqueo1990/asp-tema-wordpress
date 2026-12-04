@@ -127,7 +127,7 @@
   --c-dark-muted: #AEB5C6;
   --c-dark-rule:  rgba(255, 255, 255, 0.18);
   --c-dark-surface: rgba(255, 255, 255, 0.08);   /* campos y huecos sobre el pie o la banda oscura */
-  --c-dark-border:  rgba(255, 255, 255, 0.32);
+  --c-dark-border:  rgba(255, 255, 255, 0.40);   /* borde de campos en la banda oscura: 3,81:1 sobre --c-dark-bg (con 0.32 daba 2,9; lo mide tools/contraste.php) */
   --c-dark-grad-medio: #172452;
 
   /* Tarjetas de iniciativa sin foto: cuatro tonos de la misma familia, con
@@ -316,13 +316,9 @@
   --inicio-miniatura-w: 7.5rem;       /* miniatura de predicación en el inicio */
   --inicio-miniatura-w-desktop: 10rem;
   --inicio-cifra-min: 6rem;           /* datos de trayectoria en el teléfono */
-  --inicio-tarjeta-min: 14rem;        /* ancho mínimo de «Formas de participar» */
+  --inicio-tarjeta-min: 14rem;        /* ancho mínimo de «Cómo sumarte» */
   --inicio-buscador-w: 26rem;
   --inicio-ratio-foto: 3 / 2;
-  --inicio-ratio-agenda: 16 / 9;      /* carteles de la agenda: la forma habitual de los flyers */
-  --inicio-carril-movil: 85%;         /* cartel de la agenda en el teléfono: asoma el siguiente */
-  --inicio-carril-tableta: 2;         /* carteles a la vista en tableta */
-  --inicio-carril-escritorio: 3;      /* carteles a la vista en escritorio */
 
   /* --- Suscripción por mail (parts/suscripcion.php) ---------------------- */
   --suscripcion-bajada-w: 52ch;
