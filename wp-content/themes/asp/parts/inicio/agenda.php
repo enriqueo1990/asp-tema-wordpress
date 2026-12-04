@@ -2,8 +2,8 @@
 /**
  * Próximos eventos: los seis que vienen, incluido el del hero (1-10-2026).
  *
- * Es el bloque de imagen del inicio: viene entre dos listas de texto
- * (Cómo servimos) y de filas con miniatura (Predicaciones), así que acá
+ * Es el bloque de imagen del inicio: viene entre el texto de Quiénes somos
+ * y la lista de Cómo servimos (desde el 4-12-2026), así que acá
  * cada evento es un cartel, con el flyer grande. Debajo, en el orden del
  * hero: tipo y título, la línea de cuándo y dónde y, si corresponde, el
  * estado. Todo el cartel lleva a la ficha. Ver asp_inicio_agenda_datos().
@@ -36,7 +36,7 @@ if ( empty( $asp_eventos ) ) {
 				</div>
 			</div>
 		</div>
-		<div class="asp-inicio-agenda__carril" id="inicio-agenda-carril" data-asp-carril role="region" aria-labelledby="inicio-agenda" tabindex="0">
+		<div class="asp-inicio-agenda__carril" id="inicio-agenda-carril" data-asp-carril role="region" aria-label="<?php esc_attr_e( 'Carril de próximos eventos', 'asp' ); ?>" tabindex="0">
 			<ol class="asp-inicio-agenda__grilla asp-inicio-agenda__grilla--<?php echo (int) count( $asp_eventos ); ?>">
 				<?php foreach ( $asp_eventos as $asp_post ) :
 					$asp_d = asp_inicio_agenda_datos( $asp_post->ID );

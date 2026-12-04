@@ -27,7 +27,14 @@ while ( have_posts() ) :
 
 	<article class="ev">
 
-		<?php /* 1. Flyer: a sangre en el teléfono, al ancho del contenedor en escritorio. Nunca recortado. */ ?>
+		<?php /* Encabezado: flyer, título, datos e inscripción. Desde 1024 px, con
+		   flyer, va en dos columnas (flyer a la izquierda, el resto a la
+		   derecha) para que título, fecha y acción entren en el primer
+		   pantallazo; sin flyer no hay columna vacía. ficha.css, «Encabezado
+		   en dos columnas». */ ?>
+		<div class="ev-top<?php echo $asp_d['flyer'] ? ' ev-top--flyer' : ''; ?>">
+
+		<?php /* 1. Flyer: a sangre en el teléfono, a la izquierda en escritorio. Nunca recortado. */ ?>
 		<?php if ( $asp_d['flyer'] ) : ?>
 			<figure class="ev-flyer"><?php echo $asp_d['flyer']; // phpcs:ignore WordPress.Security.EscapeOutput ?></figure>
 		<?php endif; ?>
@@ -105,6 +112,8 @@ while ( have_posts() ) :
 				<a class="asp-btn" href="<?php echo esc_url( $asp_d['registro'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Inscribirse', 'asp' ); ?><?php echo asp_ficha_icono( 'arrow', 'ev-ico--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo asp_aviso_pestana(); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 			</div>
 		<?php endif; ?>
+
+		</div><?php /* .ev-top */ ?>
 
 		<?php /* 4. Oradores, sin rótulo. La bio se abre en una ventana encima de la
 		   página (1-10-2026: desplegada en el lugar corría al otro orador y se

@@ -378,6 +378,15 @@
   --ev-menu-item-pad: 11px 18px;
   --ev-orador-gap-desktop: 20px;
   --ev-btn-pad-desktop: 22px;
+  /* Encabezado en dos columnas (1024+, solo con flyer): flyer a la
+     izquierda, título, datos e inscripción a la derecha */
+  --ev-top-col-flyer: 7fr;
+  --ev-top-col-datos: 5fr;
+  --ev-top-col-flyer-ancha: 7fr;          /* ≥1280 */
+  --ev-top-col-datos-ancha: 5fr;
+  --ev-top-col-flyer-angosta: 1fr;        /* 1024–1279: parejas */
+  --ev-top-col-datos-angosta: 1fr;
+  --ev-top-flyer-max-h: calc(100vh - var(--header-h-desktop) - var(--sp-8)); /* entero en el primer pantallazo */
 
   /* --- Logos (templates/logos.php, assets/css/logos.css) ----------------- */
   --logos-col-min: 15rem;             /* ancho mínimo de cada muestra en la grilla */

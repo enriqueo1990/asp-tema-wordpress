@@ -100,7 +100,8 @@
 /* Iniciativa arriba del h1: .asp-tipo (base.css), el mismo rótulo en
    itálica que nombra el tipo en la agenda del inicio, enlazado. */
 .ev-tipo {
-  margin: 0 0 var(--sp-1); /* el padding del enlace completa el aire */
+  /* Aire suficiente para que el anillo de foco del enlace no pise el h1 */
+  margin: 0 0 var(--sp-3);
 }
 
 /* 3. Datos clave: la única caja de la página */
@@ -701,11 +702,9 @@
     gap: var(--sp-4);
   }
 
-  /* Orden en escritorio: Compartir, calendario y, al final, el principal */
-  .ev-cta__actions > .asp-btn,
-  .ev-cta__actions > .ev-menu--primario {
-    order: 3;
-  }
+  /* Orden en escritorio: el del marcado (principal, calendario, Compartir),
+     de izquierda a derecha, para que el Tab siga el orden visual (4-12-2026;
+     antes se invertía con `order` y el teclado iba de derecha a izquierda). */
 
   /* En escritorio los botones de la ficha crecen: más alto, más padding y
      un solo renglón. */
@@ -731,15 +730,6 @@
     margin-top: var(--sp-6);
   }
 
-  /* Compartir es siempre el último del marcado: en escritorio va primero */
-  .ev-cta__actions > .ev-menu:not(.ev-menu--primario):not(:last-child) {
-    order: 2;
-  }
-
-  .ev-cta__actions > .ev-menu:last-child {
-    order: 1;
-  }
-
   .ev-only-m {
     display: none;
   }
@@ -759,8 +749,94 @@
   }
 }
 
+/* ---------------------------------------------------------------------
+   Encabezado en dos columnas (1024+, solo con flyer)
+   A 1280×800 el flyer solo llenaba el primer pantallazo y dejaba título,
+   fecha e inscripción bajo el pliegue. Con flyer, a la izquierda el flyer
+   entero (nunca recortado: se frena en el alto de la ventana y se centra
+   sobre la banda tonal) y a la derecha rótulo, título, datos apilados e
+   inscripción. Sin flyer, .ev-top no lleva el modificador y todo queda
+   como arriba, a ancho completo. El orden del DOM no cambia.
+   --------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .ev-top--flyer {
+    /* Entre 1024 y 1279, columnas parejas: con 7/5 la de datos quedaba en
+       367 px y «Inscribirse» caía debajo del primer pantallazo */
+    --ev-top-col-flyer: var(--ev-top-col-flyer-angosta);
+    --ev-top-col-datos: var(--ev-top-col-datos-angosta);
+    display: grid;
+    grid-template-columns: minmax(0, var(--ev-top-col-flyer)) minmax(0, var(--ev-top-col-datos));
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "flyer head"
+      "flyer facts"
+      "flyer insc"
+      "flyer .";
+    column-gap: var(--sp-7);
+    max-width: var(--w-page);
+    margin-inline: auto;
+    padding: var(--sp-5) var(--w-gutter) 0;
+  }
+
+  .ev-top--flyer .ev-flyer {
+    grid-area: flyer;
+    align-self: start;
+    display: flex;
+    justify-content: center;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: var(--c-flyer-band);
+  }
+
+  .ev-top--flyer .ev-flyer picture {
+    display: contents;
+  }
+
+  .ev-top--flyer .ev-flyer__img {
+    max-height: var(--ev-top-flyer-max-h);
+    object-fit: contain;
+  }
+
+  /* Los bloques de la columna derecha dejan su contenedor propio */
+  .ev-top--flyer .ev-wrap {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .ev-top--flyer .ev-head {
+    grid-area: head;
+    padding-top: 0;
+  }
+
+  /* Panel apilado: en la columna no entran tres datos lado a lado */
+  .ev-top--flyer .ev-facts {
+    grid-area: facts;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+    width: auto;
+    margin: var(--sp-5) 0 0;
+    padding: var(--sp-6);
+  }
+
+  .ev-top--flyer .ev-inscripcion {
+    grid-area: insc;
+    flex-wrap: wrap;
+    gap: var(--sp-3) var(--sp-5);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ev-allies a {
     transition: none;
+  }
+}
+
+/* Desde 1280, la proporción 7/5: el flyer manda */
+@media (min-width: 1280px) {
+  .ev-top--flyer {
+    --ev-top-col-flyer: var(--ev-top-col-flyer-ancha);
+    --ev-top-col-datos: var(--ev-top-col-datos-ancha);
   }
 }

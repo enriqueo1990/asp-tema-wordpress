@@ -139,6 +139,19 @@ function asp_ficha_datos( int $id ): array {
 }
 
 /**
+ * Ancho con que se muestra el flyer, para que el navegador elija del srcset
+ * la imagen justa: a sangre en el teléfono; desde 1024 px, la columna
+ * izquierda de la ficha en dos columnas (≈7/12 del ancho, con tope en
+ * 680 px a 1280: --ev-top-col-flyer en tokens.css). Si cambia esa
+ * proporción, actualizar este valor.
+ *
+ * @return string
+ */
+function asp_ficha_flyer_sizes(): string {
+	return '(min-width: 1024px) min(680px, 55vw), 100vw';
+}
+
+/**
  * Flyer de la ficha, entero y sin recortar (regla 5). Con versión apaisada
  * cargada, la computadora muestra esa y el teléfono el flyer de siempre
  * (4:5 o cuadrado), que ocupa la pantalla mejor. Sin flyer de siempre, la
@@ -164,6 +177,7 @@ function asp_ficha_flyer( int $id ): string {
 			'loading'       => 'eager',
 			'fetchpriority' => 'high',
 			'class'         => 'ev-flyer__img',
+			'sizes'         => asp_ficha_flyer_sizes(),
 		]
 	);
 	$datos = ( $flyer && $ancho && $flyer !== $ancho ) ? wp_get_attachment_image_src( $ancho, 'full' ) : false;
@@ -173,8 +187,9 @@ function asp_ficha_flyer( int $id ): string {
 	$srcset = (string) wp_get_attachment_image_srcset( $ancho, 'full' );
 	/* Mismo corte que ficha.css, donde el flyer deja de ir a sangre. */
 	$source = sprintf(
-		'<source media="(min-width: 900px)" srcset="%s" sizes="(min-width: 900px) min(100vw, 1280px), 100vw" width="%d" height="%d">',
+		'<source media="(min-width: 900px)" srcset="%s" sizes="%s" width="%d" height="%d">',
 		esc_attr( $srcset ? $srcset : $datos[0] ),
+		esc_attr( asp_ficha_flyer_sizes() ),
 		(int) $datos[1],
 		(int) $datos[2]
 	);

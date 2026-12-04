@@ -33,10 +33,19 @@ function asp_suscripcion_id(): string {
 const ASP_PLANTILLA_SUSCRIBITE = 'templates/page-suscribite.php';
 
 /**
- * Si el pie lleva la caja: no en /suscribite/, que ya es el formulario.
+ * Si el pie lleva la caja: no en /suscribite/, que ya es el formulario, ni
+ * en el inicio cuando «Próximos eventos» ya la mostró (4-12-2026: eran dos
+ * cajas iguales en el mismo recorrido). Sin próximos eventos, el inicio no
+ * tiene esa sección y la caja del pie vuelve.
  *
  * @return bool
  */
 function asp_suscripcion_en_pie(): bool {
-	return ! is_page_template( ASP_PLANTILLA_SUSCRIBITE );
+	if ( is_page_template( ASP_PLANTILLA_SUSCRIBITE ) ) {
+		return false;
+	}
+	if ( is_front_page() && ! empty( asp_inicio_proximos( 1 ) ) ) {
+		return false;
+	}
+	return true;
 }
