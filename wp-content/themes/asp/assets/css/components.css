@@ -661,6 +661,63 @@
   box-shadow: 0 0 0 1px var(--ev-bandera-borde);
 }
 
+/* Dirección y «Cómo llegar» en el destacado. */
+.asp-destacado__direccion {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--c-dark-muted);
+}
+
+.asp-destacado__mapa {
+  color: var(--c-dark-fg);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+}
+
+.asp-destacado__mapa:hover {
+  color: var(--c-dark-fg);
+  text-decoration-color: transparent;
+}
+
+/* Oradores: caras superpuestas y los nombres al lado. El aro toma el
+   color del fondo (--cara-fondo) para separarlas. */
+.asp-oradores-mini {
+  --cara-fondo: var(--c-bg);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-heading);
+  color: var(--c-text);
+}
+
+.asp-destacado .asp-oradores-mini {
+  --cara-fondo: var(--c-dark-bg);
+  color: var(--c-dark-fg);
+}
+
+.asp-oradores-mini__caras {
+  display: flex;
+  flex: none;
+}
+
+.asp-oradores-mini__cara {
+  width: var(--evento-cara);
+  height: var(--evento-cara);
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  box-shadow: 0 0 0 var(--evento-cara-anillo) var(--cara-fondo);
+}
+
+.asp-oradores-mini__cara + .asp-oradores-mini__cara {
+  margin-left: var(--evento-cara-solapa);
+}
+
 /* «Más adelante» (4-12-2026): agenda por mes. En el teléfono, el mes como
    rótulo arriba de sus eventos; desde 1024 px, el mes al margen y los
    eventos al lado, sin columnas vacías. */

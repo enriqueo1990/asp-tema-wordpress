@@ -2,7 +2,8 @@
 /**
  * El próximo evento en /eventos/: banda azul noche a sangre, el flyer
  * grande en su proporción y al lado iniciativa, título, fecha, sede y
- * ciudad con bandera, el estado con «Faltan N días» y la acción:
+ * ciudad con bandera, la dirección con «Cómo llegar», los oradores con
+ * foto, el estado con «Faltan N días» y la acción:
  * Inscribirse o, con la fecha reservada, Guardar en el calendario. Sin
  * flyer, solo el texto. Arriba, el rótulo «Próximo evento» como título de la sección.
  * Args: post_id, antetitulo_id (id del rótulo, para aria-labelledby).
@@ -20,6 +21,7 @@ $asp_lugar   = asp_evento_sede_y_lugar( $asp_id );
 $asp_bandera = asp_ficha_bandera( $asp_id );
 $asp_faltan  = asp_evento_faltan_texto( $asp_id );
 $asp_agenda  = asp_evento_agenda_ofrecida( $asp_id );
+$asp_llegar  = asp_evento_como_llegar( $asp_id );
 ?>
 <article class="asp-destacado<?php echo $asp_flyer ? '' : ' asp-destacado--sin-flyer'; ?>">
 	<div class="asp-container">
@@ -41,6 +43,10 @@ $asp_agenda  = asp_evento_agenda_ofrecida( $asp_id );
 			<?php if ( '' !== $asp_lugar ) : ?>
 				<span class="asp-destacado__lugar"><?php echo esc_html( $asp_lugar ); ?><?php if ( $asp_bandera ) : ?><img class="ev-flag" src="<?php echo esc_url( $asp_bandera['src'] ); ?>" alt="" width="27" height="18"><?php endif; ?></span>
 			<?php endif; ?>
+			<?php if ( $asp_llegar ) : ?>
+				<span class="asp-destacado__direccion"><?php echo esc_html( $asp_llegar['direccion'] ); ?> <a class="asp-destacado__mapa" href="<?php echo esc_url( $asp_llegar['mapa'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Cómo llegar', 'asp' ); ?><span aria-hidden="true"> →</span><span class="screen-reader-text"> <?php esc_html_e( '(abre Google Maps)', 'asp' ); ?></span></a></span>
+			<?php endif; ?>
+			<?php get_template_part( 'parts/evento/oradores-mini', null, [ 'post_id' => $asp_id ] ); ?>
 			<div class="asp-destacado__estado">
 				<?php get_template_part( 'parts/evento/badge', null, [ 'post_id' => $asp_id ] ); ?>
 				<?php if ( '' !== $asp_faltan ) : ?>

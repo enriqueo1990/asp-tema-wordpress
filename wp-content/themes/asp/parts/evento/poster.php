@@ -2,7 +2,8 @@
 /**
  * Próximo evento en la agenda de /eventos/, después del destacado: flyer
  * entero en su proporción (o, sin flyer, la fecha en numerales sobre azul
- * noche), fecha, título, lugar con bandera y la línea de estado, igual en
+ * noche), fecha, título, lugar con bandera, oradores con foto y la línea
+ * de estado, igual en
  * todos: el estado y, debajo, lo que se puede hacer (inscribirse o
  * guardar la fecha en el calendario).
  *
@@ -41,6 +42,7 @@ $asp_agenda  = asp_evento_agenda_ofrecida( $asp_id );
 		<?php if ( '' !== $asp_lugar ) : ?>
 			<span class="asp-poster__lugar"><?php echo esc_html( $asp_lugar ); ?><?php if ( $asp_bandera ) : ?><img class="ev-flag" src="<?php echo esc_url( $asp_bandera['src'] ); ?>" alt="" width="27" height="18"><?php endif; ?></span>
 		<?php endif; ?>
+		<?php get_template_part( 'parts/evento/oradores-mini', null, [ 'post_id' => $asp_id ] ); ?>
 		<?php if ( '' !== $asp_nota ) : ?>
 			<p class="asp-poster__nota"><?php echo esc_html( $asp_nota ); ?></p>
 		<?php endif; ?>

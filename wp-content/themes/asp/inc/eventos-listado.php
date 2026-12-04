@@ -158,3 +158,58 @@ function asp_evento_agenda_ofrecida( int $post_id ): ?array {
 	}
 	return asp_evento_agenda_links( $post_id );
 }
+
+/**
+ * Oradores para el cartel y el destacado de /eventos/: hasta tres con su
+ * foto (o iniciales) y los nombres en una línea, «y N más» si hay más.
+ * Vacío si el evento no tiene oradores: el bloque no aparece.
+ *
+ * @param int $post_id Evento.
+ * @param int $max     Cuántas caras y nombres mostrar.
+ * @return array{caras:string[],nombres:string}|null
+ */
+function asp_evento_oradores_mini( int $post_id, int $max = 3 ): ?array {
+	$oradores = asp_evento_oradores( $post_id );
+	if ( empty( $oradores ) ) {
+		return null;
+	}
+	$visibles = array_slice( $oradores, 0, $max );
+	$resto    = count( $oradores ) - count( $visibles );
+	$caras    = [];
+	foreach ( $visibles as $orador ) {
+		if ( $orador['persona'] instanceof WP_Post ) {
+			$caras[] = asp_persona_foto( $orador['persona']->ID, 'asp-oradores-mini__cara', 'thumbnail' );
+		}
+	}
+	$nombres = array_map( static fn( array $o ): string => (string) $o['nombre'], $visibles );
+	if ( $resto > 0 ) {
+		/* translators: 1: nombres separados por coma, 2: cantidad de oradores que no se nombran */
+		$texto = sprintf( _n( '%1$s y %2$d más', '%1$s y %2$d más', $resto, 'asp' ), implode( ', ', $nombres ), $resto );
+	} elseif ( count( $nombres ) > 1 ) {
+		$ultimo = array_pop( $nombres );
+		/* translators: 1: nombres separados por coma, 2: último nombre */
+		$texto = sprintf( __( '%1$s y %2$s', 'asp' ), implode( ', ', $nombres ), $ultimo );
+	} else {
+		$texto = $nombres[0];
+	}
+	return [ 'caras' => $caras, 'nombres' => $texto ];
+}
+
+/**
+ * Dirección de la sede en una línea, solo para eventos que no pasaron
+ * (con el enlace a Google Maps al lado). Vacía sin dirección cargada.
+ *
+ * @param int $post_id Evento.
+ * @return array{direccion:string,mapa:string}|null
+ */
+function asp_evento_como_llegar( int $post_id ): ?array {
+	$mapa = asp_evento_url_mapa( $post_id );
+	if ( '' === $mapa ) {
+		return null;
+	}
+	$dir = trim( (string) get_post_meta( $post_id, 'evento_sede_direccion', true ) );
+	return [
+		'direccion' => (string) preg_replace( '/\s*\R\s*/', ', ', $dir ),
+		'mapa'      => $mapa,
+	];
+}
