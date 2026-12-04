@@ -97,6 +97,31 @@
   text-wrap: balance;
 }
 
+/* Iniciativa arriba del h1: el mismo rótulo en itálica que nombra el tipo
+   en la agenda del inicio, en violeta (rótulo de categoría) y enlazado */
+.ev-tipo {
+  margin: 0 0 var(--sp-1); /* el padding del enlace completa el aire */
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-style: italic;
+  line-height: var(--lh-heading);
+}
+
+.ev-tipo a {
+  /* Subrayado fijo: en el teléfono no hay hover que avise que es un enlace.
+     El padding lleva el área táctil a más de 24 px de alto. */
+  display: inline-block;
+  padding-block: var(--sp-1);
+  color: var(--c-accent-alt);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: var(--sp-1);
+}
+
+.ev-tipo a:hover {
+  color: var(--c-text);
+}
+
 /* 3. Datos clave: la única caja de la página */
 .ev-facts {
   display: flex;
@@ -200,6 +225,14 @@
   min-height: var(--sp-6);
 }
 
+/* 3b. Inscripción arriba: estado y botón, debajo del panel */
+.ev-inscripcion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+}
+
 /* 4. Oradores, sin rótulo */
 .ev-speakers {
   display: flex;
@@ -254,7 +287,7 @@
 
 .ev-bio-abrir {
   align-self: flex-start;
-  margin-top: var(--sp-1);
+  padding-block: var(--sp-1); /* área táctil de más de 24 px */
   font-family: var(--font-ui);
   font-size: var(--ev-orador-cargo);
   font-weight: var(--fw-medium);
@@ -344,6 +377,14 @@
 
 .ev-desc p + p {
   margin-top: var(--sp-5);
+}
+
+/* Enlaces dentro del texto: subrayados siempre, no solo por color (1.4.1) */
+.ev-desc a,
+.ev-desc a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-hairline);
+  text-underline-offset: var(--sp-1);
 }
 
 /* Programa y predicaciones, con sus piezas de siempre */
@@ -509,6 +550,13 @@
   bottom: calc(100% + var(--sp-2));
 }
 
+/* El último menú de las acciones (Compartir) queda contra el borde derecho:
+   abre hacia la izquierda para no salirse de la pantalla en el teléfono */
+.ev-cta__actions > .ev-menu:last-child .ev-menu__list {
+  right: 0;
+  left: auto;
+}
+
 .ev-menu__list a,
 .ev-menu__list button {
   padding: var(--ev-menu-item-pad);
@@ -560,9 +608,12 @@
     letter-spacing: var(--ev-titulo-tracking-desktop);
   }
 
+  /* Una columna por dato presente: sin costo o sin lugar, el panel no deja
+     un tercio vacío */
   .ev-facts {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     align-items: start;
     gap: var(--sp-7);
     margin-top: var(--sp-6);
@@ -686,6 +737,11 @@
     flex: 1;
   }
 
+  /* Arriba, el estado va pegado al botón, no lo empuja al otro borde */
+  .ev-inscripcion .ev-status {
+    flex: none;
+  }
+
   .ev-cta__actions {
     display: flex;
     align-items: center;
@@ -698,10 +754,22 @@
     order: 3;
   }
 
+  /* Ancho mínimo, no fijo: «Guardar en el calendario» no entra en 260 px
+     y se partía en dos renglones */
   .ev-cta__actions > .ev-btn--primary,
-  .ev-menu--primario > .ev-btn--primary {
-    width: var(--ev-btn-primario-w);
+  .ev-menu--primario > .ev-btn--primary,
+  .ev-inscripcion > .ev-btn--primary {
+    min-width: var(--ev-btn-primario-w);
     height: var(--ev-btn-h-desktop);
+    padding-inline: var(--ev-btn-pad-desktop);
+    white-space: nowrap;
+  }
+
+  .ev-inscripcion {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-5);
+    margin-top: var(--sp-6);
   }
 
   /* Compartir es siempre el último del marcado: en escritorio va primero */

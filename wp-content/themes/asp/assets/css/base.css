@@ -10,6 +10,14 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* La cabecera es sticky: un ancla no queda tapada debajo de ella */
+  scroll-padding-top: calc(var(--header-h) + var(--sp-2));
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: calc(var(--header-h-desktop) + var(--sp-2));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -32,8 +32,11 @@ while ( have_posts() ) :
 			<figure class="ev-flyer"><?php echo $asp_d['flyer']; // phpcs:ignore WordPress.Security.EscapeOutput ?></figure>
 		<?php endif; ?>
 
-		<?php /* 2. Título */ ?>
+		<?php /* 2. Título, con la iniciativa (Conferencia, Taller…) arriba si la tiene */ ?>
 		<header class="ev-head ev-wrap">
+			<?php if ( $asp_d['iniciativa'] ) : ?>
+				<p class="ev-tipo"><a href="<?php echo esc_url( $asp_d['iniciativa']['url'] ); ?>"><?php echo esc_html( $asp_d['iniciativa']['nombre'] ); ?></a></p>
+			<?php endif; ?>
 			<h1 class="ev-title"><?php the_title(); ?></h1>
 		</header>
 
@@ -44,7 +47,10 @@ while ( have_posts() ) :
 					<?php echo asp_ficha_icono( 'calendar' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					<div class="ev-fact__body">
 						<p class="ev-fact__main"><time datetime="<?php echo esc_attr( $asp_d['iso'] ); ?>"><?php echo esc_html( $asp_d['fecha'] ); ?></time></p>
-						<?php get_template_part( 'parts/evento/menu-calendario', null, [ 'agenda' => $asp_d['agenda'], 'variante' => 'link' ] ); ?>
+						<?php /* Sin inscripción, la banda final ya ofrece el calendario como botón: acá sobra. */ ?>
+						<?php if ( $asp_d['registro'] ) : ?>
+							<?php get_template_part( 'parts/evento/menu-calendario', null, [ 'agenda' => $asp_d['agenda'], 'variante' => 'link' ] ); ?>
+						<?php endif; ?>
 					</div>
 				</div>
 			<?php endif; ?>
@@ -90,6 +96,16 @@ while ( have_posts() ) :
 			<?php endif; ?>
 		</section>
 
+		<?php /* 3b. Inscripción arriba (4-12-2026): quien llega desde Instagram a
+		   inscribirse no tiene que bajar hasta la banda final, que se queda
+		   como cierre. Solo con link de registro. */ ?>
+		<?php if ( $asp_d['registro'] ) : ?>
+			<div class="ev-inscripcion ev-wrap">
+				<p class="ev-status"><?php echo esc_html( $asp_d['etiqueta'] ); ?></p>
+				<a class="ev-btn ev-btn--primary" href="<?php echo esc_url( $asp_d['registro'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Inscribirse', 'asp' ); ?><?php echo asp_ficha_icono( 'arrow', 'ev-ico--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo asp_aviso_pestana(); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+			</div>
+		<?php endif; ?>
+
 		<?php /* 4. Oradores, sin rótulo. La bio se abre en una ventana encima de la
 		   página (1-10-2026: desplegada en el lugar corría al otro orador y se
 		   leía apretada). Sin JavaScript, «Ver bio» lleva a la ficha de la persona. */ ?>
@@ -110,7 +126,10 @@ while ( have_posts() ) :
 								<p class="ev-speaker__role"><?php echo esc_html( $asp_linea ); ?></p>
 							<?php endif; ?>
 							<?php if ( $asp_bio ) : ?>
-								<a class="ev-bio-abrir" href="<?php echo esc_url( get_permalink( $asp_p ) ); ?>" data-asp-dialogo="bio-<?php echo (int) $asp_p->ID; ?>" aria-haspopup="dialog"><span class="ev-u"><?php esc_html_e( 'Ver bio', 'asp' ); ?></span></a>
+								<a class="ev-bio-abrir" href="<?php echo esc_url( get_permalink( $asp_p ) ); ?>" data-asp-dialogo="bio-<?php echo (int) $asp_p->ID; ?>" aria-haspopup="dialog" aria-label="<?php
+								/* translators: %s: nombre del orador. Tiene que empezar con el texto visible «Ver bio». */
+								echo esc_attr( sprintf( __( 'Ver bio de %s', 'asp' ), $asp_o['nombre'] ) );
+							?>"><span class="ev-u"><?php esc_html_e( 'Ver bio', 'asp' ); ?></span></a>
 							<?php endif; ?>
 						</div>
 					</div>

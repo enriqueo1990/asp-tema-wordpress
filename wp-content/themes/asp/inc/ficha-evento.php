@@ -66,10 +66,11 @@ function asp_ficha_bandera( int $post_id ): ?array {
 	if ( ! is_array( $terminos ) || empty( $terminos ) || ! isset( $banderas[ $terminos[0]->slug ] ) ) {
 		return null;
 	}
+	/* Decorativa: el país ya está escrito al lado, un lector de pantalla
+	   lo leería dos veces. */
 	return [
 		'src' => asp_asset_url( 'assets/img/banderas/' . $banderas[ $terminos[0]->slug ] . '.svg' ),
-		/* translators: %s: país */
-		'alt' => sprintf( __( 'Bandera de %s', 'asp' ), $terminos[0]->name ),
+		'alt' => '',
 	];
 }
 
@@ -104,8 +105,15 @@ function asp_ficha_datos( int $id ): array {
 
 	$oradores = asp_evento_oradores( $id );
 
+	/* Iniciativa (Conferencia, Taller…): la misma que nombra la agenda del inicio. */
+	$iniciativa = asp_evento_iniciativa( $id );
+
 	return [
 		'estado'      => $estado,
+		'iniciativa'  => $iniciativa ? [
+			'nombre' => get_the_title( $iniciativa ),
+			'url'    => (string) get_permalink( $iniciativa ),
+		] : null,
 		'etiqueta'    => asp_evento_estado_etiqueta( $estado, $id ),
 		'flyer'       => asp_ficha_flyer( $id ),
 		'fecha'       => asp_evento_fecha_texto( $id ),
