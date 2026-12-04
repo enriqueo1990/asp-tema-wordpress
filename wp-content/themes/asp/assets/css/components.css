@@ -627,13 +627,94 @@
   outline-color: var(--c-focus-ring-inverso);
 }
 
-.asp-eventos__grilla {
-  display: grid;
-  gap: var(--sp-8);
+.asp-destacado__estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  margin-top: var(--sp-3);
+}
+
+.asp-destacado__estado .asp-badge {
+  margin-top: 0;
+}
+
+/* Cuánto falta: un dato, en la voz de los rótulos, sin caja. */
+.asp-destacado__faltan {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--c-dark-muted);
+}
+
+/* Bandera al final de «Ciudad, País»: decorativa, el país ya está escrito.
+   La comparten la ficha y /eventos/; en la ficha crece en escritorio. */
+.ev-flag {
+  display: inline-block;
+  width: auto;
+  height: var(--ev-bandera-h);
+  margin-left: var(--ev-bandera-sep);
+  vertical-align: var(--ev-bandera-alinear);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px var(--ev-bandera-borde);
+}
+
+/* «Más adelante» (4-12-2026): agenda por mes. En el teléfono, el mes como
+   rótulo arriba de sus eventos; desde 1024 px, el mes al margen y los
+   eventos al lado, sin columnas vacías. */
+.asp-agenda {
+  display: flex;
+  flex-direction: column;
   padding-top: var(--sp-7);
 }
 
+.asp-agenda__titulo {
+  font-size: var(--titulo-subseccion);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  padding-bottom: var(--sp-5);
+}
+
+.asp-agenda__mes {
+  display: grid;
+  gap: var(--sp-5);
+  padding-block: var(--sp-5) var(--sp-7);
+  border-top: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-agenda__mes-titulo {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  color: var(--c-accent);
+}
+
+.asp-agenda__anio {
+  font-family: var(--font-numeral);
+  color: var(--c-text-muted);
+}
+
+.asp-agenda__eventos {
+  display: grid;
+  gap: var(--sp-8);
+}
+
 .asp-poster {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.asp-poster__visual {
+  display: block;
+  align-self: stretch;
+}
+
+.asp-poster__cuerpo {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -641,10 +722,43 @@
   min-width: 0;
 }
 
-.asp-poster__visual {
-  display: block;
-  align-self: stretch;
-  margin-bottom: var(--sp-3);
+/* Eventos encadenados: un dato para quien arma el viaje. */
+.asp-poster__nota {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--c-text);
+}
+
+/* Línea de estado, igual en todos: el estado y debajo la acción. */
+.asp-poster__estado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-1);
+  margin-top: var(--sp-3);
+}
+
+.asp-poster .ev-menu--link > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--control-h);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.asp-poster .ev-menu--link .ev-u {
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset-holgado);
+}
+
+.asp-poster .ev-menu--link > summary:hover {
+  color: var(--c-text);
 }
 
 /* Sin flyer: la fecha en numerales sobre azul noche, en la forma de los
@@ -723,10 +837,6 @@
   text-underline-offset: var(--underline-offset-holgado);
 }
 
-.asp-poster .asp-badge {
-  margin-top: var(--sp-3);
-}
-
 .asp-eventos__prox {
   padding-bottom: var(--sp-6);
 }
@@ -775,6 +885,20 @@
   font-size: var(--fs-lg);
 }
 
+/* Índice de años del archivo: en el teléfono, un carril de una línea en
+   vez de una pantalla entera de años; desde 1024 px vuelve a ser renglón. */
+.asp-eventos__archivo-cab .asp-indice-anios {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  margin-inline: calc(-1 * var(--w-gutter));
+  padding-inline: var(--w-gutter);
+  scrollbar-width: none;
+}
+
+.asp-eventos__archivo-cab .asp-indice-anios::-webkit-scrollbar {
+  display: none;
+}
+
 @media (min-width: 1024px) {
   .asp-eventos__cab {
     padding-block: var(--sp-8) var(--sp-7);
@@ -819,21 +943,51 @@
   }
 
   .asp-eventos__archivo-cab .asp-indice-anios {
+    flex-wrap: wrap;
     justify-content: flex-end;
+    overflow-x: visible;
+    margin-inline: 0;
+    padding-inline: 0;
   }
 }
 
 @media (min-width: 768px) {
-  .asp-eventos__grilla {
+  .asp-agenda__eventos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--sp-8) var(--sp-6);
+  }
+
+  /* Un solo evento en el mes: flyer y texto lado a lado, no media fila vacía. */
+  .asp-agenda__eventos > .asp-poster:only-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--sp-6);
+    align-items: start;
   }
 }
 
 @media (min-width: 1024px) {
-  .asp-eventos__grilla {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .asp-agenda {
     padding-top: var(--sp-8);
+  }
+
+  .asp-agenda__mes {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--sp-7);
+    padding-block: var(--sp-6) var(--sp-8);
+  }
+
+  .asp-agenda__mes-titulo {
+    position: sticky;
+    top: calc(var(--header-h) + var(--sp-5));
+    align-self: start;
+    font-size: var(--fs-2xl);
+  }
+
+  .asp-agenda__anio {
+    display: block;
+    font-size: var(--fs-md);
   }
 
   .asp-eventos__prox {
@@ -3696,4 +3850,97 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   color: var(--c-accent-ink);
   background: var(--c-accent);
   border-color: var(--c-accent);
+}
+
+/* ---------------------------------------------------------------------
+   Íconos y menús desplegables de eventos (.ev-ico, .ev-menu): nacieron en
+   la ficha y desde el 4-12-2026 también los usa /eventos/ («Guardar en el
+   calendario»).
+   --------------------------------------------------------------------- */
+/* Íconos (Lucide, trazo 1,75) */
+.ev-ico {
+  display: block;
+  flex: none;
+  width: var(--ev-ico);
+  height: var(--ev-ico);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ev-ico--sm {
+  width: var(--ev-ico-sm);
+  height: var(--ev-ico-sm);
+}
+
+.ev-ico--xs {
+  width: var(--ev-ico-xs);
+  height: var(--ev-ico-xs);
+}
+
+/* Menús desplegables: details/summary; app.js solo los cierra al tocar afuera */
+.ev-menu {
+  position: relative;
+}
+
+.ev-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.ev-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ev-menu__list {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + var(--sp-2));
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: var(--ev-menu-w);
+  padding: var(--sp-2) 0;
+  background: var(--c-bg);
+  border-radius: var(--radius-ficha);
+  box-shadow: var(--ev-menu-sombra);
+  font-family: var(--font-ui);
+  font-size: var(--ev-link);
+  font-weight: var(--fw-medium);
+}
+
+.ev-menu--up .ev-menu__list {
+  top: auto;
+  bottom: calc(100% + var(--sp-2));
+}
+
+.ev-menu__list a,
+.ev-menu__list button {
+  padding: var(--ev-menu-item-pad);
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  color: var(--c-accent);
+  cursor: pointer;
+}
+
+.ev-menu__list a:hover,
+.ev-menu__list button:hover {
+  background: var(--c-surface);
+  color: var(--c-text);
+}
+
+.ev-menu__list [hidden] {
+  display: none;
+}
+
+/* Los botones (.asp-btn) quedan con el foco común de base.css */
+.ev-menu > summary:not(.asp-btn):focus-visible,
+.ev-menu__list a:focus-visible {
+  outline: var(--focus-ring-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }

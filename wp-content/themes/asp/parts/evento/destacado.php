@@ -1,9 +1,10 @@
 <?php
 /**
  * El próximo evento en /eventos/: banda azul noche a sangre, el flyer
- * grande en su proporción y al lado iniciativa, título, fecha, ciudad y el
- * botón si la inscripción está abierta (si no, el estado). Sin flyer, solo
- * el texto. Arriba, el rótulo «Próximo evento» como título de la sección.
+ * grande en su proporción y al lado iniciativa, título, fecha, sede y
+ * ciudad con bandera, el estado con «Faltan N días» y la acción:
+ * Inscribirse o, con la fecha reservada, Guardar en el calendario. Sin
+ * flyer, solo el texto. Arriba, el rótulo «Próximo evento» como título de la sección.
  * Args: post_id, antetitulo_id (id del rótulo, para aria-labelledby).
  *
  * @package asp
@@ -15,7 +16,10 @@ $asp_id    = (int) ( $args['post_id'] ?? get_the_ID() );
 $asp_flyer = absint( get_post_meta( $asp_id, 'evento_flyer', true ) );
 $asp_inic  = asp_evento_iniciativa( $asp_id );
 $asp_url   = get_permalink( $asp_id );
-$asp_lugar = implode( ', ', array_filter( [ asp_evento_ciudad( $asp_id ), asp_evento_pais( $asp_id ) ] ) );
+$asp_lugar   = asp_evento_sede_y_lugar( $asp_id );
+$asp_bandera = asp_ficha_bandera( $asp_id );
+$asp_faltan  = asp_evento_faltan_texto( $asp_id );
+$asp_agenda  = asp_evento_agenda_ofrecida( $asp_id );
 ?>
 <article class="asp-destacado<?php echo $asp_flyer ? '' : ' asp-destacado--sin-flyer'; ?>">
 	<div class="asp-container">
@@ -35,12 +39,18 @@ $asp_lugar = implode( ', ', array_filter( [ asp_evento_ciudad( $asp_id ), asp_ev
 			<h3 class="asp-destacado__titulo"><a href="<?php echo esc_url( $asp_url ); ?>"><?php echo esc_html( get_the_title( $asp_id ) ); ?></a></h3>
 			<?php get_template_part( 'parts/evento/fecha', null, [ 'post_id' => $asp_id ] ); ?>
 			<?php if ( '' !== $asp_lugar ) : ?>
-				<span class="asp-destacado__lugar"><?php echo esc_html( $asp_lugar ); ?></span>
+				<span class="asp-destacado__lugar"><?php echo esc_html( $asp_lugar ); ?><?php if ( $asp_bandera ) : ?><img class="ev-flag" src="<?php echo esc_url( $asp_bandera['src'] ); ?>" alt="" width="27" height="18"><?php endif; ?></span>
 			<?php endif; ?>
+			<div class="asp-destacado__estado">
+				<?php get_template_part( 'parts/evento/badge', null, [ 'post_id' => $asp_id ] ); ?>
+				<?php if ( '' !== $asp_faltan ) : ?>
+					<span class="asp-destacado__faltan"><?php echo esc_html( $asp_faltan ); ?></span>
+				<?php endif; ?>
+			</div>
 			<?php if ( asp_evento_tiene_boton( $asp_id ) ) : ?>
 				<a class="asp-btn asp-btn--invertido asp-destacado__btn" href="<?php echo esc_url( asp_evento_url_registro( $asp_id ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( asp_evento_boton_texto( $asp_id, false ) ); ?><?php echo asp_aviso_pestana(); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
-			<?php else : ?>
-				<?php get_template_part( 'parts/evento/badge', null, [ 'post_id' => $asp_id ] ); ?>
+			<?php elseif ( $asp_agenda ) : ?>
+				<div class="asp-destacado__btn"><?php get_template_part( 'parts/evento/menu-calendario', null, [ 'agenda' => $asp_agenda, 'variante' => 'invertido' ] ); ?></div>
 			<?php endif; ?>
 		</div>
 	</div>

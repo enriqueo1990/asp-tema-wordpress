@@ -20,6 +20,7 @@ $asp_modulos = [
 	'evento-queries',
 	'evento-agenda',
 	'evento-compartir',
+	'eventos-listado',
 	'ficha-evento',
 	'predicaciones',
 	'predicaciones-filtros',

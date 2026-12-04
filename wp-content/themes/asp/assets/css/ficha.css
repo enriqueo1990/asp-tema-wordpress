@@ -33,29 +33,6 @@
   padding-inline: var(--w-gutter);
 }
 
-/* Íconos (Lucide, trazo 1,75) */
-.ev-ico {
-  display: block;
-  flex: none;
-  width: var(--ev-ico);
-  height: var(--ev-ico);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.ev-ico--sm {
-  width: var(--ev-ico-sm);
-  height: var(--ev-ico-sm);
-}
-
-.ev-ico--xs {
-  width: var(--ev-ico-xs);
-  height: var(--ev-ico-xs);
-}
-
 /* 1. Flyer: a sangre en el teléfono. Nunca recortado, sin fondo detrás. */
 .ev-flyer {
   margin: 0;
@@ -165,16 +142,7 @@
   white-space: nowrap;
 }
 
-/* Bandera en línea, al final de «Ciudad, País» */
-.ev-flag {
-  display: inline-block;
-  width: auto;
-  height: var(--ev-bandera-h);
-  margin-left: var(--ev-bandera-sep);
-  vertical-align: var(--ev-bandera-alinear);
-  border-radius: var(--radius);
-  box-shadow: 0 0 0 1px var(--ev-bandera-borde);
-}
+/* Bandera (.ev-flag): en components.css. */
 
 .ev-link,
 .ev-menu--link > summary {
@@ -468,42 +436,8 @@
   display: none;
 }
 
-/* Menús desplegables: details/summary; app.js solo los cierra al tocar afuera */
-.ev-menu {
-  position: relative;
-}
-
-.ev-menu > summary {
-  list-style: none;
-  cursor: pointer;
-}
-
-.ev-menu > summary::-webkit-details-marker {
-  display: none;
-}
-
-.ev-menu__list {
-  position: absolute;
-  z-index: 3;
-  top: calc(100% + var(--sp-2));
-  left: 0;
-  display: flex;
-  flex-direction: column;
-  min-width: var(--ev-menu-w);
-  padding: var(--sp-2) 0;
-  background: var(--c-bg);
-  border-radius: var(--radius-ficha);
-  box-shadow: var(--ev-menu-sombra);
-  font-family: var(--font-ui);
-  font-size: var(--ev-link);
-  font-weight: var(--fw-medium);
-}
-
-.ev-menu--up .ev-menu__list {
-  top: auto;
-  bottom: calc(100% + var(--sp-2));
-}
-
+/* Menús desplegables (.ev-menu) e íconos (.ev-ico): en components.css,
+   porque /eventos/ también los usa. */
 /* El último menú de las acciones (Compartir) queda contra el borde derecho:
    abre hacia la izquierda para no salirse de la pantalla en el teléfono */
 .ev-cta__actions > .ev-menu:last-child .ev-menu__list {
@@ -511,30 +445,8 @@
   left: auto;
 }
 
-.ev-menu__list a,
-.ev-menu__list button {
-  padding: var(--ev-menu-item-pad);
-  border: 0;
-  background: none;
-  font: inherit;
-  text-align: left;
-  text-decoration: none;
-  color: var(--c-accent);
-  cursor: pointer;
-}
-
-.ev-menu__list a:hover,
-.ev-menu__list button:hover {
-  background: var(--c-surface);
-  color: var(--c-text);
-}
-
-.ev-menu__list [hidden] {
-  display: none;
-}
-
-/* Los botones (.asp-btn) quedan con el foco común de base.css */
-.ev-menu > summary:not(.asp-btn):focus-visible,
+/* Los botones (.asp-btn) quedan con el foco común de base.css; el de
+   .ev-menu > summary está en components.css */
 .ev-dialogo__cerrar:focus-visible,
 .ev a:not(.asp-btn):focus-visible,
 .ev-menu__list button:focus-visible {

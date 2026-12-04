@@ -2,10 +2,12 @@
 /**
  * /eventos/ — dos partes con forma distinta:
  * - Próximos: el siguiente sobre una banda azul noche a sangre pegada a la
- *   cabecera, con el rótulo «Próximo evento», el flyer grande y el botón; el resto debajo, sobre blanco, en grilla de
- *   carteles (flyer entero, fecha, título, ciudad). Rehecha el 2-10-2026: la
- *   banda gris de la sección y las cajas grises detrás de cada flyer se
- *   leían sucias, y la fila con miniatura achicaba los flyers a estampillas.
+ *   cabecera, con el rótulo «Próximo evento», el flyer grande, cuánto falta
+ *   y la acción; el resto debajo, sobre blanco, como agenda: «Más adelante»
+ *   agrupado por mes, con carteles (flyer entero, fecha, título, lugar y la
+ *   misma línea de estado en todos). Rehecha el 4-12-2026: los próximos
+ *   eran una grilla sin rótulo que no se leía como lista, dejaba columnas
+ *   vacías en escritorio y no mostraba que dos eventos eran el mismo viaje.
  * - Archivo, en lista tipográfica por año (sin flyers): el año más reciente
  *   abierto y los demás plegados, con el índice de años en su cabecera.
  *
@@ -25,7 +27,8 @@ get_header();
 $asp_proximos = asp_eventos_proximos()->posts;
 $asp_por_anio = asp_eventos_pasados_por_anio();
 $asp_primero  = $asp_proximos[0] ?? null;
-$asp_resto    = array_slice( $asp_proximos, 1 );
+$asp_meses    = asp_eventos_por_mes( array_slice( $asp_proximos, 1 ) );
+$asp_notas    = asp_eventos_encadenados( $asp_proximos );
 $asp_total    = array_sum( array_map( 'count', $asp_por_anio ) );
 $asp_desde    = $asp_por_anio ? min( array_keys( $asp_por_anio ) ) : 0;
 ?>
@@ -43,11 +46,18 @@ $asp_desde    = $asp_por_anio ? min( array_keys( $asp_por_anio ) ) : 0;
 <?php if ( $asp_primero ) : ?>
 	<section class="asp-eventos__prox" aria-labelledby="eventos-proximos">
 		<?php get_template_part( 'parts/evento/destacado', null, [ 'post_id' => $asp_primero->ID, 'antetitulo_id' => 'eventos-proximos' ] ); ?>
-		<?php if ( $asp_resto ) : ?>
-			<h2 class="screen-reader-text"><?php esc_html_e( 'Más adelante', 'asp' ); ?></h2>
-			<div class="asp-container asp-eventos__grilla">
-				<?php foreach ( $asp_resto as $asp_post ) : ?>
-					<?php get_template_part( 'parts/evento/poster', null, [ 'post_id' => $asp_post->ID ] ); ?>
+		<?php if ( $asp_meses ) : ?>
+			<div class="asp-container asp-agenda">
+				<h2 class="asp-agenda__titulo"><?php esc_html_e( 'Más adelante', 'asp' ); ?></h2>
+				<?php foreach ( $asp_meses as $asp_mes ) : ?>
+					<section class="asp-agenda__mes" aria-labelledby="<?php echo esc_attr( $asp_mes['id'] ); ?>">
+						<h3 class="asp-agenda__mes-titulo" id="<?php echo esc_attr( $asp_mes['id'] ); ?>"><?php echo esc_html( $asp_mes['mes'] ); ?> <span class="asp-agenda__anio"><?php echo esc_html( (string) $asp_mes['anio'] ); ?></span></h3>
+						<div class="asp-agenda__eventos">
+							<?php foreach ( $asp_mes['eventos'] as $asp_post ) : ?>
+								<?php get_template_part( 'parts/evento/poster', null, [ 'post_id' => $asp_post->ID, 'nota' => $asp_notas[ $asp_post->ID ] ?? '', 'nivel' => 4 ] ); ?>
+							<?php endforeach; ?>
+						</div>
+					</section>
 				<?php endforeach; ?>
 			</div>
 		<?php endif; ?>
