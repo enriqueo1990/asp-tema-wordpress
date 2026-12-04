@@ -1,0 +1,305 @@
+/* nosotros.css — Nosotros (rediseño del 4-12-2026). Se carga solo en esa
+   página (inc/nosotros.php). Sin valores literales: solo var(--…). */
+
+/* ---------------------------------------------------------------------
+   Hero: el velo llega a todo el texto
+   --------------------------------------------------------------------- */
+.asp-hero--nosotros .asp-hero__velo {
+  background: linear-gradient(to top, var(--c-photo-scrim-strong) 0%, var(--c-photo-scrim-text) var(--nosotros-velo-parada), var(--c-photo-scrim-none) 100%);
+}
+
+/* ---------------------------------------------------------------------
+   Mapa de la página
+   --------------------------------------------------------------------- */
+.asp-nosotros-mapa {
+  border-bottom: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-nosotros-mapa ul {
+  display: flex;
+  gap: var(--sp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.asp-nosotros-mapa ul::-webkit-scrollbar {
+  display: none;
+}
+
+.asp-nosotros-mapa li {
+  flex: none;
+}
+
+.asp-nosotros-mapa a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--control-h);
+  padding-block: var(--sp-2);
+  font-weight: var(--fw-semibold);
+  color: var(--c-accent);
+  white-space: nowrap;
+}
+
+.asp-nosotros-mapa a:hover {
+  color: var(--c-text);
+}
+
+/* ---------------------------------------------------------------------
+   Consejo Pastoral: tres por fila en el teléfono, una fila por país en
+   escritorio
+   --------------------------------------------------------------------- */
+.asp-nosotros-consejo .asp-grid-consejo {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5) var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.asp-nosotros-consejo .asp-persona-box__nombre {
+  font-size: var(--fs-sm);
+}
+
+.asp-nosotros-consejo .asp-persona-box__iglesia,
+.asp-nosotros-consejo .asp-persona-box__lugar {
+  font-size: var(--fs-xs);
+}
+
+@media (min-width: 1024px) {
+  .asp-nosotros-consejo .asp-grid-consejo {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--sp-6);
+  }
+
+  .asp-nosotros-consejo .asp-persona-box__nombre {
+    font-size: var(--fs-md);
+  }
+
+  .asp-nosotros-consejo .asp-persona-box__iglesia {
+    font-size: var(--fs-sm);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Afirmaciones y Negaciones
+   --------------------------------------------------------------------- */
+.asp-af__fuente {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--c-text-muted);
+}
+
+.asp-af__pdf {
+  align-self: flex-start;
+}
+
+/* Plegables: el resumen se ve como un enlace de acción, con signo. */
+.asp-af__intro > summary,
+.asp-articulo-af__parte--niega > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--control-h);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--c-accent);
+  list-style: none;
+  cursor: pointer;
+}
+
+.asp-af__intro > summary::-webkit-details-marker,
+.asp-articulo-af__parte--niega > summary::-webkit-details-marker {
+  display: none;
+}
+
+.asp-af__intro > summary::before,
+.asp-articulo-af__ver::before {
+  content: "+";
+  display: inline-block;
+  margin-right: var(--sp-2);
+  font-family: var(--font-numeral);
+  font-size: var(--fs-md);
+  line-height: var(--lh-solid);
+}
+
+.asp-af__intro[open] > summary::before {
+  content: "−";
+}
+
+.asp-af__intro > summary:hover,
+.asp-articulo-af__parte--niega > summary:hover {
+  color: var(--c-text);
+}
+
+.asp-af__intro .asp-stack {
+  padding-top: var(--sp-3);
+}
+
+/* Índice y artículos */
+.asp-af__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  width: 100%;
+  max-width: var(--w-lectura-ancha);
+  margin: var(--sp-7) auto 0;
+}
+
+.asp-af__indice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding-block: var(--sp-4);
+  border-block: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-af__indice .asp-indice {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.asp-indice a[aria-current="location"] {
+  color: var(--c-accent);
+  border-bottom-color: var(--c-accent);
+  border-bottom-width: var(--trazo);
+}
+
+.asp-af__todo {
+  align-self: flex-start;
+  min-height: var(--control-h);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+  cursor: pointer;
+}
+
+.asp-af__todo:hover {
+  color: var(--c-text);
+}
+
+.asp-articulo-af {
+  gap: var(--sp-3);
+  scroll-margin-top: calc(var(--header-h) + var(--sp-5));
+}
+
+.asp-articulo-af__num {
+  margin-bottom: var(--sp-2);
+}
+
+.asp-articulo-af__num .asp-label {
+  font-size: var(--fs-label);
+}
+
+/* Al saltar desde el índice, el artículo de destino se marca. */
+.asp-articulo-af:target {
+  border-top: var(--trazo) solid var(--c-accent);
+}
+
+/* «Negamos»: plegado se lee «+ Ver qué negamos»; abierto, el rótulo. */
+.asp-articulo-af__parte--niega {
+  gap: 0;
+}
+
+.asp-articulo-af__parte--niega[open] {
+  gap: var(--sp-3);
+}
+
+.asp-articulo-af__chip,
+.asp-articulo-af__parte--niega[open] .asp-articulo-af__ver {
+  display: none;
+}
+
+.asp-articulo-af__parte--niega[open] .asp-articulo-af__chip {
+  display: inline-flex;
+}
+
+/* Escritorio: el índice fijo a la izquierda y cada artículo con
+   Afirmamos y Negamos lado a lado. */
+@media (min-width: 1024px) {
+  .asp-af__cuerpo {
+    display: grid;
+    grid-template-columns: var(--nosotros-indice-w) minmax(0, 1fr);
+    gap: var(--sp-8);
+    max-width: none;
+  }
+
+  .asp-af__indice {
+    position: sticky;
+    top: calc(var(--header-h-desktop) + var(--sp-5));
+    align-self: start;
+    border-bottom: 0;
+  }
+
+  .asp-af__indice .asp-indice {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-1);
+  }
+
+  .asp-af__todo,
+  .asp-articulo-af__volver {
+    display: none;
+  }
+
+  .asp-articulo-af {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-7);
+    row-gap: var(--sp-4);
+  }
+
+  .asp-articulo-af {
+    scroll-margin-top: calc(var(--header-h-desktop) + var(--sp-5));
+  }
+
+  .asp-articulo-af__num {
+    grid-column: 1 / -1;
+  }
+
+  /* Abierto, el resumen es un rótulo a la par de «Afirmamos». */
+  .asp-articulo-af__parte--niega[open] > summary {
+    min-height: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Próximo evento, al final
+   --------------------------------------------------------------------- */
+.asp-nosotros-evento__cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-5);
+}
+
+.asp-nosotros-evento .asp-posters--fila {
+  max-width: var(--nosotros-poster-w);
+}
+
+@media print {
+  /* En papel no hay qué desplegar, pero el rótulo «Negamos» sí sale. */
+  .asp-af__indice,
+  .asp-af__intro > summary,
+  .asp-articulo-af__ver {
+    display: none !important;
+  }
+
+  .asp-articulo-af__chip {
+    display: inline-flex !important;
+  }
+}

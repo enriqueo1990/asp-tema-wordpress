@@ -254,7 +254,6 @@
   --icon-loc-lg: 17px;
   --rule-short: 24px;
   --sep-h: 14px;
-  --sep-h-hero: 12px;                   /* separador entre datos del hero con foto */
   --play-d: 1.75rem;                    /* botón de play sobre la miniatura de una predicación */
   --chevron: 0.5rem;                    /* flecha del año plegable, dibujada con bordes */
   --chevron-trazo: 1.5px;
@@ -265,8 +264,11 @@
   --hero-min-h-desktop: 620px;
   /* Nosotros (2-10-2026): más alto para que la foto respire y el texto,
      abajo, no tape las caras. En escritorio, casi toda la pantalla. */
-  --hero-nosotros-min-h: 640px;
-  --hero-nosotros-min-h-desktop: min(92svh, 56rem);
+  --hero-nosotros-min-h: 520px;         /* más bajo (4-12-2026): asoma el mapa de la página */
+  --hero-nosotros-min-h-desktop: min(70svh, 44rem);
+  --nosotros-velo-parada: 75%;          /* hasta acá el velo no baja de --c-photo-scrim-text (5,57:1 sobre foto blanca); antes 0,55 al 55 % */
+  --nosotros-indice-w: 11rem;           /* índice fijo de Afirmaciones en escritorio */
+  --nosotros-poster-w: 44rem;           /* cartel del próximo evento */
   --hero-nosotros-foco: 50% 30%;        /* la foto se recorta más abajo que arriba: las caras quedan altas */
   --hero-nosotros-texto-w: 56ch;        /* párrafo más ancho, menos renglones, el texto queda más abajo */
   --h-portada-contacto: 18rem;          /* portada de Contacto: corta, el formulario tiene que asomar */

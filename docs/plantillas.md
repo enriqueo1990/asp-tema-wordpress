@@ -20,6 +20,7 @@ wp-content/themes/asp/
 │   ├── evento-agenda.php        Link a Google Maps, Google Calendar y .ics (?calendario=ics)
 │   ├── evento-compartir.php     Enlaces para compartir un evento (WhatsApp, Facebook, correo)
 │   ├── ficha-evento.php         Ficha del evento: datos ya decididos por estado, íconos, bandera, ficha.css
+│   ├── nosotros.php             Nosotros: mapa de la página, peso del PDF, nosotros.css
 │   ├── aliados.php              Aliados con logo para la franja antes del pie
 │   ├── predicaciones.php        consultas, fecha efectiva, formato y reproductor de predicaciones
 │   ├── template-tags.php        logo, menú con fallback, ícono de lugar, foto de persona, schema.org
@@ -42,7 +43,7 @@ wp-content/themes/asp/
 ├── redirects.csv                mapa origen,destino del blog viejo
 │
 ├── templates/
-│   ├── page-nosotros.php        Nosotros: hero, qué nos une, consejo, Afirmaciones y Negaciones, próximo evento
+│   ├── page-nosotros.php        Nosotros: hero, mapa, qué nos une, consejo, Afirmaciones y Negaciones, próximo evento
 │   ├── page-contacto.php        Contacto: email, redes y formulario
 │   └── page-suscribite.php      /suscribite/: logo, título, bajada y el formulario de Kit (para redes)
 │
@@ -79,8 +80,9 @@ wp-content/themes/asp/
 │   ├── css/layout.css           Contenedores, cabecera, pie, grillas
 │   ├── css/components.css       Badges, botones, flyer, tarjetas, hero, personas, afirmaciones…
 │   ├── css/ficha.css            Ficha del evento (handoff de Claude Design, 2-10-2026); solo en la ficha
+│   ├── css/nosotros.css         Nosotros (rediseño del 4-12-2026); solo en esa página
 │   ├── img/banderas/            ar.svg y us.svg para el lugar de la ficha
-│   ├── js/app.js                Menú móvil y estado scrolled de la cabecera. Nada más
+│   ├── js/app.js                Menú móvil, cabecera, menús de la ficha, formularios y Afirmaciones (Nosotros)
 │   ├── js/admin.js              Selector de imagen y repetidor del programa (vanilla)
 │   ├── css/admin.css            Formulario partido del panel
 │   └── img/logo-asp.svg         Logo vectorial (del .ai del ministerio), en línea con currentColor
@@ -157,8 +159,14 @@ lugar y la ficha es una columna de texto. Con flyer, banda 1:1 en móvil y 4:3
 en escritorio, y grilla 7/4 con columna lateral fija (precio, botón, fechas,
 sede). Todo bloque vacío desaparece con su filete y su rótulo.
 
-**`templates/page-nosotros.php`** — Una columna de 720 px. Consejo pastoral
-con `asp_personas_por_rol('consejo')`, ordenado por "Orden".
+**`templates/page-nosotros.php`** — Rediseño del 4-12-2026. Hero más bajo y un
+mapa de anclas debajo (`asp_nosotros_mapa()`). Columna de 720 px para los
+textos; el Consejo pastoral (`asp_consejo_por_pais()`) sale a todo el ancho:
+tres por fila en el teléfono, cinco en escritorio. Afirmaciones y Negaciones
+verbatim: la introducción y cada «Negamos» se pliegan (`<details>`), nunca se
+acortan; en escritorio, índice fijo a la izquierda con el artículo activo
+(app.js) y Afirmamos/Negamos lado a lado, abiertos. Al final, el próximo
+evento con el cartel de /eventos/ (`parts/evento/poster.php`).
 
 **`home.php`** — Recursos es el blog y el archivo de conferencias en una sola
 página. Cabecera con el lema (contenido editable de la página Recursos) y tres

@@ -27,6 +27,7 @@ $asp_modulos = [
 	'pagina-predicaciones',
 	'pagina-articulos',
 	'afirmaciones',
+	'nosotros',
 	'template-tags',
 	'articulo',
 	'recursos',

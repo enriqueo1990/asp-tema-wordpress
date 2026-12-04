@@ -28,7 +28,7 @@ $asp_cuenta = count( $asp_agenda['eventos'] );
 					<h2 id="inicio-agenda" class="asp-seccion__titulo"><?php esc_html_e( 'Próximos eventos', 'asp' ); ?></h2>
 					<a class="asp-cta-link" href="<?php echo esc_url( asp_url_eventos() ); ?>"><?php esc_html_e( 'Todos los eventos', 'asp' ); ?></a>
 				</div>
-				<ol class="asp-inicio-agenda__lista asp-inicio-agenda__lista--<?php echo (int) $asp_cuenta; ?>" role="list">
+				<ol class="asp-posters--fila asp-inicio-agenda__lista asp-inicio-agenda__lista--<?php echo (int) $asp_cuenta; ?>" role="list">
 					<?php foreach ( $asp_agenda['eventos'] as $asp_post ) : ?>
 						<li>
 							<?php get_template_part( 'parts/evento/poster', null, [ 'post_id' => $asp_post->ID, 'nota' => $asp_agenda['notas'][ $asp_post->ID ] ?? '' ] ); ?>

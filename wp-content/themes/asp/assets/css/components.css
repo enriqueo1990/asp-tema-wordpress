@@ -894,6 +894,23 @@
   text-underline-offset: var(--underline-offset-holgado);
 }
 
+/* Cartel en fila: el flyer al costado, entero, y el texto al lado. Lo
+   usan la agenda del inicio en el teléfono y el próximo evento de Nosotros. */
+.asp-posters--fila .asp-poster {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+.asp-posters--fila .asp-poster__titulo {
+  font-size: var(--fs-lg);
+}
+
+.asp-posters--fila .asp-poster__estado {
+  margin-top: var(--sp-1);
+}
+
 .asp-eventos__prox {
   padding-bottom: var(--sp-6);
 }
@@ -1475,12 +1492,6 @@
   color: var(--c-photo-text);
 }
 
-.asp-hero__sep {
-  width: 1px;
-  height: var(--sep-h-hero);
-  background: var(--c-photo-rule);
-}
-
 @media (min-width: 1024px) {
   .asp-hero__velo {
     min-height: var(--hero-min-h-desktop);
@@ -1504,7 +1515,8 @@
   color: var(--c-text);
 }
 
-.asp-persona-box:hover {
+.asp-persona-box:hover,
+.asp-persona-box:focus-visible {
   color: var(--c-accent);
 }
 
@@ -1542,18 +1554,18 @@
   color: var(--c-text-muted);
 }
 
-.asp-persona-box:hover .asp-persona-box__foto {
+.asp-persona-box:hover .asp-persona-box__foto,
+.asp-persona-box:focus-visible .asp-persona-box__foto {
   filter: none;
 }
 
-/* Cita destacada en caja */
+/* Cita destacada: tipografía grande y aire, sin caja (4-12-2026). */
 .asp-cita {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-4);
-  padding: var(--sp-5);
-  background: var(--c-surface-2);
-  border-radius: var(--radius);
+  gap: var(--sp-3);
+  margin: 0;
+  padding-block: var(--sp-4);
 }
 
 .asp-cita blockquote {
@@ -1567,28 +1579,9 @@
 }
 
 @media (min-width: 1024px) {
-  .asp-cita {
-    padding: var(--sp-6);
-  }
   .asp-cita blockquote {
     font-size: var(--fs-xl);
   }
-}
-
-/* Caja con borde (Sobre este documento, serie) */
-.asp-caja {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
-  padding: var(--sp-5) 0;
-  border-top: var(--border-hairline) solid var(--c-border);
-  border-bottom: var(--border-hairline) solid var(--c-border);
-}
-
-.asp-caja--suave {
-  padding: var(--sp-5);
-  background: var(--c-surface);
-  border: 0;
 }
 
 /* ---------------------------------------------------------------------
@@ -1695,7 +1688,7 @@
 }
 
 @media print {
-  .asp-header, .asp-footer, .asp-indice, .asp-section--proximo {
+  .asp-header, .asp-footer, .asp-indice, .asp-nosotros-mapa, .asp-nosotros-evento, .asp-af__todo, .asp-articulo-af__volver {
     display: none !important;
   }
   .asp-articulo-af {
@@ -2162,26 +2155,6 @@
    Franja "Próximo evento": bloque a sangre de color pleno bajo el hero.
    Único fondo saturado de la página. Texto a opacidad completa.
    --------------------------------------------------------------------- */
-
-.asp-franja__titulo {
-  font-family: var(--font-display);
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-heading);
-  letter-spacing: var(--tracking-display);
-  text-wrap: pretty;
-}
-
-.asp-franja__titulo a {
-  display: inline-block;
-  min-height: var(--control-h);
-}
-
-@media (min-width: 768px) {
-  .asp-franja__titulo {
-    font-size: var(--fs-2xl);
-  }
-}
 
 /* ---------------------------------------------------------------------
    Portada: el evento sobre la fotografía a sangre. Velo en degradado, solo

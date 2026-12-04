@@ -140,6 +140,74 @@
 })();
 
 
+/* ---- Afirmaciones y Negaciones (Nosotros) ---- */
+/* Los «Negamos» son <details>: plegados en el teléfono, abiertos en
+   escritorio (van al lado de «Afirmamos») y al imprimir. El botón abre o
+   pliega todos. El índice marca el artículo que se está leyendo. Sin
+   JavaScript, cada uno se abre a mano y el índice igual funciona. */
+(function () {
+	'use strict';
+
+	var niegas = document.querySelectorAll('[data-asp-af-niega]');
+	if (!niegas.length) {
+		return;
+	}
+	var todo = document.querySelector('[data-asp-af-todo]');
+	var ancho = window.matchMedia('(min-width: 1024px)');
+
+	function abrir(abiertos) {
+		niegas.forEach(function (d) {
+			d.open = abiertos;
+		});
+		if (todo) {
+			todo.textContent = todo.getAttribute(abiertos ? 'data-plegar' : 'data-abrir');
+			todo.setAttribute('data-abiertos', abiertos ? '1' : '');
+		}
+	}
+
+	if (todo) {
+		todo.hidden = false;
+		todo.addEventListener('click', function () {
+			abrir(!todo.getAttribute('data-abiertos'));
+		});
+	}
+	if (ancho.matches) {
+		abrir(true);
+	}
+	ancho.addEventListener('change', function (e) {
+		abrir(e.matches);
+	});
+	window.addEventListener('beforeprint', function () {
+		abrir(true);
+		document.querySelectorAll('.asp-af__intro').forEach(function (d) {
+			d.open = true;
+		});
+	});
+
+	var indice = document.querySelector('[data-asp-af-indice]');
+	if (!indice || !('IntersectionObserver' in window)) {
+		return;
+	}
+	var enlaces = {};
+	indice.querySelectorAll('a').forEach(function (a) {
+		enlaces[a.getAttribute('href').slice(1)] = a;
+	});
+	var observador = new IntersectionObserver(function (entradas) {
+		entradas.forEach(function (e) {
+			if (!e.isIntersecting || !enlaces[e.target.id]) {
+				return;
+			}
+			indice.querySelectorAll('[aria-current]').forEach(function (a) {
+				a.removeAttribute('aria-current');
+			});
+			enlaces[e.target.id].setAttribute('aria-current', 'location');
+		});
+	}, { rootMargin: '-30% 0px -60% 0px' });
+	document.querySelectorAll('.asp-articulo-af').forEach(function (art) {
+		observador.observe(art);
+	});
+})();
+
 /* ---- Menús desplegables de la ficha (calendario, compartir) ---- */
 /* Son <details>: abren y cierran solos. Esto solo los cierra al tocar
    afuera, al abrir otro o con Escape. */

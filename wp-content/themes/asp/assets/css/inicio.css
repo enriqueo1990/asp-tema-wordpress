@@ -592,8 +592,8 @@
    4. Próximos eventos (fondo blanco, el cartel de /eventos/)
    --------------------------------------------------------------------- */
 /* Los que siguen al del hero, con el cartel de /eventos/ (4-12-2026). En el
-   teléfono, lista vertical con el flyer al costado: entero, sin recortar, y
-   tres eventos en menos de una pantalla y media. Desde tableta, en columnas. */
+   teléfono, lista vertical con el flyer al costado (.asp-posters--fila, en
+   components.css). Desde tableta, en columnas. */
 .asp-inicio-agenda {
   padding-block: var(--sp-home);
 }
@@ -613,21 +613,6 @@
   margin: 0 0 var(--sp-home);
   padding: 0;
   list-style: none;
-}
-
-.asp-inicio-agenda .asp-poster {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: var(--sp-4);
-  align-items: start;
-}
-
-.asp-inicio-agenda .asp-poster__titulo {
-  font-size: var(--fs-lg);
-}
-
-.asp-inicio-agenda .asp-poster__estado {
-  margin-top: var(--sp-1);
 }
 
 @media (min-width: 768px) {
@@ -652,6 +637,10 @@
 
   .asp-inicio-agenda .asp-poster__titulo {
     font-size: var(--fs-xl);
+  }
+
+  .asp-inicio-agenda .asp-poster__estado {
+    margin-top: var(--sp-3);
   }
 }
 
