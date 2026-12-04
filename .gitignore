@@ -14,3 +14,6 @@ wp-config.php
 *.sql
 *.sql.gz
 *.tmp
+
+# Ajustes locales de Claude Code: tienen datos y permisos de producción
+.claude/settings.local.json
