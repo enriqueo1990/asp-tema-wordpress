@@ -40,6 +40,7 @@ $asp_modulos = [
 	'analytics',
 	'busqueda',
 	'logos',
+	'guia',
 	'meta-helpers',
 	'meta-evento',
 	'evento-predicaciones',

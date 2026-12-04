@@ -1,0 +1,489 @@
+/* guia.css — Guía viva del sistema de diseño (/?asp-guia, templates/guia.php).
+   Solo se carga en esa vista, solo para administradores. Sin valores
+   literales: todo de tokens.css. Las muestras reciben el token que
+   enseñan por una variable local en el atributo style (--guia-*). */
+
+.asp-guia {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+
+/* Cabecera e índice */
+.asp-guia__cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  max-width: var(--w-prose);
+}
+
+.asp-guia__intro {
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--c-text-muted);
+}
+
+.asp-guia__indice {
+  align-self: stretch;
+  padding-top: var(--sp-4);
+  border-top: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-guia__indice ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-5);
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  letter-spacing: var(--tracking-ui);
+}
+
+.asp-guia__indice a {
+  display: inline-block;
+  padding-block: var(--sp-2);
+}
+
+/* Secciones */
+.asp-guia__seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  padding-top: var(--sp-6);
+  border-top: var(--border-hairline) solid var(--c-border-strong);
+}
+
+.asp-guia__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-7);
+  min-width: 0;
+}
+
+.asp-guia__h2 {
+  font-size: var(--titulo-seccion);
+}
+
+.asp-guia__h3 {
+  font-size: var(--fs-lg);
+}
+
+.asp-guia__bloque {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.asp-guia__nota {
+  max-width: var(--w-prose);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--c-text-muted);
+}
+
+/* Fichas de token: nombre, valor y comentario */
+.asp-guia code {
+  font-family: var(--font-ui);
+}
+
+.asp-guia__nombre,
+.asp-guia__clase {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+
+.asp-guia__valor {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-ui);
+  color: var(--c-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.asp-guia__comentario {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  color: var(--c-text-faint);
+}
+
+.asp-guia__ficha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-3);
+}
+
+.asp-guia__ficha .asp-guia__comentario {
+  flex-basis: 100%;
+}
+
+/* Color */
+.asp-guia__colores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--w-flyer-mini-desktop), 1fr));
+  gap: var(--sp-5) var(--sp-4);
+  padding: 0;
+  list-style: none;
+}
+
+.asp-guia__color {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.asp-guia__muestra {
+  display: block;
+  aspect-ratio: var(--ratio-portada);
+  margin-bottom: var(--sp-2);
+  background: var(--guia-muestra);
+  border: var(--border-hairline) solid var(--c-border);
+  border-radius: var(--radius);
+}
+
+.asp-guia__pares {
+  display: grid;
+  gap: var(--sp-4);
+  padding: 0;
+  list-style: none;
+}
+
+.asp-guia__par {
+  display: grid;
+  grid-template-columns: var(--avatar-lg) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: var(--sp-4);
+  row-gap: var(--sp-1);
+  align-items: start;
+}
+
+.asp-guia__par-muestra {
+  grid-row: 1 / -1;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-solid);
+  color: var(--guia-fg);
+  background: var(--guia-bg);
+  border: var(--border-hairline) solid var(--c-border);
+  border-radius: var(--radius);
+}
+
+.asp-guia__par-ratio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-3);
+  font-family: var(--font-numeral);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-heading);
+}
+
+.asp-guia__par-veredicto {
+  font-family: var(--font-ui);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.asp-guia__par-veredicto--falla {
+  color: var(--c-text);
+  text-decoration: underline;
+  text-decoration-thickness: var(--trazo);
+}
+
+.asp-guia__par-donde {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+}
+
+.asp-guia__par-tokens {
+  font-size: var(--fs-xs);
+  color: var(--c-text-faint);
+  overflow-wrap: anywhere;
+}
+
+/* Tipografía */
+.asp-guia__tamanos,
+.asp-guia__roles,
+.asp-guia__filas {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+}
+
+.asp-guia__tamano,
+.asp-guia__rol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding-block: var(--sp-4);
+  border-bottom: var(--border-hairline) solid var(--c-border);
+  min-width: 0;
+}
+
+.asp-guia__serif,
+.asp-guia__sans {
+  font-size: var(--guia-fs);
+  overflow-wrap: anywhere;
+}
+
+.asp-guia__serif {
+  font-family: var(--font-display);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+}
+
+.asp-guia__sans {
+  font-family: var(--font-ui);
+  line-height: var(--lh-ui);
+}
+
+.asp-guia__tablas {
+  display: grid;
+  gap: var(--sp-7);
+}
+
+.asp-guia__tabla {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.asp-guia__fila {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding-block: var(--sp-3);
+  border-bottom: var(--border-hairline) solid var(--c-border);
+  min-width: 0;
+}
+
+.asp-guia__demo {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-heading);
+  overflow-wrap: anywhere;
+}
+
+/* Interlineado: dos renglones para que se vea la distancia */
+.asp-guia__demo--interlinea {
+  max-width: var(--sp-9);
+  font-size: var(--fs-base);
+}
+
+.asp-guia__demo--tracking {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+}
+
+/* Espaciado, radios y filetes */
+.asp-guia__barra {
+  display: block;
+  width: var(--guia-medida);
+  height: var(--sp-3);
+  background: var(--c-accent);
+}
+
+.asp-guia__radio {
+  display: block;
+  width: var(--sp-8);
+  height: var(--sp-7);
+  background: var(--c-surface-2);
+  border: var(--border-hairline) solid var(--c-border-strong);
+  border-radius: var(--guia-medida);
+}
+
+.asp-guia__filete {
+  display: block;
+  width: var(--sp-9);
+  margin-block: var(--sp-2);
+  border-top: var(--guia-medida) solid var(--c-text);
+}
+
+/* Muestras de rótulos y botones: cada una sobre el fondo en que se usa */
+.asp-guia__muestras {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--inicio-tarjeta-min), 1fr));
+  gap: var(--sp-6) var(--sp-5);
+  padding: 0;
+  list-style: none;
+}
+
+.asp-guia__ejemplo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.asp-guia__lienzo {
+  display: flex;
+  align-items: center;
+  min-height: var(--sp-10);
+  padding: var(--sp-5);
+  border: var(--border-hairline) solid var(--c-border);
+  border-radius: var(--radius);
+}
+
+.asp-guia__lienzo--columna {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.asp-guia__lienzo--oscuro {
+  background: var(--c-dark-bg);
+  border-color: var(--c-dark-bg);
+  color: var(--c-dark-fg);
+}
+
+/* Foco simulado: lo mismo que :focus-visible de base.css */
+.asp-guia__foco {
+  outline: var(--focus-ring-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.asp-guia__foco--inverso {
+  outline-color: var(--c-focus-ring-inverso);
+}
+
+/* Componentes reales */
+.asp-guia__estados {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+}
+
+.asp-guia__estado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding-block: var(--sp-3);
+  border-bottom: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-guia__fuente {
+  font-size: var(--fs-sm);
+}
+
+.asp-guia__piezas {
+  display: grid;
+  gap: var(--sp-7);
+  align-items: start;
+}
+
+.asp-guia__pieza {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  max-width: var(--w-flyer-column);
+  min-width: 0;
+}
+
+.asp-guia__pieza--fila {
+  max-width: var(--w-lectura-ancha);
+}
+
+.asp-guia__pieza--persona {
+  max-width: var(--inicio-tarjeta-min);
+}
+
+.asp-guia__pie {
+  padding-top: var(--sp-2);
+  border-top: var(--border-hairline) solid var(--c-border);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  color: var(--c-text-faint);
+}
+
+/* Herramientas */
+.asp-guia__herramientas {
+  margin: 0;
+}
+
+.asp-guia__herramienta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding-block: var(--sp-3);
+  border-bottom: var(--border-hairline) solid var(--c-border);
+}
+
+.asp-guia__herramienta code {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  overflow-wrap: anywhere;
+}
+
+.asp-guia__herramienta dd {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  color: var(--c-text-muted);
+}
+
+@media (min-width: 768px) {
+  .asp-guia__tablas,
+  .asp-guia__piezas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .asp-guia__estado {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sp-2) var(--sp-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .asp-guia__seccion {
+    display: grid;
+    grid-template-columns: var(--w-col-cabeza) minmax(0, 1fr);
+    column-gap: var(--sp-7);
+    align-items: start;
+  }
+
+  .asp-guia__h2 {
+    position: sticky;
+    top: calc(var(--header-h-desktop) + var(--sp-5));
+  }
+
+  .asp-guia__pares {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-6);
+  }
+
+  .asp-guia__tamano,
+  .asp-guia__rol {
+    display: grid;
+    grid-template-columns: var(--w-col-cabeza) minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--sp-5);
+    align-items: baseline;
+  }
+
+  .asp-guia__rol {
+    grid-template-columns: var(--w-col-cabeza) minmax(0, 1fr);
+  }
+
+  .asp-guia__herramienta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--sp-6);
+  }
+}
