@@ -39,7 +39,7 @@ $asp_d      = $asp_evento ? asp_inicio_hero_datos( $asp_evento->ID ) : null;
 						<h2 id="inicio-evento" class="asp-inicio-hero__titulo">
 							<a href="<?php echo esc_url( $asp_d['url'] ); ?>">
 								<?php if ( $asp_d['tipo'] ) : ?>
-									<span class="asp-inicio-hero__tipo"><?php echo esc_html( $asp_d['tipo'] ); ?></span><span class="visually-hidden"> · </span>
+									<span class="asp-tipo asp-tipo--inverso asp-inicio-hero__tipo"><?php echo esc_html( $asp_d['tipo'] ); ?></span><span class="visually-hidden"> · </span>
 								<?php endif; ?>
 								<span class="asp-inicio-hero__nombre"><?php echo esc_html( $asp_d['titulo'] ); ?></span>
 							</a>

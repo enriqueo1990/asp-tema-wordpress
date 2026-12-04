@@ -18,5 +18,5 @@ $asp_place    = $asp_recursos ? __( 'Tema, pasaje, orador o título', 'asp' ) : 
 	<?php if ( $asp_recursos ) : ?>
 		<input type="hidden" name="ambito" value="recursos">
 	<?php endif; ?>
-	<button class="asp-buscador__boton" type="submit"><?php esc_html_e( 'Buscar', 'asp' ); ?></button>
+	<button class="asp-btn asp-buscador__boton" type="submit"><?php esc_html_e( 'Buscar', 'asp' ); ?></button>
 </form>

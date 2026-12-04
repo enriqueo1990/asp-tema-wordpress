@@ -16,6 +16,14 @@ sesión principal con el "dale" del usuario.
 | `asp-qa-visual` | Capturas 390/1280, desbordes, avisos PHP, `debug.log`, evento mínimo. Veredicto PASA/NO PASA. | No | Antes de mostrar al usuario |
 | `asp-guardian` | Revisa el diff contra reglas duras, convenciones y alcance de fase 1. | No | Último paso, antes del commit |
 
+## Herramientas que usan
+
+- `php tools/contraste.php`: pares de color contra AA.
+- `php tools/lint-css.php`: valores sueltos fuera de `tokens.css` (tiene que dar 0).
+- `node tools/capturas.mjs URL DIR nombre movil|escritorio`: capturas reales.
+- Guía viva en `/?asp-guia` (solo administradores): tokens, rótulos, botones y
+  piezas reales, leídos en vivo del tema.
+
 ## Ciclo de trabajo
 
 ```

@@ -68,7 +68,7 @@
   justify-content: center;
   gap: var(--sp-2);
   padding: 0 var(--control-px);
-  border-radius: var(--radius-3);
+  border-radius: var(--radius);
   background: var(--c-accent);
   color: var(--c-accent-ink);
   font-family: var(--font-ui);
@@ -100,15 +100,51 @@
 }
 
 .asp-btn--secundario {
-  border: var(--border-hairline) solid var(--c-border-strong);
+  /* Borde de control: 3:1 sobre blanco y sobre las bandas (WCAG 1.4.11).
+     13 px: a 12 en mayúscula con tracking quedaba al límite en el teléfono. */
+  border: var(--border-hairline) solid var(--c-border-control);
   background: transparent;
   color: var(--c-accent);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-label);
 }
 
 .asp-btn--secundario:hover {
   background: var(--c-surface-2);
   color: var(--c-accent);
+}
+
+/* Sobre foto o banda oscura */
+.asp-btn--invertido {
+  background: var(--c-btn-invertido-bg);
+  color: var(--c-btn-invertido-fg);
+}
+
+.asp-btn--invertido:hover {
+  background: var(--c-btn-invertido-bg);
+  color: var(--c-btn-invertido-fg);
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
+}
+
+.asp-btn--inline {
+  align-self: flex-start;
+}
+
+/* Compacto: «Próximo evento» y «Donar» en la cabecera. Más bajo que
+   --control-h para que entre al lado del logo; el ::before extiende el
+   área táctil a 44 px hacia arriba y abajo. */
+.asp-btn--compacto {
+  position: relative;
+  height: auto;
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+.asp-btn--compacto::before {
+  content: "";
+  position: absolute;
+  inset: calc((var(--control-h) - 100%) / -2) 0;
 }
 
 .asp-cta-link {
@@ -123,8 +159,8 @@
   text-transform: uppercase;
   color: var(--c-accent);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.5em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset-holgado);
 }
 
 .asp-link-archivo {
@@ -162,7 +198,7 @@
   display: block;
   aspect-ratio: var(--band-ratio-mobile);
   background: var(--c-flyer-band);
-  border-radius: var(--radius-4);
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
@@ -386,7 +422,7 @@
   .asp-card-evento--ancha .asp-card-evento__cuerpo {
     padding: 0;
     align-items: flex-start;
-    max-width: var(--w-column);
+    max-width: var(--w-lectura-ancha);
   }
 
   .asp-card-evento--ancha .asp-card-evento__titulo {
@@ -445,12 +481,11 @@
   color: var(--c-text-muted);
 }
 
+/* Rótulo: .asp-label (base.css). Queda en azul y no en violeta: es la
+   única pista de color de la fila del archivo; pasarlo a violeta es una
+   decisión de diseño, no de orden. */
 .asp-archivo-item__iniciativa {
-  font-family: var(--font-ui);
-  font-size: var(--fs-xs);
   font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--c-accent);
 }
 
@@ -467,7 +502,7 @@
 
   .asp-archivo-item--ancho {
     display: grid;
-    grid-template-columns: 12rem minmax(0, 1fr) 18rem auto;
+    grid-template-columns: var(--archivo-col-fecha) minmax(0, 1fr) var(--archivo-col-lugar) auto;
     gap: var(--sp-6);
     align-items: center;
     padding: var(--sp-5) 0;
@@ -516,13 +551,12 @@
 /* Próximos (2-10-2026): sin banda gris. El siguiente sobre azul noche a
    sangre, pegado a la cabecera y con su rótulo adentro; el resto en grilla
    de carteles sobre blanco. */
+/* Rótulo: .asp-label (base.css). Blanco y no --oscuro (gris): sobre el
+   degradado es el encabezado de la banda y tiene que pesar más. */
 .asp-destacado__antetitulo {
   margin-bottom: var(--sp-5);
-  font-family: var(--font-ui);
-  font-size: var(--fs-label);
   font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  line-height: var(--lh-heading);
   color: var(--c-dark-fg);
 }
 
@@ -550,14 +584,6 @@
   min-width: 0;
 }
 
-.asp-destacado__rotulo {
-  font-family: var(--font-ui);
-  font-size: var(--fs-label);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--c-dark-muted);
-}
-
 .asp-destacado__titulo {
   font-size: var(--fs-2xl);
   font-weight: var(--fw-regular);
@@ -573,8 +599,8 @@
 
 .asp-destacado__titulo a:hover {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.12em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset-titulo);
 }
 
 .asp-destacado .asp-fecha {
@@ -693,8 +719,8 @@
 /* Subrayado solo en el texto, no en la flecha. */
 .asp-poster__accion-texto {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.4em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset-holgado);
 }
 
 .asp-poster .asp-badge {
@@ -863,7 +889,7 @@
   aspect-ratio: var(--band-ratio-tile);
   padding: var(--sp-4);
   background: var(--c-flyer-band);
-  border-radius: var(--radius-4);
+  border-radius: var(--radius);
 }
 
 .asp-evento-tile__dias {
@@ -887,14 +913,10 @@
   gap: var(--sp-1);
 }
 
+/* Rótulo: .asp-label (base.css), en semibold por ir pegado al título. */
 .asp-evento-tile__iniciativa {
-  font-family: var(--font-ui);
-  font-size: var(--fs-xs);
   font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-label);
   line-height: var(--lh-heading);
-  text-transform: uppercase;
-  color: var(--c-text-faint);
 }
 
 .asp-evento-tile__titulo {
@@ -909,13 +931,13 @@
 .asp-evento-tile:hover .asp-evento-tile__titulo {
   color: var(--c-accent);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset-titulo);
 }
 
 .asp-evento-tile:focus-visible {
-  outline: 2px solid var(--c-focus-ring);
-  outline-offset: 4px;
+  outline: var(--focus-ring-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .asp-evento-tile__meta {
@@ -1046,10 +1068,13 @@
 }
 
 .asp-iniciativa-fila__vitrina:focus-visible {
-  outline: 2px solid var(--c-focus-ring);
-  outline-offset: 4px;
+  outline: var(--focus-ring-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
+/* No es un rótulo de sección: es el pie de la miniatura («Próxima»,
+   «Última, 2024»), en minúscula y del color del enlace que lo contiene
+   (cambia al pasar). Por eso no usa .asp-label. */
 .asp-iniciativa-fila__rotulo {
   font-family: var(--font-ui);
   font-size: var(--fs-xs);
@@ -1165,7 +1190,7 @@
   font-size: var(--fs-xs);
   letter-spacing: var(--tracking-ui);
   color: var(--c-text-muted);
-  margin-top: 2px;
+  margin-top: var(--sp-05);
 }
 
 .asp-programa__dia {
@@ -1241,7 +1266,7 @@
 
 .asp-hero__sep {
   width: 1px;
-  height: 12px;
+  height: var(--sep-h-hero);
   background: var(--c-photo-rule);
 }
 
@@ -1300,7 +1325,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
+  gap: var(--sp-05);
   font-family: var(--font-ui);
   font-size: var(--fs-xs);
   color: var(--c-text-muted);
@@ -1317,7 +1342,7 @@
   gap: var(--sp-4);
   padding: var(--sp-5);
   background: var(--c-surface-2);
-  border-radius: var(--radius-4);
+  border-radius: var(--radius);
 }
 
 .asp-cita blockquote {
@@ -1590,7 +1615,7 @@
   min-height: var(--control-h);
   padding: var(--sp-2) var(--sp-4);
   border: var(--border-hairline) solid var(--c-border-control);
-  border-radius: var(--radius-3);
+  border-radius: var(--radius);
   background: var(--c-bg);
   color: var(--c-text);
   font: inherit;
@@ -1653,7 +1678,7 @@
   min-height: var(--control-h);
   padding: var(--sp-2) var(--sp-4);
   border: var(--border-hairline) solid var(--c-border-control);
-  border-radius: var(--radius-3);
+  border-radius: var(--radius);
   background: var(--c-bg);
   color: var(--c-text);
   font-family: var(--font-body);
@@ -1889,10 +1914,6 @@
   cursor: pointer;
 }
 
-.asp-btn--inline {
-  align-self: flex-start;
-}
-
 /* Lugar: la ciudad no se parte del ícono; el país no se parte en dos */
 .asp-lugar {
   flex-wrap: wrap;
@@ -1943,18 +1964,6 @@
 .asp-franja__titulo a {
   display: inline-block;
   min-height: var(--control-h);
-}
-
-.asp-btn--invertido {
-  background: var(--c-btn-invertido-bg);
-  color: var(--c-btn-invertido-fg);
-}
-
-.asp-btn--invertido:hover {
-  background: var(--c-btn-invertido-bg);
-  color: var(--c-btn-invertido-fg);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
 }
 
 @media (min-width: 768px) {
@@ -2103,6 +2112,13 @@
   font-size: var(--fs-sm);
 }
 
+.asp-footer__redes a {
+  /* Área táctil de 24 px sin mover el texto */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h-min);
+}
+
 @media (min-width: 1024px) {
   .asp-footer__redes {
     flex-direction: column;
@@ -2114,7 +2130,7 @@
 .asp-persona-ficha__foto {
   display: block;
   width: 100%;
-  max-width: 260px;
+  max-width: var(--persona-foto-w);
   aspect-ratio: 4 / 5;
   object-fit: cover;
   background: repeating-linear-gradient(135deg, var(--c-avatar-stripe-a) 0 var(--avatar-stripe), var(--c-avatar-stripe-b) var(--avatar-stripe) calc(var(--avatar-stripe) * 2));
@@ -2159,7 +2175,7 @@
    --------------------------------------------------------------------- */
 .asp-predicacion-fila {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
+  grid-template-columns: var(--pred-fila-col) minmax(0, 1fr);
   gap: var(--sp-2) var(--sp-4);
   padding: var(--sp-4) 0;
   border-top: var(--border-hairline) solid var(--c-border);
@@ -2171,7 +2187,7 @@
 }
 
 .asp-predicacion-fila__tipo {
-  padding-top: 0.35em;
+  padding-top: var(--pred-fila-ajuste-renglon);
 }
 
 .asp-predicacion-fila__cuerpo {
@@ -2209,13 +2225,13 @@
 
 @media (min-width: 1024px) {
   .asp-predicacion-fila {
-    grid-template-columns: 5rem minmax(0, 1fr) 12rem;
+    grid-template-columns: var(--pred-fila-col-desktop) minmax(0, 1fr) var(--pred-fila-col-fecha-desktop);
     align-items: start;
   }
   .asp-predicacion-fila__fecha {
     grid-column: 3;
     text-align: right;
-    padding-top: 0.35em;
+    padding-top: var(--pred-fila-ajuste-renglon);
   }
 }
 
@@ -2250,7 +2266,7 @@
 .asp-imagen {
   display: block;
   overflow: hidden;
-  border-radius: var(--radius-4);
+  border-radius: var(--radius);
   background: var(--c-surface-2);
   line-height: 0;
 }
@@ -2301,7 +2317,7 @@ a:hover .asp-imagen img {
 
 /* Predicación con miniatura: el video se ve antes de leerse */
 .asp-predicacion-fila--con-imagen {
-  grid-template-columns: 7.5rem minmax(0, 1fr);
+  grid-template-columns: var(--pred-fila-miniatura) minmax(0, 1fr);
   align-items: start;
 }
 
@@ -2318,8 +2334,8 @@ a:hover .asp-imagen img {
   bottom: var(--sp-2);
   display: grid;
   place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: var(--play-d);
+  height: var(--play-d);
   border-radius: var(--radius-pill);
   background: var(--c-photo-scrim-strong);
 }
@@ -2328,22 +2344,22 @@ a:hover .asp-imagen img {
   content: "";
   width: 0;
   height: 0;
-  margin-left: 0.125rem;
+  margin-left: 0.125rem; /* lint-ok: geometría del ícono (triángulo de play dibujado con bordes) */
   border-style: solid;
-  border-width: 0.3rem 0 0.3rem 0.5rem;
+  border-width: 0.3rem 0 0.3rem 0.5rem; /* lint-ok: geometría del ícono */
   border-color: transparent transparent transparent var(--c-accent-ink);
 }
 
 @media (min-width: 768px) {
   /* En columna ancha el artículo pasa a foto a la izquierda */
   .asp-articulo-item--con-imagen {
-    grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-columns: var(--articulo-item-foto-w) minmax(0, 1fr);
     gap: var(--sp-5);
     align-items: start;
   }
 
   .asp-predicacion-fila--con-imagen {
-    grid-template-columns: 11rem minmax(0, 1fr) auto;
+    grid-template-columns: var(--pred-fila-miniatura-desktop) minmax(0, 1fr) auto;
   }
 }
 
@@ -2352,7 +2368,7 @@ a:hover .asp-imagen img {
    y una palabra por renglón. */
 .asp-aside-caja .asp-predicacion-fila,
 .asp-aside-caja .asp-predicacion-fila--con-imagen {
-  grid-template-columns: 6rem minmax(0, 1fr);
+  grid-template-columns: var(--pred-fila-miniatura-aside) minmax(0, 1fr);
   gap: var(--sp-1) var(--sp-3);
 }
 
@@ -2393,7 +2409,7 @@ a:hover .asp-imagen img {
   color: var(--c-accent);
   text-decoration: underline;
   text-decoration-color: var(--c-border-strong);
-  text-underline-offset: 0.3em;
+  text-underline-offset: var(--underline-offset);
 }
 
 .asp-indice-anios a:hover {
@@ -2445,7 +2461,7 @@ a:hover .asp-imagen img {
   place-items: center;
   aspect-ratio: 16 / 9;
   background: var(--c-surface-2);
-  border-radius: var(--radius-4);
+  border-radius: var(--radius);
   color: var(--c-text-muted);
 }
 
@@ -2498,16 +2514,16 @@ a:hover .asp-imagen img {
 
 .asp-anio-plegable > summary::after {
   content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  border-right: 1.5px solid var(--c-accent);
-  border-bottom: 1.5px solid var(--c-accent);
-  transform: rotate(45deg) translateY(-0.15rem);
+  width: var(--chevron);
+  height: var(--chevron);
+  border-right: var(--chevron-trazo) solid var(--c-accent);
+  border-bottom: var(--chevron-trazo) solid var(--c-accent);
+  transform: rotate(45deg) translateY(var(--chevron-ajuste));
   transition: transform var(--dur) var(--ease);
 }
 
 .asp-anio-plegable[open] > summary::after {
-  transform: rotate(-135deg) translateY(-0.15rem);
+  transform: rotate(-135deg) translateY(var(--chevron-ajuste));
 }
 
 /* Año plegado: una línea, sin el aire de una sección abierta. Ocho años
@@ -2525,8 +2541,8 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
 }
 
 .asp-anio-plegable > summary:focus-visible {
-  outline: 2px solid var(--c-focus-ring);
-  outline-offset: 3px;
+  outline: var(--focus-ring-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* ---------------------------------------------------------------------
@@ -2586,7 +2602,7 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
 
 .asp-articulo-tarjeta {
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
+  grid-template-columns: var(--articulo-tarjeta-foto-w) minmax(0, 1fr);
   gap: var(--sp-4);
   align-items: start;
   color: var(--c-text);
@@ -2698,8 +2714,8 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   line-height: var(--lh-heading);
   color: var(--c-accent);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
   overflow-wrap: anywhere;
 }
 
@@ -2740,12 +2756,12 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
 }
 
 .asp-contacto__redes a:hover .asp-contacto__flecha {
-  transform: translate(2px, -2px);
+  transform: translate(var(--sp-05), calc(-1 * var(--sp-05)));
 }
 
 .asp-contacto__evento {
   padding-left: var(--sp-4);
-  border-left: 2px solid var(--c-accent);
+  border-left: var(--trazo) solid var(--c-accent);
 }
 
 .asp-contacto__evento-titulo {
@@ -2836,7 +2852,7 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
 .asp-contacto__estado {
   margin: 0;
   padding: var(--sp-3) var(--sp-4);
-  border-left: 2px solid var(--c-accent);
+  border-left: var(--trazo) solid var(--c-accent);
   background: var(--c-bg);
   font-family: var(--font-ui);
   font-size: var(--fs-sm);
@@ -2903,7 +2919,7 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
     margin-top: calc(-1 * var(--sp-9));
     padding: var(--sp-7);
     border: var(--border-hairline) solid var(--c-border);
-    border-radius: var(--radius-4);
+    border-radius: var(--radius);
     background: var(--c-bg);
     scroll-margin-top: var(--header-h-desktop);
   }
@@ -3014,7 +3030,7 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
 .asp-buscador {
   display: flex;
   width: 100%;
-  max-width: 36rem;
+  max-width: var(--buscador-w);
 }
 
 .asp-buscador__campo {
@@ -3028,7 +3044,7 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   background: var(--c-bg);
   border: var(--border-hairline) solid var(--c-border-control);
   border-right: 0;
-  border-radius: var(--radius-3) 0 0 var(--radius-3);
+  border-radius: var(--radius) 0 0 var(--radius);
 }
 
 .asp-buscador__campo::placeholder {
@@ -3037,23 +3053,13 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
 
 .asp-buscador__campo:focus-visible,
 .asp-buscador__boton:focus-visible {
-  outline: 2px solid var(--c-focus-ring);
-  outline-offset: 2px;
+  outline: var(--focus-ring-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
+/* Botón: .asp-btn (components.css). Acá solo la esquina que lo pega al campo. */
 .asp-buscador__boton {
-  min-height: var(--control-h);
-  padding-inline: var(--sp-5);
-  font-family: var(--font-ui);
-  font-size: var(--fs-label);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--c-accent-ink);
-  background: var(--c-accent);
-  border: 0;
-  border-radius: 0 var(--radius-3) var(--radius-3) 0;
-  cursor: pointer;
+  border-radius: 0 var(--radius) var(--radius) 0;
 }
 
 /* En la banda oscura: campo translúcido, botón invertido */
@@ -3083,7 +3089,7 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
 
 /* Testimonio: una voz, grande, sin caja */
 .asp-testimonio__figura {
-  max-width: 44rem;
+  max-width: var(--testimonio-w);
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -3262,7 +3268,7 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
    el marcador nativo para que respete el atributo start. */
 .asp-prose .asp-lista-num {
   list-style: decimal outside;
-  padding-left: 1.75em;
+  padding-left: var(--sangria-lista-num);
 }
 
 .asp-prose .asp-lista-num > li {
@@ -3375,7 +3381,7 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
 
 .asp-serie-banda__parte {
   display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
+  grid-template-columns: var(--serie-banda-num-w) minmax(0, 1fr);
   gap: var(--sp-4);
   align-items: baseline;
   padding-block: var(--sp-5);
@@ -3463,7 +3469,7 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
 
 @media (min-width: 768px) {
   .asp-articulo-compacto {
-    grid-template-columns: 13rem minmax(0, 1fr);
+    grid-template-columns: var(--articulo-compacto-col) minmax(0, 1fr);
     gap: var(--sp-5);
     align-items: baseline;
   }
@@ -3482,7 +3488,7 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   }
 
   .asp-serie-banda__parte {
-    grid-template-columns: 5rem minmax(0, 1fr);
+    grid-template-columns: var(--serie-banda-num-w-desktop) minmax(0, 1fr);
   }
 }
 
@@ -3548,7 +3554,7 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
 /* Campo que faltó en el último envío */
 .asp-form [aria-invalid="true"] {
   border-color: var(--c-text);
-  border-width: 2px;
+  border-width: var(--trazo);
 }
 
 /* ---------------------------------------------------------------------
@@ -3683,7 +3689,7 @@ section:not(.asp-eventos__archivo):has(> .asp-anio-plegable:not([open])) {
   font-size: var(--fs-sm);
   color: var(--c-accent);
   border: var(--border-hairline) solid var(--c-border);
-  border-radius: var(--radius-3);
+  border-radius: var(--radius);
 }
 
 .asp-paginas__item.is-actual {

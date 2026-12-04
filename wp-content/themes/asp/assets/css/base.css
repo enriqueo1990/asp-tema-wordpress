@@ -77,8 +77,8 @@ button {
 }
 
 :focus-visible {
-  outline: var(--focus-w) solid var(--c-focus-ring);
-  outline-offset: var(--focus-offset);
+  outline: var(--focus-ring-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* Sobre fondos oscuros y fotos el anillo azul no se veía (1,0:1 sobre la
@@ -117,7 +117,7 @@ summary::-webkit-details-marker {
   padding: var(--sp-2) var(--sp-4);
   background: var(--c-accent);
   color: var(--c-accent-ink);
-  border-radius: var(--radius-3);
+  border-radius: var(--radius);
   transform: translateY(-200%);
 }
 
@@ -161,6 +161,42 @@ summary::-webkit-details-marker {
   color: var(--c-dark-muted);
 }
 
+/* Rótulo en itálica (4-12-2026): nombra el tipo de evento o la iniciativa
+   arriba de un título, y frases cortas que presentan un bloque. Violeta,
+   como todos los rótulos. Si es enlace, subrayado fijo: en el teléfono no
+   hay hover que avise que se puede tocar. La clase del componente solo
+   pone posición, márgenes o un tamaño que acompaña a su título. */
+.asp-tipo {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-style: italic;
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-heading);
+  letter-spacing: 0;
+  color: var(--c-accent-alt);
+}
+
+.asp-tipo a {
+  /* El padding lleva el área táctil a más de 24 px de alto. */
+  display: inline-block;
+  padding-block: var(--sp-1);
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+}
+
+.asp-tipo a:hover {
+  color: var(--c-text);
+}
+
+/* Sobre foto o banda oscura: el color claro del texto que lo rodea.
+   El hover no oscurece: sobre fondo oscuro, --c-text no pasa AA. */
+.asp-tipo--inverso,
+.asp-tipo--inverso a:hover {
+  color: var(--c-photo-text);
+}
+
 .asp-muted {
   color: var(--c-text-muted);
 }
@@ -198,7 +234,7 @@ summary::-webkit-details-marker {
 
 .asp-prose ul,
 .asp-prose ol {
-  padding-left: 1.2em;
+  padding-left: var(--sangria-lista);
 }
 
 .asp-prose li + li {
@@ -208,7 +244,7 @@ summary::-webkit-details-marker {
 .asp-prose blockquote {
   padding: var(--sp-5);
   background: var(--c-surface-2);
-  border-radius: var(--radius-4);
+  border-radius: var(--radius);
   font-family: var(--font-display);
   font-size: var(--fs-lg);
   font-weight: var(--fw-semibold);
@@ -220,7 +256,7 @@ summary::-webkit-details-marker {
 }
 
 .asp-prose img {
-  border-radius: var(--radius-4);
+  border-radius: var(--radius);
 }
 
 /* Contenido de WordPress: alineaciones y leyendas nativas */

@@ -427,7 +427,7 @@ function asp_buscador_predicaciones( string $variante = 'archivo' ): void {
 	<form class="asp-buscador asp-buscador--<?php echo esc_attr( $variante ); ?>" role="search" method="get" action="<?php echo esc_url( (string) get_post_type_archive_link( 'predicacion' ) ); ?>">
 		<label class="visually-hidden" for="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Buscar predicaciones', 'asp' ); ?></label>
 		<input class="asp-buscador__campo" id="<?php echo esc_attr( $id ); ?>" type="search" name="buscar" value="<?php echo esc_attr( asp_predicaciones_termino() ); ?>" placeholder="<?php esc_attr_e( 'Pasaje, orador o tema', 'asp' ); ?>" autocomplete="off" enterkeyhint="search">
-		<button class="asp-buscador__boton" type="submit"><?php esc_html_e( 'Buscar', 'asp' ); ?></button>
+		<button class="asp-btn asp-buscador__boton" type="submit"><?php esc_html_e( 'Buscar', 'asp' ); ?></button>
 	</form>
 	<?php
 }

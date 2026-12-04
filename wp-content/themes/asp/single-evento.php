@@ -35,7 +35,7 @@ while ( have_posts() ) :
 		<?php /* 2. Título, con la iniciativa (Conferencia, Taller…) arriba si la tiene */ ?>
 		<header class="ev-head ev-wrap">
 			<?php if ( $asp_d['iniciativa'] ) : ?>
-				<p class="ev-tipo"><a href="<?php echo esc_url( $asp_d['iniciativa']['url'] ); ?>"><?php echo esc_html( $asp_d['iniciativa']['nombre'] ); ?></a></p>
+				<p class="asp-tipo ev-tipo"><a href="<?php echo esc_url( $asp_d['iniciativa']['url'] ); ?>"><?php echo esc_html( $asp_d['iniciativa']['nombre'] ); ?></a></p>
 			<?php endif; ?>
 			<h1 class="ev-title"><?php the_title(); ?></h1>
 		</header>
@@ -102,7 +102,7 @@ while ( have_posts() ) :
 		<?php if ( $asp_d['registro'] ) : ?>
 			<div class="ev-inscripcion ev-wrap">
 				<p class="ev-status"><?php echo esc_html( $asp_d['etiqueta'] ); ?></p>
-				<a class="ev-btn ev-btn--primary" href="<?php echo esc_url( $asp_d['registro'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Inscribirse', 'asp' ); ?><?php echo asp_ficha_icono( 'arrow', 'ev-ico--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo asp_aviso_pestana(); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+				<a class="asp-btn" href="<?php echo esc_url( $asp_d['registro'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Inscribirse', 'asp' ); ?><?php echo asp_ficha_icono( 'arrow', 'ev-ico--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo asp_aviso_pestana(); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 			</div>
 		<?php endif; ?>
 
@@ -212,7 +212,7 @@ while ( have_posts() ) :
 				<p class="ev-status"><?php echo esc_html( $asp_d['etiqueta'] ); ?></p>
 				<div class="ev-cta__actions<?php echo ( ! $asp_d['registro'] && ! ( 'reserva' === $asp_d['estado'] && $asp_d['agenda'] ) ) ? ' ev-cta__actions--sin-primario' : ''; ?>">
 					<?php if ( $asp_d['registro'] ) : ?>
-						<a class="ev-btn ev-btn--primary" href="<?php echo esc_url( $asp_d['registro'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Inscribirse', 'asp' ); ?><?php echo asp_ficha_icono( 'arrow', 'ev-ico--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo asp_aviso_pestana(); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+						<a class="asp-btn" href="<?php echo esc_url( $asp_d['registro'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Inscribirse', 'asp' ); ?><?php echo asp_ficha_icono( 'arrow', 'ev-ico--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo asp_aviso_pestana(); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 						<?php get_template_part( 'parts/evento/menu-calendario', null, [ 'agenda' => $asp_d['agenda'], 'variante' => 'secundario' ] ); ?>
 					<?php elseif ( 'reserva' === $asp_d['estado'] ) : ?>
 						<?php get_template_part( 'parts/evento/menu-calendario', null, [ 'agenda' => $asp_d['agenda'], 'variante' => 'primario' ] ); ?>

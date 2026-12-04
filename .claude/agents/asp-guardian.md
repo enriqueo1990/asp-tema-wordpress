@@ -36,6 +36,10 @@ entero. Después, para cada archivo tocado:
 - Escape en toda salida: `esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`.
   Buscá `echo $` y `<?= $` sin escape.
 - Textos de interfaz con `__()`/`esc_html__()` y text domain `asp`.
+- **`php tools/lint-css.php` tiene que terminar en 0.** Cada `lint-ok` nuevo
+  tiene que tener un motivo real.
+- **Rótulos y botones:** nada de clases nuevas que repitan `.asp-label`,
+  `.asp-tipo` o `.asp-btn`; se usan esas con variante o ajuste contextual.
 - **Ningún color, fuente o espacio hardcodeado fuera de `tokens.css`**:
   `git diff -- '*.css' | grep -E '^\+.*(#[0-9a-fA-F]{3,6}|rgba?\(|[0-9]+px|[0-9.]+rem)'`
   y revisá cada coincidencia (los `0`, `1px` de bordes finos o `100%` pueden

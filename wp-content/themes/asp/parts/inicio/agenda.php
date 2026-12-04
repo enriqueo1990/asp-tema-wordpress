@@ -54,7 +54,7 @@ if ( empty( $asp_eventos ) ) {
 							<h3 class="asp-inicio-agenda__titulo">
 								<a class="asp-inicio-agenda__enlace" href="<?php echo esc_url( $asp_d['url'] ); ?>">
 									<?php if ( $asp_d['tipo'] ) : ?>
-										<span class="asp-inicio-agenda__tipo"><?php echo esc_html( $asp_d['tipo'] ); ?></span><span class="visually-hidden"> · </span>
+										<span class="asp-tipo asp-inicio-agenda__tipo"><?php echo esc_html( $asp_d['tipo'] ); ?></span><span class="visually-hidden"> · </span>
 									<?php endif; ?>
 									<span class="asp-inicio-agenda__nombre"><?php echo esc_html( $asp_d['titulo'] ); ?></span>
 								</a>

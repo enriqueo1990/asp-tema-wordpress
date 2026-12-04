@@ -26,36 +26,9 @@
 
 /* ---------------------------------------------------------------------
    Cabecera: «Próximo evento», hacia la ficha (no donde ya está a la vista)
+   Forma y área táctil de 44 px: .asp-btn.asp-btn--compacto (components.css),
+   igual que Donar. Sobre la foto de portada, invertido.
    --------------------------------------------------------------------- */
-.asp-header__evento {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  padding: var(--sp-2) var(--sp-4);
-  border-radius: var(--radius-3);
-  background: var(--c-accent);
-  font-family: var(--font-ui);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--c-accent-ink);
-  white-space: nowrap;
-  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
-}
-
-/* Área táctil de 44 px, como el botón Donar */
-.asp-header__evento::before {
-  content: "";
-  position: absolute;
-  inset: calc((var(--control-h) - 100%) / -2) 0;
-}
-
-.asp-header__evento:hover {
-  background: var(--c-text);
-  color: var(--c-accent-ink);
-}
-
 .asp-con-portada .asp-header:not(.is-scrolled):not(.is-menu-open) .asp-header__evento {
   background: var(--c-btn-invertido-bg);
   color: var(--c-btn-invertido-fg);
@@ -159,18 +132,16 @@
 
 .asp-inicio-hero__titulo a:hover .asp-inicio-hero__nombre {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.12em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset-titulo);
 }
 
+/* .asp-tipo .asp-tipo--inverso (base.css). Un paso más grande que el
+   rótulo base: acompaña al título del hero, que es el más grande. */
 .asp-inicio-hero__tipo {
   display: block;
   margin-bottom: var(--sp-2);
   font-size: var(--fs-lg);
-  font-style: italic;
-  font-weight: var(--fw-regular);
-  line-height: var(--lh-heading);
-  letter-spacing: 0;
 }
 
 .asp-inicio-hero__nombre {
@@ -333,7 +304,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-5);
-  max-width: var(--w-column);
+  max-width: var(--w-lectura-ancha);
 }
 
 .asp-inicio-cifras {
@@ -557,7 +528,7 @@
   height: var(--control-h);
   padding: 0;
   border: var(--border-hairline) solid var(--c-border-control);
-  border-radius: var(--radius-3);
+  border-radius: var(--radius);
   background: transparent;
   font-family: var(--font-ui);
   font-size: var(--fs-md);
@@ -595,8 +566,9 @@
 }
 
 .asp-inicio-agenda__carril:focus-visible {
-  outline: 2px solid var(--c-focus-ring);
-  outline-offset: var(--sp-2);
+  outline: var(--focus-ring-w) solid var(--c-focus-ring);
+  /* Hacia adentro: el carril ocupa todo el ancho y el anillo quedaría fuera de pantalla */
+  outline-offset: calc(-1 * var(--focus-ring-offset));
 }
 
 .asp-inicio-agenda__grilla {
@@ -709,13 +681,7 @@
   inset: 0;
 }
 
-.asp-inicio-agenda__tipo {
-  font-family: var(--font-display);
-  font-size: var(--fs-md);
-  font-style: italic;
-  line-height: var(--lh-heading);
-  color: var(--c-text-muted);
-}
+/* Tipografía y color: .asp-tipo (base.css) */
 
 .asp-inicio-agenda__nombre {
   font-family: var(--font-display);
@@ -776,6 +742,7 @@
     gap: var(--sp-7);
   }
 
+  /* Con un solo evento el título crece y el rótulo lo acompaña */
   .asp-inicio-agenda__grilla--1 .asp-inicio-agenda__tipo {
     font-size: var(--fs-lg);
   }
@@ -869,8 +836,8 @@
 
 .asp-inicio-conferencia__titulo a:hover {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.12em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset-titulo);
 }
 
 .asp-inicio-conferencia__lista {
@@ -962,8 +929,8 @@
 
 .asp-inicio-sermon:hover .asp-inicio-sermon__titulo {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset-titulo);
 }
 
 .asp-inicio-predicaciones :focus-visible {

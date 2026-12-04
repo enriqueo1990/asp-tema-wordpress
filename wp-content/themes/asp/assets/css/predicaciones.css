@@ -62,8 +62,8 @@ ol.asp-renglones .asp-renglon__enlace::before {
 .asp-renglon__enlace:focus-visible .asp-renglon__titulo {
   color: var(--c-accent);
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
 }
 
 /* Sobre la banda oscura */
@@ -176,7 +176,7 @@ ol.asp-renglones .asp-renglon__enlace::before {
   height: var(--control-h);
   margin: 0;
   border: var(--border-hairline) solid var(--c-border-control);
-  border-radius: var(--radius-3);
+  border-radius: var(--radius);
   background-color: var(--c-bg);
   color: var(--c-text);
   font-family: var(--font-ui);
@@ -208,7 +208,7 @@ ol.asp-renglones .asp-renglon__enlace::before {
 
 .asp-pred-cab__input:focus-visible,
 .asp-pred-cab__select:focus-visible {
-  outline: var(--focus-w) solid var(--c-focus-ring);
+  outline: var(--focus-ring-w) solid var(--c-focus-ring);
   outline-offset: 0;
   border-color: var(--c-accent);
   position: relative;
@@ -216,7 +216,7 @@ ol.asp-renglones .asp-renglon__enlace::before {
 }
 
 .asp-pred-cab__boton:focus-visible {
-  outline-offset: var(--focus-offset);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* Select con flecha propia: el nativo de iOS es una píldora gris */
@@ -240,8 +240,8 @@ ol.asp-renglones .asp-renglon__enlace::before {
   right: var(--sp-4);
   width: var(--pred-chevron);
   height: var(--pred-chevron);
-  border-right: var(--focus-w) solid var(--c-accent);
-  border-bottom: var(--focus-w) solid var(--c-accent);
+  border-right: var(--focus-ring-w) solid var(--c-accent);
+  border-bottom: var(--focus-ring-w) solid var(--c-accent);
   transform: translateY(-70%) rotate(45deg);
   pointer-events: none;
 }
@@ -265,7 +265,7 @@ ol.asp-renglones .asp-renglon__enlace::before {
     grid-column: 1;
     grid-row: 1;
     border-right: var(--border-hairline) solid var(--c-border-control);
-    border-radius: var(--radius-3);
+    border-radius: var(--radius);
   }
 
   .asp-pred-cab__orador {
@@ -276,7 +276,7 @@ ol.asp-renglones .asp-renglon__enlace::before {
   .asp-pred-cab__boton {
     grid-column: 3;
     grid-row: 1;
-    border-radius: var(--radius-3);
+    border-radius: var(--radius);
   }
 }
 
@@ -323,7 +323,7 @@ ol.asp-renglones .asp-renglon__enlace::before {
 
 .asp-pred-res__principal {
   min-width: 0;
-  max-width: var(--w-column);
+  max-width: var(--w-lectura-ancha);
 }
 
 /* Chips de filtros activos */
@@ -355,7 +355,7 @@ ol.asp-renglones .asp-renglon__enlace::before {
   min-height: var(--control-h);
   padding-inline: var(--sp-3) var(--sp-2);
   border: var(--border-hairline) solid var(--c-border-strong);
-  border-radius: var(--radius-3);
+  border-radius: var(--radius);
   font-family: var(--font-ui);
   font-size: var(--fs-sm);
   line-height: var(--lh-ui);
@@ -400,8 +400,8 @@ ol.asp-renglones .asp-renglon__enlace::before {
   letter-spacing: var(--tracking-ui);
   color: var(--c-accent);
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: 0.3em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
 }
 
 .asp-pred-res__limpiar {
@@ -469,7 +469,7 @@ ol.asp-renglones .asp-renglon__enlace::before {
 
 .asp-pred-res__grupo-flyer {
   background: var(--c-flyer-band);
-  border-radius: var(--radius-4);
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
@@ -513,8 +513,8 @@ a.asp-pred-res__grupo-enlace:hover .asp-pred-res__grupo-titulo,
 a.asp-pred-res__grupo-enlace:focus-visible .asp-pred-res__grupo-titulo {
   color: var(--c-accent);
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
 }
 
 /* Una conferencia sola: en grande, sesiones numeradas */
@@ -633,7 +633,7 @@ a.asp-pred-res__grupo-enlace:focus-visible .asp-pred-res__grupo-titulo {
 .asp-pred-res__persona-enlace:hover .asp-pred-res__persona-link,
 .asp-pred-res__persona-enlace:focus-visible .asp-pred-res__persona-link {
   text-decoration: underline;
-  text-underline-offset: 0.3em;
+  text-underline-offset: var(--underline-offset);
 }
 
 @media (min-width: 1024px) {
@@ -778,7 +778,7 @@ a.asp-pred-res__grupo-enlace:focus-visible .asp-pred-res__grupo-titulo {
   max-width: 100%;
   height: auto;
   max-height: var(--pred-ultima-flyer-h);
-  border-radius: var(--radius-4);
+  border-radius: var(--radius);
 }
 
 /* Un apaisado ocupa el ancho entero: así no queda como una tira. */
@@ -847,9 +847,9 @@ a.asp-pred-res__grupo-enlace:focus-visible .asp-pred-res__grupo-titulo {
   letter-spacing: var(--tracking-ui);
   color: var(--c-dark-fg);
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
+  text-decoration-thickness: var(--underline-thickness);
   text-decoration-color: var(--c-dark-border);
-  text-underline-offset: 0.3em;
+  text-underline-offset: var(--underline-offset);
   transition: text-decoration-color var(--dur) var(--ease);
 }
 
@@ -968,7 +968,8 @@ a.asp-pred-res__grupo-enlace:focus-visible .asp-pred-res__grupo-titulo {
   display: flex;
   gap: var(--sp-5);
   margin: 0;
-  padding: 0 var(--desvanecido-fila) 0 var(--w-gutter);
+  /* El padding vertical deja entero el anillo de foco que recorta el overflow */
+  padding: var(--focus-ring-w) var(--desvanecido-fila) var(--focus-ring-w) var(--w-gutter);
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -1008,7 +1009,7 @@ a.asp-pred-res__grupo-enlace:focus-visible .asp-pred-res__grupo-titulo {
 }
 
 .asp-pind__anio-enlace:focus-visible {
-  outline-offset: calc(-1 * var(--focus-w));
+  outline-offset: calc(-1 * var(--focus-ring-w));
 }
 
 /* --- Grupos por año ----------------------------------------------------- */
@@ -1070,7 +1071,7 @@ a.asp-pred-res__grupo-enlace:focus-visible .asp-pred-res__grupo-titulo {
   width: 100%;
   aspect-ratio: var(--ratio-flyer-indice);
   background: var(--c-flyer-band);
-  border-radius: var(--radius-4);
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
@@ -1121,8 +1122,8 @@ a.asp-pred-res__grupo-enlace:focus-visible .asp-pred-res__grupo-titulo {
 .asp-pind__fila:focus-visible .asp-pind__titulo-conf {
   color: var(--c-accent);
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
 }
 
 .asp-pind__det[open] > .asp-pind__fila .asp-pind__titulo-conf {
@@ -1211,7 +1212,7 @@ a.asp-pred-res__grupo-enlace:focus-visible .asp-pred-res__grupo-titulo {
 
 .asp-pind__accion:hover {
   text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-underline-offset: var(--underline-offset);
 }
 
 .asp-pind__accion--sec {
@@ -1219,7 +1220,7 @@ a.asp-pred-res__grupo-enlace:focus-visible .asp-pred-res__grupo-titulo {
   color: var(--c-text-muted);
   text-decoration: underline;
   text-decoration-color: var(--c-border-strong);
-  text-underline-offset: 0.2em;
+  text-underline-offset: var(--underline-offset);
 }
 
 .asp-pind__accion--sec:hover {
@@ -1468,8 +1469,8 @@ a.asp-pred-res__grupo-enlace:focus-visible .asp-pred-res__grupo-titulo {
   line-height: var(--lh-heading);
   text-decoration-line: underline;
   text-decoration-color: transparent;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
   transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
 }
 
@@ -1520,8 +1521,8 @@ a.asp-pred-res__grupo-enlace:focus-visible .asp-pred-res__grupo-titulo {
   color: var(--c-text);
   text-decoration-line: underline;
   text-decoration-color: transparent;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
   transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
 }
 

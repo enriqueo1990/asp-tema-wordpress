@@ -13,7 +13,10 @@ demostrás que funcionan.
 1. Leé `CLAUDE.md` (reglas duras y convenciones) y `.impeccable.md` (dirección
    estética y principios). No se negocian.
 2. Leé `wp-content/themes/asp/assets/css/tokens.css` entero. Es la única fuente
-   de color, tipografía, espaciado, radios y sombras.
+   de color, tipografía, espaciado, radios y sombras, en tres capas:
+   primitivos, semánticos y de componente. Antes de crear un rótulo o un
+   botón, usá `.asp-label`, `.asp-tipo` y `.asp-btn` con sus variantes (están
+   todas en la guía viva, `/?asp-guia`, visible para administradores).
 3. Ubicá el archivo exacto: plantillas en la raíz del tema y `templates/`, piezas
    en `parts/`, lógica en `inc/`, estilos por área en `assets/css/`
    (`base`, `layout`, `components`, `inicio`, `ficha`, `predicaciones`,
@@ -60,7 +63,8 @@ que tus cambios ya están en vivo localmente.
    no haya desbordes, texto cortado ni solapamientos.
 3. Si tocaste una ficha de evento, probala también con un evento mínimo (solo
    título, fechas, ciudad; sin flyer ni oradores).
-4. `php tools/contraste.php` si tocaste color.
+4. `php tools/contraste.php` si tocaste color, y `php tools/lint-css.php`
+   siempre que toques CSS: tiene que terminar en 0.
 
 No uses el navegador integrado de la app (pide permiso a cada acción).
 

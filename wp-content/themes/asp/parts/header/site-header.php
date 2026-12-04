@@ -39,10 +39,10 @@ $asp_boton_evento = asp_cabecera_evento();
 
 		<div class="asp-header__derecha">
 			<?php if ( $asp_boton_evento ) : ?>
-				<a class="asp-header__evento" href="<?php echo esc_url( get_permalink( $asp_boton_evento ) ); ?>"><?php esc_html_e( 'Próximo evento', 'asp' ); ?><span class="visually-hidden"><?php echo esc_html( ': ' . get_the_title( $asp_boton_evento ) ); ?></span></a>
+				<a class="asp-btn asp-btn--compacto asp-header__evento" href="<?php echo esc_url( get_permalink( $asp_boton_evento ) ); ?>"><?php esc_html_e( 'Próximo evento', 'asp' ); ?><span class="visually-hidden"><?php echo esc_html( ': ' . get_the_title( $asp_boton_evento ) ); ?></span></a>
 			<?php endif; ?>
 			<?php if ( $asp_donar ) : ?>
-				<a class="asp-header__donar" href="<?php echo esc_url( $asp_donar ); ?>"><?php esc_html_e( 'Donar', 'asp' ); ?></a>
+				<a class="asp-btn asp-btn--compacto asp-header__donar" href="<?php echo esc_url( $asp_donar ); ?>"><?php esc_html_e( 'Donar', 'asp' ); ?></a>
 			<?php endif; ?>
 			<button class="asp-header__toggle" type="button" aria-expanded="false" aria-controls="asp-nav" data-asp-toggle>
 				<span class="asp-header__toggle-abrir"><?php esc_html_e( 'Menú', 'asp' ); ?></span>

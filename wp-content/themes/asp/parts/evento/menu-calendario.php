@@ -25,7 +25,7 @@ $asp_en_banda = 'link' !== $asp_variante;
 	<?php if ( 'link' === $asp_variante ) : ?>
 		<summary><?php echo asp_ficha_icono( 'calendar-plus', 'ev-ico--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="ev-u"><?php esc_html_e( 'Guardar en el calendario', 'asp' ); ?></span></summary>
 	<?php else : ?>
-		<summary class="ev-btn ev-btn--<?php echo 'primario' === $asp_variante ? 'primary' : 'secondary'; ?>">
+		<summary class="asp-btn<?php echo 'primario' === $asp_variante ? '' : ' asp-btn--secundario'; ?>">
 			<?php echo asp_ficha_icono( 'calendar-plus', 'ev-ico--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php if ( 'primario' === $asp_variante ) : ?>
 				<?php esc_html_e( 'Guardar en el calendario', 'asp' ); ?>

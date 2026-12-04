@@ -130,8 +130,8 @@ a.asp-firma__nombre:hover {
 .asp-artp__enlace {
   color: var(--c-text);
   text-decoration: none;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: var(--artp-subrayado-offset);
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
 }
 
 /* Toda la pieza es el enlace del título. */
@@ -348,8 +348,8 @@ a.asp-firma__nombre:hover {
 
 .asp-artserie__titulo a:hover {
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: 0.15em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset-titulo);
 }
 
 .asp-artserie__meta {
@@ -421,7 +421,7 @@ a.asp-firma__nombre:hover {
 }
 
 .asp-artserie__enlace:focus-visible {
-  outline-offset: calc(-1 * var(--focus-offset));
+  outline-offset: calc(-1 * var(--focus-ring-offset));
 }
 
 .asp-artserie__num {
@@ -470,8 +470,8 @@ a.asp-firma__nombre:hover {
 .asp-artserie__enlace:hover .asp-artserie__parte-titulo,
 .asp-artserie__enlace:focus-visible .asp-artserie__parte-titulo {
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
 }
 
 .asp-artserie__min {
@@ -513,8 +513,8 @@ a.asp-firma__nombre:hover {
   color: var(--c-dark-fg);
   text-decoration: underline;
   text-decoration-color: var(--c-dark-border);
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
 }
 
 .asp-artserie__otras a:hover {
@@ -716,8 +716,8 @@ a.asp-firma__nombre:hover {
 .asp-idx__filtro:hover .asp-idx__filtro-nombre {
   color: var(--c-accent);
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: var(--artidx-subrayado-offset);
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset-holgado);
 }
 
 .asp-idx__filtro[aria-current="page"] .asp-idx__filtro-nombre {
@@ -725,13 +725,13 @@ a.asp-firma__nombre:hover {
   font-weight: var(--fw-medium);
   text-decoration: underline;
   text-decoration-color: var(--c-accent);
-  text-decoration-thickness: var(--artidx-subrayado);
-  text-underline-offset: var(--artidx-subrayado-offset);
+  text-decoration-thickness: var(--underline-thickness-activo);
+  text-underline-offset: var(--underline-offset-holgado);
 }
 
 .asp-idx__filtro:focus-visible {
-  outline: var(--focus-w) solid var(--c-focus-ring);
-  outline-offset: var(--focus-offset);
+  outline: var(--focus-ring-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* Tipografía y color: .asp-label .asp-label--acento (base.css) */
@@ -756,7 +756,7 @@ a.asp-firma__nombre:hover {
   margin-inline: calc(-1 * var(--w-gutter));
   padding-inline: var(--w-gutter) var(--desvanecido-fila);
   /* aire para que el anillo de foco no lo recorte el desplazamiento */
-  padding-block: calc(var(--focus-w) + var(--focus-offset));
+  padding-block: calc(var(--focus-ring-w) + var(--focus-ring-offset));
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
@@ -822,8 +822,8 @@ a.asp-firma__nombre:hover {
 }
 
 .asp-idx__resumen-autores:focus-visible {
-  outline: var(--focus-w) solid var(--c-focus-ring);
-  outline-offset: var(--focus-offset);
+  outline: var(--focus-ring-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .asp-idx__desplegable .asp-idx__lista-filtros {
@@ -906,21 +906,21 @@ a.asp-firma__nombre:hover {
 .asp-idx__paginacion a.page-numbers:hover {
   color: var(--c-accent);
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: var(--artidx-titulo-offset);
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
 }
 
 .asp-idx__paginacion .page-numbers.current {
   color: var(--c-text);
   text-decoration: underline;
   text-decoration-color: var(--c-accent);
-  text-decoration-thickness: var(--artidx-subrayado);
-  text-underline-offset: var(--artidx-subrayado-offset);
+  text-decoration-thickness: var(--underline-thickness-activo);
+  text-underline-offset: var(--underline-offset-holgado);
 }
 
 .asp-idx__paginacion a.page-numbers:focus-visible {
-  outline: var(--focus-w) solid var(--c-focus-ring);
-  outline-offset: var(--focus-offset);
+  outline: var(--focus-ring-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* --- La fila (también en la ficha) -------------------------------------- */
@@ -989,8 +989,8 @@ a.asp-firma__nombre:hover {
   color: var(--c-text);
   text-decoration: underline;
   text-decoration-color: var(--c-accent);
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: var(--artidx-titulo-offset);
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
 }
 
 /* Foco: el enlace del título cubre la fila, así que el anillo va en la fila. */
@@ -998,13 +998,13 @@ a.asp-firma__nombre:hover {
   outline: none;
   text-decoration: underline;
   text-decoration-color: var(--c-accent);
-  text-decoration-thickness: var(--artidx-subrayado);
-  text-underline-offset: var(--artidx-titulo-offset);
+  text-decoration-thickness: var(--underline-thickness-activo);
+  text-underline-offset: var(--underline-offset);
 }
 
 .asp-fila:has(.asp-fila__titulo a:focus-visible) {
-  outline: var(--focus-w) solid var(--c-focus-ring);
-  outline-offset: var(--focus-offset);
+  outline: var(--focus-ring-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .asp-fila__foto {
@@ -1014,7 +1014,7 @@ a.asp-firma__nombre:hover {
   height: auto;
   aspect-ratio: var(--ratio-fila);
   object-fit: cover;
-  border-radius: var(--radius-2);
+  border-radius: var(--radius);
 }
 
 .asp-fila__resumen {
@@ -1314,8 +1314,8 @@ a.asp-firma__nombre:hover {
 }
 
 .asp-arta__autor:has(.asp-arta__enlace:focus-visible) .asp-arta__enlace {
-  outline: var(--focus-w) solid var(--c-focus-ring);
-  outline-offset: var(--focus-offset);
+  outline: var(--focus-ring-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .asp-arta__cargo {
@@ -1353,8 +1353,8 @@ a.asp-firma__nombre:hover {
 @media (hover: hover) {
   .asp-arta__autor:hover .asp-arta__enlace {
     text-decoration: underline;
-    text-decoration-thickness: var(--arta-subrayado-grosor);
-    text-underline-offset: var(--arta-subrayado-offset);
+    text-decoration-thickness: var(--underline-thickness);
+    text-underline-offset: var(--underline-offset);
   }
 
   .asp-arta__autor:hover .asp-arta__flecha {
@@ -1425,8 +1425,8 @@ a.asp-firma__nombre:hover {
 @media (hover: hover) {
   .asp-artpu__enlace:hover .asp-artpu__titulo {
     text-decoration: underline;
-    text-decoration-thickness: var(--arta-subrayado-grosor);
-    text-underline-offset: var(--arta-subrayado-offset);
+    text-decoration-thickness: var(--underline-thickness);
+    text-underline-offset: var(--underline-offset);
   }
 
   .asp-artpu__enlace:hover .asp-artpu__flecha {
@@ -1601,8 +1601,8 @@ a.asp-firma__nombre:hover {
 
 .asp-ficha-art__ruta-lista a:hover {
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: 0.3em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
 }
 
 .asp-ficha-art__titulo {
@@ -1664,7 +1664,7 @@ a.asp-firma__nombre:hover {
 }
 
 .asp-ficha-art .asp-ficha-art__prosa > * + * {
-  margin-top: 1em;
+  margin-top: var(--flow-prosa);
 }
 
 /* Primer nivel (sección) y segundo (subsección): el filtro de la ficha
@@ -1734,7 +1734,7 @@ a.asp-firma__nombre:hover {
 }
 
 .asp-ficha-art .asp-ficha-art__prosa blockquote > * + * {
-  margin-top: 1em;
+  margin-top: var(--flow-prosa);
 }
 
 .asp-ficha-art .asp-ficha-art__prosa :is(ul, ol):not(.asp-lista-num) li + li {
@@ -1871,8 +1871,8 @@ a.asp-firma__nombre:hover {
 .asp-ficha-art-indice__lista .asp-ficha-art-indice__sub a:hover {
   color: var(--c-accent);
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
 }
 
 /* --- Compartir --------------------------------------------------------- */
@@ -1887,12 +1887,9 @@ a.asp-firma__nombre:hover {
   border-top: var(--border-hairline) solid var(--c-border);
 }
 
+/* Tipografía y color: .asp-tipo (base.css) */
 .asp-ficha-art-compartir__rotulo {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--fs-md);
-  font-style: italic;
-  color: var(--c-text-muted);
 }
 
 .asp-ficha-art-compartir__acciones {
@@ -1901,41 +1898,10 @@ a.asp-firma__nombre:hover {
   gap: var(--sp-3);
 }
 
+/* Botones: .asp-btn (Compartir, el nativo) y .asp-btn--secundario (WhatsApp,
+   Copiar enlace). En la fila los tres van al tamaño del secundario. */
 .asp-ficha-art-compartir__boton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--control-h);
-  padding-inline: var(--control-px);
-  border: var(--border-hairline) solid var(--c-border-strong);
-  border-radius: var(--radius-3);
-  background: var(--c-bg);
-  font-family: var(--font-ui);
   font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--c-accent);
-  text-decoration: none;
-  cursor: pointer;
-  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), color var(--dur) var(--ease);
-}
-
-.asp-ficha-art-compartir__boton:hover {
-  border-color: var(--c-accent);
-  color: var(--c-accent);
-}
-
-.asp-ficha-art-compartir__boton--nativo {
-  border-color: var(--c-accent);
-  background: var(--c-accent);
-  color: var(--c-accent-ink);
-}
-
-.asp-ficha-art-compartir__boton--nativo:hover {
-  border-color: var(--c-text);
-  background: var(--c-text);
-  color: var(--c-accent-ink);
 }
 
 .asp-ficha-art-compartir__boton[hidden] {
@@ -1985,8 +1951,8 @@ a.asp-firma__nombre:hover {
 
 .asp-ficha-art-serie__titulo a:hover {
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
 }
 
 .asp-ficha-art-serie__lista {
@@ -2050,8 +2016,8 @@ a.asp-firma__nombre:hover {
 
 .asp-ficha-art-serie .asp-ficha-art-serie__parte a:hover .asp-ficha-art-serie__parte-titulo {
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
 }
 
 .asp-ficha-art-serie .is-actual .asp-ficha-art-serie__num {
@@ -2127,8 +2093,8 @@ a.asp-firma__nombre:hover {
 .asp-ficha-art-autor__nombre a:hover {
   color: var(--c-accent);
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
 }
 
 .asp-ficha-art-autor__cargo {

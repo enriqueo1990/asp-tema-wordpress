@@ -19,7 +19,7 @@ $asp_lugar = implode( ', ', array_filter( [ asp_evento_ciudad( $asp_id ), asp_ev
 ?>
 <article class="asp-destacado<?php echo $asp_flyer ? '' : ' asp-destacado--sin-flyer'; ?>">
 	<div class="asp-container">
-		<h2 class="asp-destacado__antetitulo" id="<?php echo esc_attr( (string) ( $args['antetitulo_id'] ?? 'proximo-evento' ) ); ?>"><?php esc_html_e( 'Próximo evento', 'asp' ); ?></h2>
+		<h2 class="asp-label asp-destacado__antetitulo" id="<?php echo esc_attr( (string) ( $args['antetitulo_id'] ?? 'proximo-evento' ) ); ?>"><?php esc_html_e( 'Próximo evento', 'asp' ); ?></h2>
 	</div>
 	<div class="asp-container asp-destacado__inner">
 		<?php if ( $asp_flyer ) : ?>
@@ -30,7 +30,7 @@ $asp_lugar = implode( ', ', array_filter( [ asp_evento_ciudad( $asp_id ), asp_ev
 		<?php endif; ?>
 		<div class="asp-destacado__cuerpo">
 			<?php if ( $asp_inic ) : ?>
-				<span class="asp-destacado__rotulo"><?php echo esc_html( get_the_title( $asp_inic ) ); ?></span>
+				<span class="asp-label asp-label--oscuro"><?php echo esc_html( get_the_title( $asp_inic ) ); ?></span>
 			<?php endif; ?>
 			<h3 class="asp-destacado__titulo"><a href="<?php echo esc_url( $asp_url ); ?>"><?php echo esc_html( get_the_title( $asp_id ) ); ?></a></h3>
 			<?php get_template_part( 'parts/evento/fecha', null, [ 'post_id' => $asp_id ] ); ?>

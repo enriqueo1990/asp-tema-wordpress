@@ -17,7 +17,7 @@ if ( empty( $asp_c['url'] ) ) {
 }
 ?>
 <details class="ev-menu ev-menu--up" data-asp-menu>
-	<summary class="ev-btn ev-btn--secondary"><?php echo asp_ficha_icono( 'share', 'ev-ico--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Compartir', 'asp' ); ?></summary>
+	<summary class="asp-btn asp-btn--secundario"><?php echo asp_ficha_icono( 'share', 'ev-ico--sm' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Compartir', 'asp' ); ?></summary>
 	<div class="ev-menu__list">
 		<a href="<?php echo esc_url( $asp_c['whatsapp'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'WhatsApp', 'asp' ); ?><?php echo asp_aviso_pestana(); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 		<a href="<?php echo esc_url( $asp_c['facebook'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Facebook', 'asp' ); ?><?php echo asp_aviso_pestana(); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>

@@ -44,7 +44,7 @@ $asp_ciudad = asp_evento_ciudad( $asp_id );
 	<span class="asp-evento-tile__cuerpo">
 		<?php /* El título es el tema ("Amós", "Efesios"): sin la iniciativa no se sabe qué fue. */ ?>
 		<?php if ( $asp_inic ) : ?>
-			<span class="asp-evento-tile__iniciativa"><?php echo esc_html( get_the_title( $asp_inic ) ); ?></span>
+			<span class="asp-label asp-evento-tile__iniciativa"><?php echo esc_html( get_the_title( $asp_inic ) ); ?></span>
 		<?php endif; ?>
 		<span class="asp-evento-tile__titulo"><?php echo esc_html( get_the_title( $asp_id ) ); ?></span>
 		<?php /* Fecha y ciudad en renglones separados: en dos columnas de 390 px la línea unida cortaba en el punto medio. */ ?>

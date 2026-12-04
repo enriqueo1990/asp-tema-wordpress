@@ -21,8 +21,8 @@
 
 .ev .ev-u {
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: var(--sp-1);
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
 }
 
 /* Contenedor común, alineado con la cabecera del sitio */
@@ -97,29 +97,10 @@
   text-wrap: balance;
 }
 
-/* Iniciativa arriba del h1: el mismo rótulo en itálica que nombra el tipo
-   en la agenda del inicio, en violeta (rótulo de categoría) y enlazado */
+/* Iniciativa arriba del h1: .asp-tipo (base.css), el mismo rótulo en
+   itálica que nombra el tipo en la agenda del inicio, enlazado. */
 .ev-tipo {
   margin: 0 0 var(--sp-1); /* el padding del enlace completa el aire */
-  font-family: var(--font-display);
-  font-size: var(--fs-md);
-  font-style: italic;
-  line-height: var(--lh-heading);
-}
-
-.ev-tipo a {
-  /* Subrayado fijo: en el teléfono no hay hover que avise que es un enlace.
-     El padding lleva el área táctil a más de 24 px de alto. */
-  display: inline-block;
-  padding-block: var(--sp-1);
-  color: var(--c-accent-alt);
-  text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: var(--sp-1);
-}
-
-.ev-tipo a:hover {
-  color: var(--c-text);
 }
 
 /* 3. Datos clave: la única caja de la página */
@@ -131,7 +112,7 @@
   margin: var(--sp-5) auto 0;
   padding: var(--sp-5) var(--sp-5);
   background: var(--c-surface);
-  border-radius: var(--ev-radius);
+  border-radius: var(--radius-ficha);
 }
 
 .ev-fact {
@@ -188,9 +169,9 @@
   display: inline-block;
   width: auto;
   height: var(--ev-bandera-h);
-  margin-left: 0.35em;
-  vertical-align: -0.08em;
-  border-radius: var(--radius-2);
+  margin-left: var(--ev-bandera-sep);
+  vertical-align: var(--ev-bandera-alinear);
+  border-radius: var(--radius);
   box-shadow: 0 0 0 1px var(--ev-bandera-borde);
 }
 
@@ -253,7 +234,7 @@
   width: var(--ev-orador-foto);
   height: var(--ev-orador-foto);
   object-fit: cover;
-  border-radius: var(--ev-radius);
+  border-radius: var(--radius-ficha);
 }
 
 /* Sin foto, las iniciales (asp_persona_foto) en el mismo cuadrado */
@@ -307,7 +288,7 @@
   max-height: 85vh;
   padding: var(--sp-6) var(--sp-5);
   border: 0;
-  border-radius: var(--ev-radius);
+  border-radius: var(--radius-ficha);
   background: var(--c-bg);
   color: var(--c-text);
   box-shadow: var(--ev-menu-sombra);
@@ -340,7 +321,7 @@
   height: var(--control-h);
   padding: 0;
   border: 0;
-  border-radius: var(--ev-radius);
+  border-radius: var(--radius-ficha);
   background: none;
   font-family: var(--font-ui);
   font-size: var(--fs-xl);
@@ -383,8 +364,8 @@
 .ev-desc a,
 .ev-desc a:hover {
   text-decoration: underline;
-  text-decoration-thickness: var(--border-hairline);
-  text-underline-offset: var(--sp-1);
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
 }
 
 /* Programa y predicaciones, con sus piezas de siempre */
@@ -458,7 +439,7 @@
 
 /* El principal (Inscribirse, o el calendario si es «Reservá la fecha") a
    todo el ancho; un secundario solo, también. */
-.ev-cta__actions > .ev-btn--primary,
+.ev-cta__actions > .asp-btn,
 .ev-cta__actions > .ev-menu--primario,
 .ev-cta__actions > :only-child,
 .ev-cta__actions > .ev-menu--primario + .ev-menu:last-child {
@@ -469,45 +450,17 @@
   margin-top: var(--sp-2);
 }
 
-.ev-btn {
+/* Botones: .asp-btn y .asp-btn--secundario (components.css), los mismos
+   del resto del sitio. Acá solo lo propio de la ficha: llenan su celda de
+   la grilla, llevan las esquinas de 6 px del handoff (--radius-ficha) y los
+   secundarios, de a dos en 390 px, ceden padding para que entre el texto. */
+.ev .asp-btn {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--sp-2);
-  font-family: var(--font-ui);
-  font-weight: var(--fw-semibold);
-  border-radius: var(--ev-radius);
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  border-radius: var(--radius-ficha);
 }
 
-.ev-btn--primary {
-  height: var(--ev-btn-h);
-  padding-inline: var(--sp-4);
-  background: var(--c-accent);
-  font-size: var(--ev-link);
-  letter-spacing: var(--ev-btn-tracking);
-  text-transform: uppercase;
-  color: var(--c-accent-ink);
-}
-
-.ev-btn--primary:hover {
-  background: var(--c-dark-bg);
-  color: var(--c-accent-ink);
-}
-
-.ev-btn--secondary {
-  height: var(--ev-btn-h-sec);
-  padding: 0 var(--sp-2);
-  border: var(--border-hairline) solid var(--ev-btn-borde);
-  background: var(--c-bg);
-  font-size: var(--fs-sm);
-  color: var(--c-accent);
-}
-
-.ev-btn--secondary:hover {
-  border-color: var(--c-accent);
+.ev-cta__actions .asp-btn--secundario {
+  padding-inline: var(--sp-2);
 }
 
 .ev-only-d {
@@ -538,7 +491,7 @@
   min-width: var(--ev-menu-w);
   padding: var(--sp-2) 0;
   background: var(--c-bg);
-  border-radius: var(--ev-radius);
+  border-radius: var(--radius-ficha);
   box-shadow: var(--ev-menu-sombra);
   font-family: var(--font-ui);
   font-size: var(--ev-link);
@@ -579,13 +532,13 @@
   display: none;
 }
 
-.ev-btn:focus-visible,
-.ev-menu > summary:focus-visible,
+/* Los botones (.asp-btn) quedan con el foco común de base.css */
+.ev-menu > summary:not(.asp-btn):focus-visible,
 .ev-dialogo__cerrar:focus-visible,
-.ev a:focus-visible,
+.ev a:not(.asp-btn):focus-visible,
 .ev-menu__list button:focus-visible {
-  outline: 2px solid var(--c-focus-ring);
-  outline-offset: var(--sp-1);
+  outline: var(--focus-ring-w) solid var(--c-focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* ---------------------------------------------------------------------
@@ -749,20 +702,26 @@
   }
 
   /* Orden en escritorio: Compartir, calendario y, al final, el principal */
-  .ev-cta__actions > .ev-btn--primary,
+  .ev-cta__actions > .asp-btn,
   .ev-cta__actions > .ev-menu--primario {
     order: 3;
   }
 
-  /* Ancho mínimo, no fijo: «Guardar en el calendario» no entra en 260 px
-     y se partía en dos renglones */
-  .ev-cta__actions > .ev-btn--primary,
-  .ev-menu--primario > .ev-btn--primary,
-  .ev-inscripcion > .ev-btn--primary {
-    min-width: var(--ev-btn-primario-w);
+  /* En escritorio los botones de la ficha crecen: más alto, más padding y
+     un solo renglón. */
+  .ev-cta__actions .asp-btn,
+  .ev-inscripcion > .asp-btn {
     height: var(--ev-btn-h-desktop);
     padding-inline: var(--ev-btn-pad-desktop);
     white-space: nowrap;
+  }
+
+  /* Ancho mínimo del principal, no fijo: «Guardar en el calendario» no
+     entra en 260 px y se partía en dos renglones */
+  .ev-cta__actions > .asp-btn,
+  .ev-menu--primario > .asp-btn,
+  .ev-inscripcion > .asp-btn {
+    min-width: var(--ev-btn-primario-w);
   }
 
   .ev-inscripcion {
@@ -779,12 +738,6 @@
 
   .ev-cta__actions > .ev-menu:last-child {
     order: 1;
-  }
-
-  .ev-btn--secondary {
-    height: var(--ev-btn-h-desktop);
-    padding: 0 var(--ev-btn-pad-desktop);
-    font-size: var(--ev-link);
   }
 
   .ev-only-m {
@@ -807,7 +760,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ev-btn,
   .ev-allies a {
     transition: none;
   }

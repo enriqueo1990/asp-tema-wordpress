@@ -1,18 +1,33 @@
 /* =========================================================================
    Ante Su Palabra — design tokens
    Único archivo con valores literales. Ningún color, tamaño de fuente ni
-   espaciado se escribe fuera de acá.
+   espaciado se escribe fuera de acá (tools/lint-css.php lo verifica).
 
    Dirección editorial (revisada el 3-12-2026):
    Newsreader para display, cuerpo y numerales; Archivo para rótulos e
    interfaz. Fondo blanco, texto casi negro, azul para acciones y enlaces,
    violeta para rótulos. Filetes y aire en vez de cajas; la ficha del
-   evento es la única pieza con esquinas (--ev-radius).
+   evento es la única pieza con esquinas marcadas (--radius-ficha).
+
+   Tres capas, en este orden (4-12-2026):
+   1. Primitivos: escalas y paleta. Valores crudos.
+   2. Semánticos: roles (texto, foco, subrayado, columna de lectura…).
+      Apuntan a primitivos cuando pueden.
+   3. De componente: medidas propias de una pieza, agrupadas por pieza.
+      Apuntan a semánticos o primitivos cuando el valor coincide por
+      sentido, no por casualidad.
+   Los --c-* llevan siempre el hex o el rgba literal, también los de rol:
+   tools/contraste.php los lee con una expresión regular y no resuelve var().
    ========================================================================= */
 
+
+/* =========================================================================
+   1. Primitivos. Escalas y paleta: valores crudos, sin rol.
+   ========================================================================= */
 :root {
 
-  /* --- Escala de espaciado (base 4) --------------------------------- */
+  /* --- Espaciado (base 4) ------------------------------------------- */
+  --sp-05: 0.125rem;   /* 2 px: separaciones internas de un renglón (orador bajo el título, flecha al pasar) */
   --sp-1:  0.25rem;
   --sp-2:  0.5rem;
   --sp-3:  0.75rem;
@@ -20,12 +35,11 @@
   --sp-5:  1.5rem;
   --sp-6:  2rem;
   --sp-7:  3rem;
-  --sp-home: clamp(3rem, 3vw + 2rem, 5rem);   /* aire entre bloques del inicio: uno solo para todos */
   --sp-8:  4rem;
   --sp-9:  6rem;
   --sp-10: 8rem;
 
-  /* --- Escala tipográfica (fluida) ---------------------------------- */
+  /* --- Tamaños de letra (fluidos) ----------------------------------- */
   --fs-xs:   0.75rem;
   --fs-label: 0.8125rem;   /* rótulos en mayúscula: a 12 px con tracking quedaban al límite */
   --fs-sm:   0.875rem;
@@ -40,8 +54,100 @@
   --fs-3xl:  clamp(2rem,      1.33vw + 1.675rem, 2.875rem); /* 32 → 46 */
   --fs-4xl:  clamp(2.375rem,  1.71vw + 1.96rem, 3.5rem);    /* 38 → 56 */
 
-  /* Roles: cada pieza apunta a un rol, no a un tamaño. Un retoque de
-     jerarquía se hace acá, en una línea. */
+  /* --- Interlineado ------------------------------------------------- */
+  --lh-solid:   1;      /* numerales grandes y botones de una línea */
+  --lh-tight:   1.06;
+  --lh-heading: 1.12;
+  --lh-body:    1.6;
+  --lh-ui:      1.4;    /* rótulos y textos de interfaz en Archivo */
+
+  /* --- Familias, pesos y tracking ----------------------------------- */
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-body:    "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-ui:      "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-numeral: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold: 600;
+
+  --tracking-display: -0.015em;
+  --tracking-label:    0.14em;
+  --tracking-ui:       0.04em;   /* botones y enlaces de interfaz */
+
+  /* --- Radios -------------------------------------------------------- */
+  --radius: 2px;        /* el general: botones, chips, campos, flyer, tarjetas, fotos */
+  --radius-ficha: 6px;  /* la ficha del evento usa esquinas de 6 px (decisión del handoff del 2-10-2026) */
+  --radius-pill: 999px; /* badges, play, chips redondos */
+
+  /* --- Filetes -------------------------------------------------------- */
+  --border-hairline: 1px;
+  --trazo: 2px;         /* subrayados activos, marcas finas, filete de citas y avisos */
+
+  /* --- Página -------------------------------------------------------- */
+  --w-page:  1280px;
+  --w-prose: 68ch;
+  --w-gutter: var(--sp-5);
+  --w-gutter-desktop: var(--sp-7);
+  /* Breakpoints (referencia; se escriben a mano en los media queries):
+     sm 480px · md 768px · lg 1024px · xl 1280px */
+
+  /* --- Controles (mínimo táctil 44 px) ------------------------------ */
+  --control-h: 44px;
+  --control-px: var(--sp-5);
+  --control-h-min: 24px;   /* mínimo AA (WCAG 2.5.8) para enlaces sueltos chicos */
+
+  /* --- Movimiento ---------------------------------------------------- */
+  --ease: cubic-bezier(0.2, 0, 0.13, 1);
+  --dur: 180ms;
+
+  /* --- Paleta -------------------------------------------------------- */
+  /* Blanco, azul y violeta. El fondo no tiñe: el color lo ponen la
+     fotografía, el azul de los enlaces y el violeta de los rótulos.
+     Todos los pares están verificados AA; ver tools/contraste.php. */
+  --c-bg:         #FFFFFF;
+  --c-surface:    #F5F6FA;
+  --c-surface-2:  #EAEDF5;
+  --c-text:       #14161C;
+  --c-text-muted: #545A68;   /* 7,2:1 sobre bg */
+  --c-text-faint: #646A78;   /* 5,6:1 sobre bg */
+  --c-accent:     #1E3A6E;   /* azul · enlaces, botones y estado abierto */
+  --c-accent-ink: #FFFFFF;
+  /* Violeta: rótulos de categoría y serie (.asp-chip) sobre fondos
+     claros. Desde el 3-12-2026 va en todos los rótulos a la vez, no en uno
+     solo, para que se lea como rol de marca. Nunca sobre la banda oscura. */
+  --c-accent-alt: #5B3E9E;
+  --c-border:        #E2E5EE;
+  --c-border-strong: #C2C7D6;
+  --c-border-control: #80879A;   /* borde de campos: 3:1 sobre bg y surface (WCAG 1.4.11) */
+
+  /* Azul muy oscuro, no negro: pie y bandas oscuras */
+  --c-dark-bg:    #12172A;
+  --c-dark-fg:    #FFFFFF;
+  --c-dark-muted: #AEB5C6;
+  --c-dark-rule:  rgba(255, 255, 255, 0.18);
+  --c-dark-surface: rgba(255, 255, 255, 0.08);   /* campos y huecos sobre el pie o la banda oscura */
+  --c-dark-border:  rgba(255, 255, 255, 0.32);
+  --c-dark-grad-medio: #172452;
+
+  /* Tarjetas de iniciativa sin foto: cuatro tonos de la misma familia, con
+     texto blanco encima. */
+  --c-tile-1: #1E3A6E;   /* azul */
+  --c-tile-2: #2A4A85;   /* azul medio */
+  --c-tile-3: #2F3D86;   /* índigo */
+  --c-tile-4: #12172A;   /* azul noche */
+  --c-tile-ink: #FFFFFF;
+}
+
+
+/* =========================================================================
+   2. Semánticos. Roles: qué es cada valor, no cuánto mide.
+   ========================================================================= */
+:root {
+
+  /* --- Roles tipográficos ------------------------------------------- */
+  /* Cada pieza apunta a un rol, no a un tamaño. Un retoque de jerarquía
+     se hace acá, en una línea. */
   --titulo-hero:     var(--fs-3xl);   /* evento en el hero del inicio */
   --titulo-lema:     var(--fs-4xl);   /* hero sin evento: el único 4xl del sitio */
   --titulo-pagina:   var(--fs-3xl);   /* h1 de páginas, archivos y fichas */
@@ -50,72 +156,111 @@
   --titulo-tarjeta:  var(--fs-lg);    /* título dentro de una tarjeta o fila */
   --texto-destacado: var(--fs-lg);    /* bajada, primer párrafo, cita */
 
-  --lh-solid:   1;      /* numerales grandes y botones de una línea */
-  --lh-tight:   1.06;
-  --lh-heading: 1.12;
-  --lh-body:    1.6;
-  --lh-ui:      1.4;    /* rótulos y textos de interfaz en Archivo */
+  /* --- Columna de lectura -------------------------------------------- */
+  /* No hay un solo ancho (medido el 4-12-2026 a 1280 px): el artículo lee
+     a 608 px, Nosotros y las páginas a 720 y la descripción del evento a
+     820 (--ev-desc-ancho). Unificarlas movía 112 y 212 px. Cada una tiene
+     su letra: 20, 19-24 y 22 px. */
+  --w-lectura: 38rem;              /* artículo: ~66ch a 19-20 px */
+  --w-lectura-ancha: 720px;        /* .asp-column: Nosotros, páginas, archivo, búsqueda, 404 */
+  --fs-lectura: clamp(1.125rem, 0.3vw + 1.05rem, 1.25rem);   /* cuerpo del artículo: 18 → 20 px */
+  --lh-lectura: 1.65;
+  --flow-prosa: 1em;               /* aire entre párrafos: un renglón de la letra del cuerpo */
+  --sangria-lista: 1.2em;          /* listas de la prosa */
+  --sangria-lista-num: 1.75em;     /* lista numerada con el numeral colgante */
+  --border-cita: var(--trazo);     /* filete izquierdo de citas */
 
-  /* --- Tipografía --------------------------------------------------- */
-  --font-display: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
-  --font-body:    "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
-  --font-ui:      "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-numeral: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  /* --- Aire entre bloques -------------------------------------------- */
+  --sp-home: clamp(3rem, 3vw + 2rem, 5rem);   /* aire entre bloques del inicio: uno solo para todos */
 
-  --tracking-display: -0.015em;
-  --tracking-label:    0.14em;
-  --tracking-ui:       0.04em;   /* botones y enlaces de interfaz */
+  /* --- Subrayado de enlaces ------------------------------------------ */
+  /* Tres despegues, por forma del texto (4-12-2026; antes había siete
+     valores sueltos entre 0.12em y 0.5em). */
+  --underline-offset: 0.2em;           /* enlaces de texto e interfaz */
+  --underline-offset-titulo: 0.12em;   /* títulos en serif: el subrayado no se aleja del renglón */
+  --underline-offset-holgado: 0.4em;   /* rótulos en mayúscula y marcas activas de 2 px: sin descendentes, se despega más */
+  --underline-thickness: var(--border-hairline);
+  --underline-thickness-activo: var(--trazo);   /* filtro o página actual */
 
-  --fw-regular: 400;
-  --fw-medium:  500;
-  --fw-semibold: 600;
+  /* --- Foco ----------------------------------------------------------- */
+  --focus-ring-w: var(--trazo);
+  --focus-ring-offset: 3px;
+  --c-focus-ring: #1E3A6E;
+  --c-focus-ring-inverso: #FFFFFF;   /* foco sobre pie, bandas oscuras y fotos */
 
-  /* --- Anchos y contenedores ---------------------------------------- */
-  --w-prose: 68ch;
-  --w-page:  1280px;
-  --w-column: 720px;          /* columna de lectura de Nosotros */
-  --w-flyer-column: 420px;    /* banda del flyer en columna angosta */
-  --w-aside: 300px;           /* columna lateral del artículo */
-  --w-flyer-mini: 6.5rem;     /* miniatura del flyer en filas compactas (/iniciativas/) */
-  --w-flyer-mini-desktop: 9rem;
-  --h-portada-contacto: 18rem;          /* portada de Contacto: corta, el formulario tiene que asomar */
-  --h-portada-contacto-desktop: 26rem;
-  --w-gutter: var(--sp-5);
-  --w-gutter-desktop: var(--sp-7);
+  /* --- Botones -------------------------------------------------------- */
+  --c-btn-invertido-bg:   #FFFFFF;
+  --c-btn-invertido-fg:   #1E3A6E;
 
-  /* --- Radios, bordes ----------------------------------------------- */
-  --radius-2: 3px;
-  --radius-3: 2px;      /* botones, chips, flyer */
-  --radius-4: 2px;      /* tarjetas, banda del flyer, columna lateral */
-  --radius-pill: 999px; /* badges de estado */
-  --border-hairline: 1px;
+  /* --- Estados del evento --------------------------------------------- */
+  --c-state-reserva-fg:   #3A3F4B;
+  --c-state-realizado-fg: #545A68;
 
-  /* --- Breakpoints (referencia; usar en media queries a mano) -------- */
-  /* sm 480px · md 768px · lg 1024px · xl 1280px */
+  /* --- Dato faltante, solo para revisión interna y avisos del panel --- */
+  --c-todo-fg: #1E3A6E;
+  --c-todo-bg: #E6ECF7;
+  --border-marca: 3px;                /* filete del aviso de dato faltante */
 
-  /* --- Alturas de control (mínimo táctil 44px) ---------------------- */
-  --control-h: 44px;
-  --control-px: var(--sp-5);
+  /* --- Foto y velos --------------------------------------------------- */
+  /* Texto sobre fotografía documental: velo solo abajo, en degradado */
+  --c-photo-scrim: rgba(10, 12, 18, 0.55);
+  --c-photo-scrim-strong: rgba(10, 12, 18, 0.86);
+  --c-photo-scrim-none: rgba(10, 12, 18, 0);
+  /* Piso del velo donde hay texto: blanco sobre una foto blanca daría 5,6:1.
+     tools/contraste.php lo verifica compuesto sobre blanco puro. */
+  --c-photo-scrim-text: rgba(10, 12, 18, 0.62);
+  --c-photo-text:  #FFFFFF;
+  --c-photo-placeholder-b: #141821;
+  --c-photo-rule: rgba(255, 255, 255, 0.30);
 
-  /* --- Medidas de componentes --------------------------------------- */
-  --logo-h: 22px;
-  --logo-h-desktop: 28px;
+  /* Banda tonal sobre la que se apoya el flyer sin recortarse */
+  --c-flyer-band:     #EAEDF5;
+  --c-flyer-band-ink: #4F5564;
+
+  /* Placeholder rayado de foto de persona sin cargar */
+  --c-avatar-stripe-a: #EAEDF5;
+  --c-avatar-stripe-b: #FFFFFF;
+  --avatar-stripe: 5px;
+
+  /* --- Banda oscura ---------------------------------------------------- */
+  /* Degradado azul a azul, nunca violeta (anti-referencia). El tono más
+     claro no pasa del azul de marca: con --c-dark-muted encima da 5,4:1;
+     un azul más claro ya no llega a AA. */
+  --grad-dark: linear-gradient(135deg, var(--c-dark-bg) 0%, var(--c-dark-grad-medio) 55%, var(--c-accent) 100%);
+}
+
+
+/* =========================================================================
+   3. De componente. Medidas propias de cada pieza, agrupadas por pieza.
+   ========================================================================= */
+:root {
+
+  /* --- Cabecera y pie ------------------------------------------------- */
   --header-h: 64px;
   --header-h-desktop: 80px;
+  --logo-h: 22px;
+  --logo-h-desktop: 28px;
   --logo-h-footer: 30px;   /* a 18 px el logo casi no se leía */
+
+  /* --- Personas -------------------------------------------------------- */
+  --avatar-sm: 32px;                    /* firma de artículos (portada, filas, ficha) */
   --avatar-md: 48px;
   --avatar-lg: 96px;
-  --avatar-sm: 32px;                    /* firma de artículos (portada, filas, ficha) */
-  --w-numeral-sesion: 2.25rem;          /* columna del numeral 01, 02… en los renglones de sesión */
-  --w-miniatura-fila: 6rem;             /* miniatura de la fila de artículos, 390 */
-  --w-miniatura-fila-desktop: 12.5rem;
-  --ratio-fila: 4 / 3;
-  --ratio-portada: 3 / 2;               /* foto de portada de Artículos y de la ficha */
   --avatar-xl: 120px;                   /* Quiénes escriben, escritorio */
-  --w-col-cabeza: 14rem;                /* columna izquierda de Predicaciones/Artículos a 1024+: filtros, títulos de sección */
-  --focus-w: 2px;                       /* anillo de foco */
-  --focus-offset: 3px;
-  --desvanecido-fila: 2.5rem;           /* borde que se desvanece en filas con scroll horizontal */
+  --persona-foto-w: 260px;              /* retrato en la ficha de persona */
+
+  /* --- Íconos, separadores, flechas ---------------------------------- */
+  --icon-loc: 15px;
+  --icon-loc-lg: 17px;
+  --rule-short: 24px;
+  --sep-h: 14px;
+  --sep-h-hero: 12px;                   /* separador entre datos del hero con foto */
+  --play-d: 1.75rem;                    /* botón de play sobre la miniatura de una predicación */
+  --chevron: 0.5rem;                    /* flecha del año plegable, dibujada con bordes */
+  --chevron-trazo: 1.5px;
+  --chevron-ajuste: -0.15rem;           /* la flecha rotada baja medio trazo: la sube al centro del renglón */
+
+  /* --- Hero con foto ---------------------------------------------------- */
   --hero-min-h: 520px;
   --hero-min-h-desktop: 620px;
   /* Nosotros (2-10-2026): más alto para que la foto respire y el texto,
@@ -124,15 +269,45 @@
   --hero-nosotros-min-h-desktop: min(92svh, 56rem);
   --hero-nosotros-foco: 50% 30%;        /* la foto se recorta más abajo que arriba: las caras quedan altas */
   --hero-nosotros-texto-w: 56ch;        /* párrafo más ancho, menos renglones, el texto queda más abajo */
-  --icon-loc: 15px;
-  --icon-loc-lg: 17px;
-  --rule-short: 24px;
-  --sep-h: 14px;
+  --h-portada-contacto: 18rem;          /* portada de Contacto: corta, el formulario tiene que asomar */
+  --h-portada-contacto-desktop: 26rem;
+
+  /* --- Flyer y su banda -------------------------------------------------- */
+  /* Nunca 16:9. Un flyer 4:5 al 84% de la altura de una banda 1:1 de
+     390 px mide 262 px de ancho; en la banda 16:9 mediría 153 px. */
+  --band-ratio-mobile: 1 / 1;
+  --band-ratio-desktop: 4 / 3;
+  --band-flyer-h: 84%;
+  --band-flyer-h-desktop: 88%;
+  /* Grilla del archivo: la mayoría de los flyers históricos son banners
+     16:9 de Eventbrite o Facebook y los nuevos son 4:5; en 4:3 los dos
+     entran enteros sin que ninguno quede como una tira. */
+  --band-ratio-tile: 4 / 3;
+  --band-flyer-h-tile: 90%;
+  /* Ficha del evento: flyer sin banda, en su proporción. Un vertical
+     no pasa de este alto (achica el ancho, no se recorta). */
+  --flyer-natural-max-h: 80vh;
+  /* Cartel de /eventos/ sin flyer: la fecha en la forma de los flyers
+     de al lado, que casi todos vienen en 16:9. */
+  --poster-ratio-sin-flyer: 16 / 9;
+  --w-flyer-column: 420px;    /* banda del flyer en columna angosta */
+  --w-flyer-mini: 6.5rem;     /* miniatura del flyer en filas compactas (/iniciativas/) */
+  --w-flyer-mini-desktop: 9rem;
+
+  /* --- Archivo de eventos ---------------------------------------------- */
+  --archivo-col-fecha: 12rem;           /* fila ancha del archivo a 1024+: fecha · título · lugar · estado */
+  --archivo-col-lugar: 18rem;
+
+  /* --- Aliados ------------------------------------------------------------ */
   --aliado-franja-h: 2.25rem;         /* alto de cada logo de la franja de aliados */
   --aliado-franja-h-desktop: 2.75rem;
   --aliado-franja-proporcion: 3;      /* logo de referencia (3:1): los demás se ajustan a su superficie */
 
-  /* --- Inicio nuevo (templates/page-inicio.php, assets/css/inicio.css) - */
+  /* --- Buscador y testimonio ---------------------------------------------- */
+  --buscador-w: 36rem;
+  --testimonio-w: 44rem;              /* una voz, grande, sin caja */
+
+  /* --- Inicio (front-page.php, assets/css/inicio.css) -------------------- */
   --inicio-avatar: 56px;              /* quienes enseñan, en el hero */
   --inicio-orador-min: 10rem;         /* columna mínima de cada orador en el teléfono */
   --inicio-miniatura-w: 7.5rem;       /* miniatura de predicación en el inicio */
@@ -145,18 +320,17 @@
   --inicio-carril-movil: 85%;         /* cartel de la agenda en el teléfono: asoma el siguiente */
   --inicio-carril-tableta: 2;         /* carteles a la vista en tableta */
   --inicio-carril-escritorio: 3;      /* carteles a la vista en escritorio */
-  --border-marca: 3px;                /* filete del aviso de dato faltante */
 
-  /* --- Suscripción por mail (parts/suscripcion.php) ------------------- */
+  /* --- Suscripción por mail (parts/suscripcion.php) ---------------------- */
   --suscripcion-bajada-w: 52ch;
   --suscripcion-campo-min: 12rem;     /* nombre y email comparten fila con el botón desde tablet */
   --suscribite-w: 34rem;              /* columna de /suscribite/ */
   --suscribite-logo-h: 40px;
 
-  /* --- Ficha del evento (single-evento.php, assets/css/ficha.css) ------ */
+  /* --- Ficha del evento (single-evento.php, assets/css/ficha.css) -------- */
   /* Handoff de Claude Design (2-10-2026). Teléfono primero; escritorio
-     desde 1024 px (antes 900; unificado el 3-12-2026). Los colores salen de la paleta de abajo. */
-  --ev-radius: 6px;                    /* la ficha usa esquinas de 6 px (decisión del handoff) */
+     desde 1024 px (antes 900; unificado el 3-12-2026). Los colores salen
+     de la paleta. Esquinas: --radius-ficha. */
   /* 3-12-2026: la ficha pasa a la escala común; los datos dejan de
      competir con el título. */
   --ev-titulo: var(--titulo-pagina);
@@ -177,25 +351,23 @@
   --ev-bandera-h: 18px;
   --ev-bandera-h-desktop: 22px;
   --ev-bandera-borde: rgba(20, 22, 28, 0.12);
+  --ev-bandera-sep: 0.35em;            /* bandera pegada a la última palabra de «Ciudad, País» */
+  --ev-bandera-alinear: -0.08em;       /* la baja a la línea de base de la serif */
   --ev-orador-foto: 72px;
   --ev-orador-foto-desktop: 104px;
   --ev-orador-nombre: 1.25rem;         /* 20 px */
   --ev-orador-nombre-desktop: 1.5rem;  /* 24 px */
-  --ev-orador-cargo: 0.875rem;         /* 14 px */
+  --ev-orador-cargo: var(--fs-sm);     /* 14 px */
   --ev-orador-cargo-desktop: 0.9375rem;
   --ev-desc: 1.1875rem;                /* 19 px */
   --ev-desc-desktop: 1.375rem;         /* 22 px, el primer párrafo */
   --ev-desc-resto-desktop: 1.1875rem;  /* 19 px, los siguientes: medida de lectura */
-  --ev-desc-ancho: 820px;
+  --ev-desc-ancho: 820px;              /* no es --w-lectura: ver «Columna de lectura» */
   --ev-aliado-h: 56px;
   --ev-aliado-h-desktop: 72px;
-  --ev-estado: 0.75rem;                /* 12 px */
-  --ev-btn-h: 56px;
-  --ev-btn-h-sec: 48px;
-  --ev-btn-h-desktop: 60px;
+  --ev-estado: var(--fs-xs);           /* 12 px */
+  --ev-btn-h-desktop: 60px;           /* botones de la ficha en escritorio; en el teléfono, --control-h como todos */
   --ev-btn-primario-w: 260px;
-  --ev-btn-borde: rgba(30, 58, 110, 0.4);
-  --ev-btn-tracking: 0.08em;
   --ev-menu-sombra: 0 12px 32px rgba(18, 23, 42, 0.28);
   --ev-menu-w: 220px;
   --ev-dialogo-w: 36rem;               /* ventana de la bio del orador */
@@ -207,7 +379,7 @@
   --ev-orador-gap-desktop: 20px;
   --ev-btn-pad-desktop: 22px;
 
-  /* --- Logos (templates/logos.php, assets/css/logos.css) ------------- */
+  /* --- Logos (templates/logos.php, assets/css/logos.css) ----------------- */
   --logos-col-min: 15rem;             /* ancho mínimo de cada muestra en la grilla */
   --logos-muestra-h: 11rem;           /* alto de la muestra: el logo entra entero */
   --logos-muestra-h-desktop: 13rem;
@@ -215,113 +387,8 @@
   --logos-pieza-w: 78%;
   --logos-intro-w: 40rem;
 
-  /* --- Proporción de la banda del flyer ----------------------------- */
-  /* Nunca 16:9. Un flyer 4:5 al 84% de la altura de una banda 1:1 de
-     390 px mide 262 px de ancho; en la banda 16:9 mediría 153 px. */
-  --band-ratio-mobile: 1 / 1;
-  --band-ratio-desktop: 4 / 3;
-  --band-flyer-h: 84%;
-  --band-flyer-h-desktop: 88%;
-  /* Grilla del archivo: la mayoría de los flyers históricos son banners
-     16:9 de Eventbrite o Facebook y los nuevos son 4:5; en 4:3 los dos
-     entran enteros sin que ninguno quede como una tira. */
-  --band-ratio-tile: 4 / 3;
-  --band-flyer-h-tile: 90%;
-  /* Ficha del evento: flyer sin banda, en su proporción. Un vertical
-     no pasa de este alto (achica el ancho, no se recorta). */
-  --flyer-natural-max-h: 80vh;
-  /* Cartel de /eventos/ sin flyer: la fecha en la forma de los flyers
-     de al lado, que casi todos vienen en 16:9. */
-  --poster-ratio-sin-flyer: 16 / 9;
-
-  /* --- Transiciones ------------------------------------------------- */
-  --ease: cubic-bezier(0.2, 0, 0.13, 1);
-  --dur: 180ms;
-
-  /* --- Color -------------------------------------------------------- */
-  /* Blanco, azul y violeta. El fondo no tiñe: el color lo ponen la
-     fotografía, el azul de los enlaces y el violeta de los rótulos.
-     Todos los pares están verificados AA; ver tools/contraste.php. */
-  --c-bg:         #FFFFFF;
-  --c-surface:    #F5F6FA;
-  --c-surface-2:  #EAEDF5;
-  --c-text:       #14161C;
-  --c-text-muted: #545A68;   /* 7,2:1 sobre bg */
-  --c-text-faint: #646A78;   /* 5,6:1 sobre bg */
-  --c-accent:     #1E3A6E;   /* azul · enlaces, botones y estado abierto */
-  --c-accent-ink: #FFFFFF;
-  /* Violeta: rótulos de categoría y serie (.asp-chip) sobre fondos
-     claros. Desde el 3-12-2026 va en todos los rótulos a la vez, no en uno
-     solo, para que se lea como rol de marca. Nunca sobre la banda oscura. */
-  --c-accent-alt:      #5B3E9E;
-  --c-accent-alt-soft: #EFEAFA;
-  /* Tarjetas de iniciativa sin foto: cuatro tonos de la misma familia, con
-     texto blanco encima. */
-  --c-tile-1: #1E3A6E;   /* azul */
-  --c-tile-2: #2A4A85;   /* azul medio */
-  --c-tile-3: #2F3D86;   /* índigo */
-  --c-tile-4: #12172A;   /* azul noche */
-  --c-tile-ink: #FFFFFF;
-  --c-border:        #E2E5EE;
-  --c-border-strong: #C2C7D6;
-  --c-border-control: #80879A;   /* borde de campos: 3:1 sobre bg y surface (WCAG 1.4.11) */
-
-  --c-state-reserva-fg:   #3A3F4B;
-  --c-state-realizado-fg: #545A68;
-
-  /* Banda tonal sobre la que se apoya el flyer sin recortarse */
-  --c-flyer-band:     #EAEDF5;
-  --c-flyer-band-ink: #4F5564;
-
-  /* Dato faltante, solo para revisión interna y avisos del panel */
-  --c-todo-fg: #1E3A6E;
-  --c-todo-bg: #E6ECF7;
-
-  /* Texto sobre fotografía documental: velo solo abajo, en degradado */
-  --c-photo-scrim: rgba(10, 12, 18, 0.55);
-  --c-photo-scrim-strong: rgba(10, 12, 18, 0.86);
-  --c-photo-scrim-none: rgba(10, 12, 18, 0);
-  /* Piso del velo donde hay texto: blanco sobre una foto blanca daría 5,6:1.
-     tools/contraste.php lo verifica compuesto sobre blanco puro. */
-  --c-photo-scrim-text: rgba(10, 12, 18, 0.62);
-  --c-photo-text:  #FFFFFF;
-  --c-photo-placeholder-b: #141821;
-  --c-photo-rule: rgba(255, 255, 255, 0.30);
-
-  /* Bloque oscuro (pie): azul muy oscuro, no negro */
-  --c-dark-bg:    #12172A;
-  --c-dark-fg:    #FFFFFF;
-  --c-dark-muted: #AEB5C6;
-  --c-dark-rule:  rgba(255, 255, 255, 0.18);
-  --c-dark-surface: rgba(255, 255, 255, 0.08);   /* campos y huecos sobre el pie o la banda oscura */
-  --c-dark-border:  rgba(255, 255, 255, 0.32);
-  /* Degradado de la banda oscura: azul a azul, nunca violeta (anti-
-     referencia). El tono más claro no pasa del azul de marca: con
-     --c-dark-muted encima da 5,4:1; un azul más claro ya no llega a AA. */
-  --c-dark-grad-medio: #172452;
-  --grad-dark: linear-gradient(135deg, var(--c-dark-bg) 0%, var(--c-dark-grad-medio) 55%, var(--c-accent) 100%);
-
-  --c-btn-invertido-bg:   #FFFFFF;
-  --c-btn-invertido-fg:   #1E3A6E;
-
-  --c-focus-ring: #1E3A6E;
-  --c-focus-ring-inverso: #FFFFFF;   /* foco sobre pie, bandas oscuras y fotos */
-
-  /* Placeholder rayado de foto de persona sin cargar */
-  --c-avatar-stripe-a: #EAEDF5;
-  --c-avatar-stripe-b: #FFFFFF;
-  --avatar-stripe: 5px;
-}
-
-/* ------------------------------------------------------------------------
-   Predicaciones y Artículos (rediseño del 3-12-2026). Los armó un equipo
-   por sección; se agrupan por sección para encontrarlos.
-   --------------------------------------------------------------------- */
-:root {
-  --trazo: 2px;        /* subrayados y marcas finas activas */
-  --trazo-fino: 1px;
-
-  /* Cabecera, buscador y resultados */
+  /* --- Predicaciones (assets/css/predicaciones.css y components.css) ----- */
+  /* Rediseño del 3-12-2026. Cabecera, buscador y resultados */
   --pred-cab-orador-w: 13rem;          /* select de orador en la fila del buscador, 1024+ */
   --pred-chevron: 0.4375rem;           /* flecha del select dibujada con bordes */
   --pred-res-flyer-w: 3rem;            /* flyer junto al nombre del grupo, 390 (en 1024+, --w-flyer-mini) */
@@ -336,18 +403,35 @@
   --w-flyer-indice-desktop: 5rem;      /* ≈ 80 px: la fila queda en ~110 px */
   --ratio-flyer-indice: 1 / 1;         /* banda fija cuadrada: el flyer 4:5 o apaisado se contiene adentro */
   --indice-icono: 1rem;                /* indicador +/− y flecha */
-  --indice-trazo: var(--trazo);                 /* grosor del +/− y del subrayado del año */
+  --indice-trazo: var(--trazo);        /* grosor del +/− y del subrayado del año */
 
   /* Por orador */
   --pred-oradores-avatar: 40px;          /* foto del orador en el renglón */
   --pred-oradores-renglon-min-h: 3.5rem; /* 56 px: área táctil holgada con o sin foto */
 
+  /* Columna izquierda de Predicaciones/Artículos a 1024+: filtros, títulos de sección */
+  --w-col-cabeza: 14rem;
+  /* Borde que se desvanece en filas con scroll horizontal */
+  --desvanecido-fila: 2.5rem;
+  /* Renglón de sesión: columna del numeral 01, 02… */
+  --w-numeral-sesion: 2.25rem;
+
+  /* Fila de predicación (components.css: búsqueda, iniciativa, columna lateral) */
+  --pred-fila-col: 4.5rem;               /* columna del tipo, 390 */
+  --pred-fila-col-desktop: 5rem;
+  --pred-fila-col-fecha-desktop: 12rem;
+  --pred-fila-ajuste-renglon: 0.35em;    /* baja tipo y fecha (Archivo chico) a la línea del título en serif */
+  --pred-fila-miniatura: 7.5rem;         /* con imagen: miniatura del video */
+  --pred-fila-miniatura-desktop: 11rem;
+  --pred-fila-miniatura-aside: 6rem;     /* en la columna lateral, a cualquier ancho */
+
+  /* --- Artículos (assets/css/articulos.css y components.css) ------------ */
   /* Cabecera y portada */
   --artp-foco: 50% 40%;                /* encuadre: las fotos verticales pierden más abajo que arriba */
   --artp-resumen-lineas: 3;            /* tope del resumen en el teléfono */
   --artp-resumen-w: 46ch;
   --artp-bajada-w: 38ch;
-  --artp-subrayado-offset: 0.2em;
+  --ratio-portada: 3 / 2;              /* foto de portada de Artículos y de la ficha */
 
   /* La serie (banda oscura) */
   --artserie-bg: var(--c-dark-bg);                       /* alias de --c-serie-bg del concepto */
@@ -361,26 +445,28 @@
 
   /* Índice de artículos y fila */
   --artidx-fecha-w: 6.5rem;           /* margen de fecha de la fila en escritorio */
-  --artidx-subrayado: var(--trazo);            /* filtro activo */
-  --artidx-subrayado-offset: 0.35em;
-  --artidx-titulo-offset: 0.2em;      /* subrayado del título al pasar */
+  --w-miniatura-fila: 6rem;           /* miniatura de la fila de artículos, 390 */
+  --w-miniatura-fila-desktop: 12.5rem;
+  --ratio-fila: 4 / 3;
 
   /* Quiénes escriben y puerta a Predicaciones */
   --arta-retrato: var(--avatar-lg);          /* 96 px en el teléfono */
   --arta-col-min: 15rem;                      /* ancho mínimo de cada autor a 1024+ */
   --arta-texto-w: 30ch;                       /* cargo · iglesia, sin renglones larguísimos */
   --artpu-titulo-w: 22ch;                     /* la línea de la puerta, en col 1-8 */
-  --arta-subrayado-grosor: var(--trazo-fino);
-  --arta-subrayado-offset: 0.2em;
   --arta-flecha-corrimiento: 4px;
 
   /* Ficha del artículo */
-  --w-lectura: 38rem;                                         /* columna de lectura, ~66ch a 19-20 px */
-  --fs-lectura: clamp(1.125rem, 0.3vw + 1.05rem, 1.25rem);    /* cuerpo: 18 → 20 px */
-  --lh-lectura: 1.65;
+  --w-aside: 300px;                                           /* columna lateral */
   --w-foto-ficha: 64rem;                                      /* la foto es más ancha que el texto en escritorio */
-  --border-cita: var(--trazo);                                         /* filete izquierdo de citas */
   --w-numeral-serie: 2.5rem;                                  /* columna del numeral 01, 02… del sumario de la serie */
   --llamada-pad-b: 0.4em;                                     /* llamadas de nota [1] y «↩»: padding que lleva */
   --llamada-pad-i: 0.5em;                                     /* el área táctil a 24×24 sin mover el texto */
+
+  /* Piezas sueltas de artículo (components.css) */
+  --articulo-tarjeta-foto-w: 7.5rem;          /* tarjeta con foto a la izquierda */
+  --articulo-item-foto-w: 14rem;              /* item con imagen en columna ancha, 768+ */
+  --articulo-compacto-col: 13rem;             /* columna de fecha del artículo compacto, 768+ */
+  --serie-banda-num-w: 3.5rem;                /* numeral de cada parte de la serie */
+  --serie-banda-num-w-desktop: 5rem;
 }
