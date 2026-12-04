@@ -343,3 +343,24 @@
 		});
 	});
 })();
+
+/* ---- Contacto: prueba de persona. Al escribir o tocar el formulario se
+   copia la marca de tiempo en asp_humano; los bots que mandan el POST armado
+   no corren este script y el servidor los descarta (inc/contacto.php). ---- */
+(function () {
+	'use strict';
+
+	document.querySelectorAll('[data-asp-contacto]').forEach(function (form) {
+		var marca = form.querySelector('[name="asp_t"]');
+		var humano = form.querySelector('[name="asp_humano"]');
+		if (!marca || !humano) {
+			return;
+		}
+		var marcar = function () {
+			humano.value = marca.value;
+		};
+		['keydown', 'pointerdown', 'focusin'].forEach(function (evento) {
+			form.addEventListener(evento, marcar, { once: true });
+		});
+	});
+})();

@@ -59,9 +59,10 @@ while ( have_posts() ) :
 				<p class="asp-contacto__estado asp-contacto__estado--<?php echo esc_attr( $asp_estado['tipo'] ); ?>" role="status"><?php echo esc_html( $asp_estado['texto'] ); ?></p>
 			<?php endif; ?>
 
-			<form class="asp-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<form class="asp-form" data-asp-contacto method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="asp_contacto">
 				<input type="hidden" name="asp_t" value="<?php echo esc_attr( asp_contacto_marca() ); ?>">
+				<input type="hidden" name="asp_humano" value="">
 				<?php wp_nonce_field( 'asp_contacto', 'asp_contacto_nonce' ); ?>
 				<?php if ( $asp_motivo ) : ?>
 					<input type="hidden" name="motivo" value="<?php echo esc_attr( $asp_motivo ); ?>">

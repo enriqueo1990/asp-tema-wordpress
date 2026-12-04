@@ -18,6 +18,23 @@ const ASP_CONTACTO_LARGOS = [ 'nombre' => 100, 'email' => 254, 'mensaje' => 5000
 /** Envíos permitidos por IP en la ventana de tiempo. */
 const ASP_CONTACTO_LIMITE = 3;
 
+/** Envíos permitidos por IP en un día. */
+const ASP_CONTACTO_LIMITE_DIA = 6;
+
+/** Segundos mínimos entre que se abre el formulario y se envía. */
+const ASP_CONTACTO_SEGUNDOS = 5;
+
+/**
+ * Señales claras de spam en lo escrito. Son palabras que una consulta al
+ * ministerio no usa; ante la duda, el mensaje pasa.
+ */
+const ASP_CONTACTO_SPAM = [
+	'casino', 'bitcoin', 'crypto', 'cripto', 'forex', 'viagra', 'cialis',
+	'backlink', 'seo service', 'search engine optimization', 'guest post', 'link building',
+	'web traffic', 'website traffic', 'rank your', 'first page of google', 'outsourc',
+	'loan', 'porn', 'escort', 'onlyfans', 'betting', 'slot',
+];
+
 /**
  * Email destino: el de contacto del ministerio.
  *
@@ -79,6 +96,31 @@ function asp_contacto_clave_ip(): string {
 }
 
 /**
+ * ¿Lo escrito tiene señales claras de spam? Más de un enlace, un enlace o
+ * HTML en el nombre, letras cirílicas o asiáticas, o una palabra de la lista.
+ *
+ * @param string $nombre  Nombre.
+ * @param string $mensaje Mensaje.
+ * @return bool
+ */
+function asp_contacto_es_spam( string $nombre, string $mensaje ): bool {
+	$enlace = '#(?:https?://|www\.)\S+|\[url|<a\s#i';
+	if ( preg_match( $enlace, $nombre ) || preg_match_all( $enlace, $mensaje ) > 1 ) {
+		return true;
+	}
+	if ( preg_match( '/[\p{Cyrillic}\p{Han}\p{Hangul}\p{Hiragana}\p{Katakana}\p{Thai}]/u', $nombre . ' ' . $mensaje ) ) {
+		return true;
+	}
+	$texto = mb_strtolower( $nombre . ' ' . $mensaje );
+	foreach ( ASP_CONTACTO_SPAM as $palabra ) {
+		if ( preg_match( '/\b' . preg_quote( $palabra, '/' ) . '/u', $texto ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
  * Procesa el envío.
  *
  * @return void
@@ -111,11 +153,23 @@ function asp_contacto_enviar(): void {
 	}
 
 	/* Honeypot y marca de tiempo firmada: los bots llenan todo, en menos de
-	   tres segundos, o mandan una marca inventada. Se les dice "enviado". */
-	$segundos = asp_contacto_segundos( asp_contacto_campo( 'asp_t' ) );
-	if ( '' !== asp_contacto_campo( 'sitio_web' ) || $segundos < 3 ) {
+	   unos segundos, o mandan una marca inventada. Se les dice "enviado". */
+	$marca    = asp_contacto_campo( 'asp_t' );
+	$segundos = asp_contacto_segundos( $marca );
+	$fingir   = static function () use ( $volver ): void {
 		wp_safe_redirect( add_query_arg( 'enviado', '1', $volver ) );
 		exit;
+	};
+	if ( '' !== asp_contacto_campo( 'sitio_web' ) || $segundos < ASP_CONTACTO_SEGUNDOS ) {
+		$fingir();
+	}
+
+	/* Prueba de persona: app.js copia la marca en asp_humano cuando alguien
+	   escribe o toca el formulario. Los bots que mandan el POST armado no
+	   corren JavaScript. Sin JavaScript, el aviso ofrece el mail directo. */
+	$humano = asp_contacto_campo( 'asp_humano' );
+	if ( '' === $humano || ! hash_equals( $marca, $humano ) ) {
+		$fallar( 'navegador' );
 	}
 
 	$faltan = [];
@@ -132,9 +186,14 @@ function asp_contacto_enviar(): void {
 		$fallar( 'campos', $faltan );
 	}
 
-	$clave  = asp_contacto_clave_ip();
-	$envios = (int) get_transient( $clave );
-	if ( $envios >= ASP_CONTACTO_LIMITE ) {
+	if ( asp_contacto_es_spam( $nombre, $mensaje ) ) {
+		$fingir();
+	}
+
+	$clave      = asp_contacto_clave_ip();
+	$envios     = (int) get_transient( $clave );
+	$envios_dia = (int) get_transient( $clave . '_dia' );
+	if ( $envios >= ASP_CONTACTO_LIMITE || $envios_dia >= ASP_CONTACTO_LIMITE_DIA ) {
 		$fallar( 'limite' );
 	}
 
@@ -154,6 +213,7 @@ function asp_contacto_enviar(): void {
 		$fallar( 'envio' );
 	}
 	set_transient( $clave, $envios + 1, 10 * MINUTE_IN_SECONDS );
+	set_transient( $clave . '_dia', $envios_dia + 1, DAY_IN_SECONDS );
 	wp_safe_redirect( add_query_arg( 'enviado', '1', $volver ) );
 	exit;
 }
@@ -240,6 +300,8 @@ function asp_contacto_estado(): ?array {
 		'sesion' => __( 'La página estuvo abierta mucho tiempo y el envío no salió. Lo que escribiste sigue acá: tocá «Enviar mensaje» de nuevo.', 'asp' ),
 		/* translators: %s: mail del ministerio */
 		'limite' => sprintf( __( 'Ya recibimos varios mensajes desde esta conexión. Probá en unos minutos o escribinos a %s.', 'asp' ), asp_email() ),
+		/* translators: %s: mail del ministerio */
+		'navegador' => sprintf( __( 'El envío no salió: el formulario necesita JavaScript activado. Lo que escribiste sigue acá; también podés escribirnos a %s.', 'asp' ), asp_email() ),
 		/* translators: %s: mail del ministerio */
 		'envio'  => sprintf( __( 'No pudimos enviar el mensaje. Lo que escribiste sigue acá: probá de nuevo o escribinos a %s.', 'asp' ), asp_email() ),
 	];

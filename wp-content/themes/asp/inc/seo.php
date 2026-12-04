@@ -564,6 +564,45 @@ add_filter( 'pings_open', '__return_false', 20 );
 add_filter( 'feed_links_show_comments_feed', '__return_false' );
 
 /**
+ * Cierre a fondo, por si un bot llega igual: wp-comments-post.php rechaza
+ * todo comentario, la REST no publica las rutas de comentarios, XML-RPC
+ * queda apagado (además del 403 del servidor) y WordPress no manda los
+ * avisos de «Pendientes de moderación», que eran el spam que llegaba por mail.
+ */
+add_filter( 'preprocess_comment', 'asp_seo_rechazar_comentario', 0 );
+add_filter( 'xmlrpc_enabled', '__return_false' );
+add_filter( 'xmlrpc_methods', '__return_empty_array' );
+add_filter( 'pre_option_moderation_notify', '__return_zero' );
+add_filter( 'pre_option_comments_notify', '__return_zero' );
+
+/**
+ * Corta cualquier comentario antes de guardarlo.
+ *
+ * @param array<string,mixed> $comentario Datos del comentario.
+ * @return array<string,mixed>
+ */
+function asp_seo_rechazar_comentario( array $comentario ): array {
+	wp_die( esc_html__( 'Los comentarios están cerrados.', 'asp' ), '', [ 'response' => 403 ] );
+	return $comentario; // Nunca llega: wp_die corta.
+}
+
+/**
+ * Sin rutas de comentarios en la REST.
+ *
+ * @param array<string,mixed> $rutas Rutas registradas.
+ * @return array<string,mixed>
+ */
+function asp_seo_rest_sin_comentarios( array $rutas ): array {
+	foreach ( array_keys( $rutas ) as $ruta ) {
+		if ( str_starts_with( $ruta, '/wp/v2/comments' ) ) {
+			unset( $rutas[ $ruta ] );
+		}
+	}
+	return $rutas;
+}
+add_filter( 'rest_endpoints', 'asp_seo_rest_sin_comentarios' );
+
+/**
  * Sin cabecera X-Pingback.
  *
  * @param array<string,string> $cabeceras Cabeceras.
