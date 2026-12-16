@@ -40,6 +40,7 @@ $asp_modulos = [
 	'redirects',
 	'seo',
 	'analytics',
+	'meta-pixel',
 	'busqueda',
 	'logos',
 	'guia',

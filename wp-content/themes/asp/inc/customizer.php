@@ -167,6 +167,17 @@ function asp_customizer( WP_Customize_Manager $wp_customize ): void {
 		]
 	);
 
+	$wp_customize->add_setting( 'asp_meta_pixel_id', [ 'sanitize_callback' => 'asp_sanitizar_meta_pixel_id', 'default' => '' ] );
+	$wp_customize->add_control(
+		'asp_meta_pixel_id',
+		[
+			'label'       => __( 'Anuncios: ID del píxel de Meta', 'asp' ),
+			'description' => __( 'El número del píxel que da el Administrador de eventos de Meta (Facebook e Instagram). Mide visitas y clics a la inscripción en Entrada27 para los anuncios; no manda datos personales. Vacío, no se mide nada.', 'asp' ),
+			'section'     => 'asp_sitio',
+			'type'        => 'text',
+		]
+	);
+
 	$wp_customize->add_setting( 'asp_afirmaciones_pdf', [ 'sanitize_callback' => 'esc_url_raw', 'default' => '' ] );
 	$wp_customize->add_control(
 		new WP_Customize_Upload_Control(
