@@ -50,7 +50,12 @@ function asp_meta_pixel_id(): string {
 		return asp_sanitizar_meta_pixel_id( $entorno );
 	}
 	$cargado = asp_sanitizar_meta_pixel_id( get_theme_mod( 'asp_meta_pixel_id', '' ) );
-	return '' !== $cargado ? $cargado : ASP_META_PIXEL_PREDETERMINADO;
+	if ( '' !== $cargado ) {
+		return $cargado;
+	}
+	// El predeterminado mide solo el sitio en vivo: las pruebas en local no
+	// cuentan como visitas.
+	return 'production' === wp_get_environment_type() ? ASP_META_PIXEL_PREDETERMINADO : '';
 }
 
 /**
