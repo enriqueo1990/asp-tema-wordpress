@@ -53,9 +53,9 @@ function asp_meta_pixel_id(): string {
 	if ( '' !== $cargado ) {
 		return $cargado;
 	}
-	// El predeterminado mide solo el sitio en vivo: las pruebas en local no
-	// cuentan como visitas.
-	return 'production' === wp_get_environment_type() ? ASP_META_PIXEL_PREDETERMINADO : '';
+	// Las pruebas en local no cuentan como visitas. Se excluye por nombre y no
+	// se exige 'production': el sitio en vivo no declara su entorno.
+	return in_array( wp_get_environment_type(), [ 'local', 'development' ], true ) ? '' : ASP_META_PIXEL_PREDETERMINADO;
 }
 
 /**
