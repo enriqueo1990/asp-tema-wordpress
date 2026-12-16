@@ -172,7 +172,7 @@ function asp_customizer( WP_Customize_Manager $wp_customize ): void {
 		'asp_meta_pixel_id',
 		[
 			'label'       => __( 'Anuncios: ID del píxel de Meta', 'asp' ),
-			'description' => __( 'El número del píxel que da el Administrador de eventos de Meta (Facebook e Instagram). Mide visitas y clics a la inscripción en Entrada27 para los anuncios; no manda datos personales. Vacío, no se mide nada.', 'asp' ),
+			'description' => __( 'El número del píxel que da el Administrador de eventos de Meta (Facebook e Instagram). Mide visitas y clics a la inscripción en Entrada27 para los anuncios; no manda datos personales. Vacío, se usa el píxel «Ante Su Palabra Web».', 'asp' ),
 			'section'     => 'asp_sitio',
 			'type'        => 'text',
 		]

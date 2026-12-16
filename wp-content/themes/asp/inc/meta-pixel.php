@@ -3,8 +3,10 @@
  * Píxel de Meta (Facebook e Instagram) para medir los anuncios de eventos.
  *
  * El ID se toma, en este orden, de la constante ASP_META_PIXEL_ID
- * (wp-config.php), de la variable de entorno ASP_META_PIXEL_ID o de
- * Personalizar → Ante Su Palabra. Sin ID no se imprime nada.
+ * (wp-config.php), de la variable de entorno ASP_META_PIXEL_ID, de
+ * Personalizar → Ante Su Palabra o, si ninguno está cargado, del píxel
+ * «Ante Su Palabra Web» del portafolio de Meta (ASP_META_PIXEL_PREDETERMINADO).
+ * El ID no es secreto: Meta lo hace público en el HTML de cada página.
  *
  * Qué se manda: PageView en cada página e InitiateCheckout al hacer clic en
  * un enlace a Entrada27 (o en el botón de inscripción de la ficha de
@@ -15,6 +17,9 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/** Píxel «Ante Su Palabra Web», creado el 16-12-2026 en el portafolio de ASP. */
+const ASP_META_PIXEL_PREDETERMINADO = '1319456683700372';
 
 /**
  * El ID del píxel es numérico (15 o 16 dígitos). Se acepta también el
@@ -44,7 +49,8 @@ function asp_meta_pixel_id(): string {
 	if ( false !== $entorno && '' !== $entorno ) {
 		return asp_sanitizar_meta_pixel_id( $entorno );
 	}
-	return asp_sanitizar_meta_pixel_id( get_theme_mod( 'asp_meta_pixel_id', '' ) );
+	$cargado = asp_sanitizar_meta_pixel_id( get_theme_mod( 'asp_meta_pixel_id', '' ) );
+	return '' !== $cargado ? $cargado : ASP_META_PIXEL_PREDETERMINADO;
 }
 
 /**
